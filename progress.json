@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "2.14",
-  "exportedAt": "2026-12-02T14:51:09.290Z",
+  "exportedAt": "2026-12-02T14:51:13.835Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -1578,6 +1578,6 @@
     "wheelTimerActive": false,
     "timerBaseMin": 30,
     "timerStepMin": 5,
-    "wheelTimerPausedMs": 1839995
+    "wheelTimerPausedMs": 1837513
   }
 }
