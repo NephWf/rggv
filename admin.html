@@ -1840,16 +1840,7 @@ function renderWheelTimer(){
 }
 function resumeWheelTimerIfNeeded(){
   ensureWheelTimerState();
-  // on page load: if timer was running, pause it and remember remaining time
-  if(state.wheelTimerActive && state.wheelTimerEndsAt){
-    const left = Math.max(0, state.wheelTimerEndsAt - Date.now());
-    if(left > 0){
-      state.wheelTimerPausedMs = left;
-    }
-    state.wheelTimerActive = false;
-    state.wheelTimerEndsAt = 0;
-    saveState();
-  }
+  if(state.wheelTimerActive && state.wheelTimerEndsAt) startTimerTick();
   renderWheelTimer();
 }
 function copyWidgetLink(){
