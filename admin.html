@@ -394,6 +394,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
             <button class="btn btn-primary" id="btn-spin-wheel" onclick="spinWheel()">🎲 Крутить</button>
           </div>
         </div>
+        <div id="wheel-timer-box" style="display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; margin:.6rem 0 1rem; padding:.65rem .9rem; background:var(--bg-elevated); border:1px solid var(--border); border-radius:10px;">
+          <div style="font-size:.92rem; font-weight:600;" id="wheel-timer-display">Таймер: —</div>
+          <div style="font-size:.85rem; color:var(--text-muted);" id="wheel-available-spins">Доступно: 0</div>
+          <button class="btn btn-secondary btn-sm" type="button" id="btn-start-wheel-timer" onclick="startWheelTimer()">▶ Запустить</button>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="copyWidgetLink()" title="Ссылка на виджет">📋</button>
+        </div>
         <div id="wheel-game-info" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem;"></div>
         <div id="wheel-result" class="wheel-result" style="display:none;">
           <div class="wheel-result-title" id="wheel-result-title">—</div>
@@ -815,6 +821,7 @@ function init(){
   syncSettingsUI();
   renderChangelog();
   renderAll();
+  resumeWheelTimerIfNeeded();
 }
 function renderChangelog(){
   const list=document.getElementById('changelog-list');
@@ -1653,7 +1660,7 @@ function scheduleGithubPublish(){
   const s=getGithubSettings();
   if(!s.auto||!s.token) return;
   if(ghPublishTimer) clearTimeout(ghPublishTimer);
-  ghPublishTimer=setTimeout(function(){publishToGitHub(false);}, 8000);
+  ghPublishTimer=setTimeout(function(){publishToGitHub(false);}, 2000);
 }
 async function publishToGitHub(manual){
   const s=getGithubSettings();
@@ -1736,7 +1743,82 @@ function download(name,content,type){const blob=new Blob([content],{type}); cons
 
 let isSpinning=false, pendingResolve=null;
 // ===== WHEEL =====
-function getNextSpinCost(){return 30+(state.currentGameSpins||0)*5;}
+function getNextSpinCost(){
+  const base = (state.timerBaseMin != null) ? state.timerBaseMin : 30;
+  const step = (state.timerStepMin != null) ? state.timerStepMin : 5;
+  return base + (state.currentGameSpins||0) * step;
+}
+
+// ===== WHEEL TIMER =====
+let wheelTimerInterval = null;
+function ensureWheelTimerState(){
+  if(typeof state.availableSpins !== 'number') state.availableSpins = 0;
+  if(typeof state.wheelTimerEndsAt !== 'number') state.wheelTimerEndsAt = 0;
+  if(typeof state.wheelTimerActive !== 'boolean') state.wheelTimerActive = false;
+  if(typeof state.timerBaseMin !== 'number') state.timerBaseMin = 30;
+  if(typeof state.timerStepMin !== 'number') state.timerStepMin = 5;
+}
+function startWheelTimer(){
+  ensureWheelTimerState();
+  if(state.phase !== 'playing' || !state.currentGame){
+    showToast('Сначала начни игру','error'); return;
+  }
+  const costMin = getNextSpinCost();
+  state.wheelTimerEndsAt = Date.now() + costMin * 60 * 1000;
+  state.wheelTimerActive = true;
+  saveState();
+  startTimerTick();
+  renderWheelTimer();
+  showToast('Таймер запущен на ' + costMin + ' мин','success');
+}
+function startTimerTick(){
+  if(wheelTimerInterval) clearInterval(wheelTimerInterval);
+  wheelTimerInterval = setInterval(tickWheelTimer, 1000);
+}
+function tickWheelTimer(){
+  ensureWheelTimerState();
+  if(!state.wheelTimerActive || !state.wheelTimerEndsAt) return;
+  if(Date.now() >= state.wheelTimerEndsAt){
+    state.availableSpins = (state.availableSpins || 0) + 1;
+    const nextCost = getNextSpinCost();
+    state.wheelTimerEndsAt = Date.now() + nextCost * 60 * 1000;
+    saveState();
+    showToast('Можно крутить! Доступно: ' + state.availableSpins, 'success');
+  }
+  renderWheelTimer();
+}
+function renderWheelTimer(){
+  ensureWheelTimerState();
+  const disp = document.getElementById('wheel-timer-display');
+  const avail = document.getElementById('wheel-available-spins');
+  const startBtn = document.getElementById('btn-start-wheel-timer');
+  const spinBtn = document.getElementById('btn-spin-wheel');
+  if(avail) avail.textContent = 'Доступно: ' + (state.availableSpins || 0);
+  if(state.wheelTimerActive && state.wheelTimerEndsAt){
+    const left = Math.max(0, state.wheelTimerEndsAt - Date.now());
+    const m = Math.floor(left / 60000);
+    const s = Math.floor((left % 60000) / 1000);
+    if(disp) disp.textContent = 'Таймер: ' + m + ':' + String(s).padStart(2,'0');
+    if(startBtn) startBtn.style.display = 'none';
+  } else {
+    if(disp) disp.textContent = 'Таймер: —';
+    if(startBtn) startBtn.style.display = 'inline-flex';
+  }
+  if(spinBtn){
+    const can = state.phase === 'playing' && state.currentGame && (state.availableSpins || 0) > 0 && !isSpinning;
+    spinBtn.disabled = !can;
+  }
+}
+function resumeWheelTimerIfNeeded(){
+  ensureWheelTimerState();
+  if(state.wheelTimerActive && state.wheelTimerEndsAt) startTimerTick();
+  renderWheelTimer();
+}
+function copyWidgetLink(){
+  const url = location.origin + location.pathname.replace(/admin\.html$/,'') + 'widget.html';
+  navigator.clipboard.writeText(url).then(()=>showToast('Ссылка на виджет скопирована','success')).catch(()=>showToast('Не удалось скопировать','error'));
+}
+
 function getWheelLifetimeTotals(){
   let plus=0, minus=0;
   (state.spinHistory||[]).forEach(function(h){
@@ -1747,6 +1829,7 @@ function getWheelLifetimeTotals(){
   return {plus,minus};
 }
 function renderWheelUI(){
+  renderWheelTimer();
   const pts=document.getElementById('wheel-points-display');
   if(pts){pts.textContent=state.points; pts.className='val '+(state.points>0?'points-pos':state.points<0?'points-neg':'');}
   const life=getWheelLifetimeTotals();
@@ -1814,6 +1897,10 @@ function restoreDefaultWheelItems(){
 function spinWheel(){
   if(isSpinning) return;
   if(state.phase!=='playing'||!state.currentGame){showToast('Сначала начни игру на карте','error'); return;}
+  ensureWheelTimerState();
+  if((state.availableSpins || 0) <= 0){ showToast('Нет доступных круток — дождись таймера','error'); return; }
+  state.availableSpins--;
+  saveState();
   ensureWheelItems();
   const items=(state.wheelItems&&state.wheelItems.length)?state.wheelItems:buildDefaultWheelItems();
   if(!items.length){showToast('Колесо пусто','error'); return;}

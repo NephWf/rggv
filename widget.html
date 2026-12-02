@@ -95,12 +95,54 @@ function formatTotal(min){
   if(h > 0) return h + ' ч ' + m + ' м';
   return m + ' м';
 }
-function render(){
-  // template only — no data binding
-  document.getElementById('timer').textContent = '--:--';
-  document.getElementById('total').textContent = '0 м';
-  document.getElementById('bar').style.width = '0%';
+let cached = null;
+async function load(){
+  try{
+    const raw = localStorage.getItem('rggv_v2');
+    if(raw){ cached = JSON.parse(raw); return cached; }
+  }catch(e){}
+  try{
+    const res = await fetch('progress.json?t=' + Date.now());
+    if(res.ok){
+      const data = await res.json();
+      cached = (data && data.state) ? data.state : data;
+    }
+  }catch(e){}
+  return cached;
 }
+async function render(){
+  const s = await load();
+  const timerEl = document.getElementById('timer');
+  const totalEl = document.getElementById('total');
+  const barEl = document.getElementById('bar');
+  if(!s){
+    timerEl.textContent = '--:--';
+    totalEl.textContent = '0 м';
+    barEl.style.width = '0%';
+    return;
+  }
+  let leftMs = 0;
+  let totalInterval = 30 * 60 * 1000;
+  if(s.wheelTimerActive && s.wheelTimerEndsAt){
+    leftMs = Math.max(0, s.wheelTimerEndsAt - Date.now());
+  }
+  const spins = s.currentGameSpins || 0;
+  const base = (s.timerBaseMin != null) ? s.timerBaseMin : 30;
+  const step = (s.timerStepMin != null) ? s.timerStepMin : 5;
+  const costMin = base + spins * step;
+  totalInterval = costMin * 60 * 1000;
+  const completedMin = s.currentGameWheelMinutes || 0;
+  const elapsedMin = Math.max(0, (totalInterval - leftMs) / 60000);
+  totalEl.textContent = formatTotal(completedMin + elapsedMin);
+  const m = Math.floor(leftMs / 60000);
+  const sec = Math.floor((leftMs % 60000) / 1000);
+  timerEl.textContent = s.wheelTimerActive ? (m + ':' + pad(sec)) : '--:--';
+  const passed = totalInterval - leftMs;
+  const pct = Math.min(100, Math.max(0, (passed / totalInterval) * 100));
+  barEl.style.width = pct + '%';
+}
+setInterval(render, 500);
+window.addEventListener('storage', function(e){ if(e.key === 'rggv_v2') render(); });
 render();
 </script>
 </body>
