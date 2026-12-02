@@ -1769,6 +1769,7 @@ function pauseWheelTimer(){
   state.wheelTimerEndsAt = 0;
   if(wheelTimerInterval){ clearInterval(wheelTimerInterval); wheelTimerInterval = null; }
   saveState();
+  if(typeof publishToGitHub === 'function') publishToGitHub(false);
   renderWheelTimer();
   showToast('Таймер на паузе','success');
 }
@@ -1786,6 +1787,7 @@ function startWheelTimer(){
   }
   state.wheelTimerActive = true;
   saveState();
+  if(typeof publishToGitHub === 'function') publishToGitHub(false);
   startTimerTick();
   renderWheelTimer();
   showToast('Таймер запущен на ' + costMin + ' мин','success');
