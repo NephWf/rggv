@@ -125,6 +125,8 @@ async function render(){
   let totalInterval = 30 * 60 * 1000;
   if(s.wheelTimerActive && s.wheelTimerEndsAt){
     leftMs = Math.max(0, s.wheelTimerEndsAt - Date.now());
+  } else if(s.wheelTimerPausedMs){
+    leftMs = s.wheelTimerPausedMs;
   }
   const spins = s.currentGameSpins || 0;
   const base = (s.timerBaseMin != null) ? s.timerBaseMin : 30;
@@ -136,7 +138,7 @@ async function render(){
   totalEl.textContent = formatTotal(completedMin + elapsedMin);
   const m = Math.floor(leftMs / 60000);
   const sec = Math.floor((leftMs % 60000) / 1000);
-  timerEl.textContent = s.wheelTimerActive ? (m + ':' + pad(sec)) : '--:--';
+  timerEl.textContent = (s.wheelTimerActive || s.wheelTimerPausedMs) ? ((s.wheelTimerPausedMs && !s.wheelTimerActive ? '⏸ ' : '') + m + ':' + pad(sec)) : '--:--';
   const passed = totalInterval - leftMs;
   const pct = Math.min(100, Math.max(0, (passed / totalInterval) * 100));
   barEl.style.width = pct + '%';

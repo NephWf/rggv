@@ -398,6 +398,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
           <div style="font-size:.92rem; font-weight:600;" id="wheel-timer-display">Таймер: —</div>
           <div style="font-size:.85rem; color:var(--text-muted);" id="wheel-available-spins">Доступно: 0</div>
           <button class="btn btn-secondary btn-sm" type="button" id="btn-start-wheel-timer" onclick="startWheelTimer()">▶ Запустить</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="btn-pause-wheel-timer" onclick="pauseWheelTimer()" style="display:none;">⏸ Пауза</button>
           <button class="btn btn-secondary btn-sm" type="button" onclick="copyWidgetLink()" title="Ссылка на виджет">📋</button>
         </div>
         <div id="wheel-game-info" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem;"></div>
@@ -1755,16 +1756,34 @@ function ensureWheelTimerState(){
   if(typeof state.availableSpins !== 'number') state.availableSpins = 0;
   if(typeof state.wheelTimerEndsAt !== 'number') state.wheelTimerEndsAt = 0;
   if(typeof state.wheelTimerActive !== 'boolean') state.wheelTimerActive = false;
+  if(typeof state.wheelTimerPausedMs !== 'number') state.wheelTimerPausedMs = 0;
   if(typeof state.timerBaseMin !== 'number') state.timerBaseMin = 30;
   if(typeof state.timerStepMin !== 'number') state.timerStepMin = 5;
+}
+function pauseWheelTimer(){
+  ensureWheelTimerState();
+  if(state.wheelTimerActive && state.wheelTimerEndsAt){
+    state.wheelTimerPausedMs = Math.max(0, state.wheelTimerEndsAt - Date.now());
+  }
+  state.wheelTimerActive = false;
+  state.wheelTimerEndsAt = 0;
+  if(wheelTimerInterval){ clearInterval(wheelTimerInterval); wheelTimerInterval = null; }
+  saveState();
+  renderWheelTimer();
+  showToast('Таймер на паузе','success');
 }
 function startWheelTimer(){
   ensureWheelTimerState();
   if(state.phase !== 'playing' || !state.currentGame){
     showToast('Сначала начни игру','error'); return;
   }
-  const costMin = getNextSpinCost();
-  state.wheelTimerEndsAt = Date.now() + costMin * 60 * 1000;
+  if(state.wheelTimerPausedMs > 0){
+    state.wheelTimerEndsAt = Date.now() + state.wheelTimerPausedMs;
+    state.wheelTimerPausedMs = 0;
+  } else {
+    const costMin = getNextSpinCost();
+    state.wheelTimerEndsAt = Date.now() + costMin * 60 * 1000;
+  }
   state.wheelTimerActive = true;
   saveState();
   startTimerTick();
@@ -1794,15 +1813,25 @@ function renderWheelTimer(){
   const startBtn = document.getElementById('btn-start-wheel-timer');
   const spinBtn = document.getElementById('btn-spin-wheel');
   if(avail) avail.textContent = 'Доступно: ' + (state.availableSpins || 0);
+  const pauseBtn = document.getElementById('btn-pause-wheel-timer');
   if(state.wheelTimerActive && state.wheelTimerEndsAt){
     const left = Math.max(0, state.wheelTimerEndsAt - Date.now());
     const m = Math.floor(left / 60000);
     const s = Math.floor((left % 60000) / 1000);
     if(disp) disp.textContent = 'Таймер: ' + m + ':' + String(s).padStart(2,'0');
     if(startBtn) startBtn.style.display = 'none';
+    if(pauseBtn) pauseBtn.style.display = 'inline-flex';
+  } else if(state.wheelTimerPausedMs > 0){
+    const left = state.wheelTimerPausedMs;
+    const m = Math.floor(left / 60000);
+    const s = Math.floor((left % 60000) / 1000);
+    if(disp) disp.textContent = 'Пауза: ' + m + ':' + String(s).padStart(2,'0');
+    if(startBtn){ startBtn.style.display = 'inline-flex'; startBtn.textContent = '▶ Продолжить'; }
+    if(pauseBtn) pauseBtn.style.display = 'none';
   } else {
     if(disp) disp.textContent = 'Таймер: —';
-    if(startBtn) startBtn.style.display = 'inline-flex';
+    if(startBtn){ startBtn.style.display = 'inline-flex'; startBtn.textContent = '▶ Запустить'; }
+    if(pauseBtn) pauseBtn.style.display = 'none';
   }
   if(spinBtn){
     const can = state.phase === 'playing' && state.currentGame && (state.availableSpins || 0) > 0 && !isSpinning;
