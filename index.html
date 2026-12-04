@@ -231,181 +231,21 @@ footer{text-align:center;padding:1.5rem .5rem;color:var(--text-muted);font-size:
 .btn-primary:focus-visible{outline-color:#fff}
 .main-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-
-.pixicon{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;flex-shrink:0;overflow:hidden}
-.pixicon-lg,.empty .pixicon{width:2.2rem;height:2.2rem;display:block;margin:0 auto .5rem;vertical-align:unset}
-h2 .pixicon,h3 .pixicon{margin-right:.4rem}
-.player-token .pixicon,.preview-token .pixicon{width:1.25rem;height:1.25rem;color:#fff;vertical-align:0}
-.emoji-opt .pixicon{width:1.4rem;height:1.4rem;vertical-align:0;color:var(--text)}
-.token .pixicon{width:1em;height:1em;color:#fff;vertical-align:0}
-.dice-big .pixicon{width:2.6rem;height:2.6rem;display:block;margin:0 auto .15rem}
-
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" id="rgg-pixicons" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
-<symbol id="i-map" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M1 1h1v1h-1z M2 1h1v1h-1z M3 1h1v1h-1z M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M12 1h1v1h-1z M13 1h1v1h-1z M14 1h1v1h-1z M1 2h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M12 2h1v1h-1z M13 2h1v1h-1z M15 2h1v1h-1z M1 3h1v1h-1z M14 3h1v1h-1z M1 4h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M12 4h1v1h-1z M13 4h1v1h-1z M15 4h1v1h-1z M1 5h1v1h-1z M14 5h1v1h-1z M1 6h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M12 6h1v1h-1z M13 6h1v1h-1z M15 6h1v1h-1z M1 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M12 8h1v1h-1z M13 8h1v1h-1z M15 8h1v1h-1z M1 9h1v1h-1z M14 9h1v1h-1z M1 10h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M12 10h1v1h-1z M13 10h1v1h-1z M15 10h1v1h-1z M1 11h1v1h-1z M14 11h1v1h-1z M1 12h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z M12 12h1v1h-1z M13 12h1v1h-1z M15 12h1v1h-1z M1 13h1v1h-1z M2 13h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z M13 13h1v1h-1z M14 13h1v1h-1z"/>
-</symbol>
-<symbol id="i-wheel" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M2 5h1v1h-1z M3 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M12 5h1v1h-1z M13 5h1v1h-1z M1 6h1v1h-1z M2 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M13 6h1v1h-1z M14 6h1v1h-1z M0 7h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M15 7h1v1h-1z M0 8h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z M15 8h1v1h-1z M1 9h1v1h-1z M2 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M13 9h1v1h-1z M14 9h1v1h-1z M2 10h1v1h-1z M3 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M12 10h1v1h-1z M13 10h1v1h-1z M3 11h1v1h-1z M4 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M11 11h1v1h-1z M12 11h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M7 15h1v1h-1z M8 15h1v1h-1z"/>
-</symbol>
-<symbol id="i-scroll" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M3 1h1v1h-1z M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M12 1h1v1h-1z M2 2h1v1h-1z M13 2h1v1h-1z M2 3h1v1h-1z M13 3h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M3 5h1v1h-1z M12 5h1v1h-1z M3 6h1v1h-1z M5 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M12 6h1v1h-1z M3 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M12 8h1v1h-1z M3 9h1v1h-1z M12 9h1v1h-1z M3 10h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M12 10h1v1h-1z M3 11h1v1h-1z M12 11h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z"/>
-</symbol>
-<symbol id="i-gear" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M2 4h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M3 5h1v1h-1z M12 5h1v1h-1z M13 5h1v1h-1z M1 6h1v1h-1z M2 6h1v1h-1z M3 6h1v1h-1z M12 6h1v1h-1z M13 6h1v1h-1z M14 6h1v1h-1z M0 7h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M15 7h1v1h-1z M0 8h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M3 8h1v1h-1z M12 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z M15 8h1v1h-1z M1 9h1v1h-1z M2 9h1v1h-1z M3 9h1v1h-1z M12 9h1v1h-1z M13 9h1v1h-1z M14 9h1v1h-1z M2 10h1v1h-1z M3 10h1v1h-1z M12 10h1v1h-1z M13 10h1v1h-1z M2 11h1v1h-1z M3 11h1v1h-1z M4 11h1v1h-1z M11 11h1v1h-1z M12 11h1v1h-1z M13 11h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M7 15h1v1h-1z M8 15h1v1h-1z"/>
-</symbol>
-<symbol id="i-trophy" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M1 1h1v1h-1z M2 1h1v1h-1z M3 1h1v1h-1z M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M12 1h1v1h-1z M13 1h1v1h-1z M14 1h1v1h-1z M1 2h1v1h-1z M14 2h1v1h-1z M1 3h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M14 3h1v1h-1z M1 4h1v1h-1z M3 4h1v1h-1z M6 4h1v1h-1z M9 4h1v1h-1z M12 4h1v1h-1z M14 4h1v1h-1z M2 5h1v1h-1z M4 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M11 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M5 6h1v1h-1z M10 6h1v1h-1z M13 6h1v1h-1z M3 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M12 8h1v1h-1z M4 9h1v1h-1z M11 9h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M5 11h1v1h-1z M10 11h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M4 13h1v1h-1z M11 13h1v1h-1z M3 14h1v1h-1z M4 14h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z M11 14h1v1h-1z M12 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-rocket" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M6 2h1v1h-1z M9 2h1v1h-1z M5 3h1v1h-1z M10 3h1v1h-1z M5 4h1v1h-1z M10 4h1v1h-1z M5 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M10 5h1v1h-1z M5 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M10 6h1v1h-1z M5 7h1v1h-1z M10 7h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M10 9h1v1h-1z M11 9h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M6 10h1v1h-1z M9 10h1v1h-1z M11 10h1v1h-1z M12 10h1v1h-1z M3 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M12 11h1v1h-1z M2 12h1v1h-1z M3 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M12 12h1v1h-1z M13 12h1v1h-1z M2 13h1v1h-1z M13 13h1v1h-1z M1 14h1v1h-1z M3 14h1v1h-1z M4 14h1v1h-1z M11 14h1v1h-1z M12 14h1v1h-1z M14 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-dice" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M1 1h1v1h-1z M2 1h1v1h-1z M3 1h1v1h-1z M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M12 1h1v1h-1z M13 1h1v1h-1z M14 1h1v1h-1z M1 2h1v1h-1z M14 2h1v1h-1z M1 3h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M14 3h1v1h-1z M1 4h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M14 4h1v1h-1z M1 5h1v1h-1z M14 5h1v1h-1z M1 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M14 8h1v1h-1z M1 9h1v1h-1z M14 9h1v1h-1z M1 10h1v1h-1z M14 10h1v1h-1z M1 11h1v1h-1z M3 11h1v1h-1z M4 11h1v1h-1z M11 11h1v1h-1z M12 11h1v1h-1z M14 11h1v1h-1z M1 12h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M14 12h1v1h-1z M1 13h1v1h-1z M14 13h1v1h-1z M1 14h1v1h-1z M2 14h1v1h-1z M3 14h1v1h-1z M4 14h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z M11 14h1v1h-1z M12 14h1v1h-1z M13 14h1v1h-1z M14 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-pad" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M3 2h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M2 3h1v1h-1z M13 3h1v1h-1z M2 4h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M13 6h1v1h-1z M2 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M13 7h1v1h-1z M2 8h1v1h-1z M13 8h1v1h-1z M1 9h1v1h-1z M2 9h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M10 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M13 9h1v1h-1z M14 9h1v1h-1z M1 10h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M11 10h1v1h-1z M12 10h1v1h-1z M14 10h1v1h-1z M1 11h1v1h-1z M3 11h1v1h-1z M5 11h1v1h-1z M10 11h1v1h-1z M12 11h1v1h-1z M14 11h1v1h-1z M1 12h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M14 12h1v1h-1z M1 13h1v1h-1z M14 13h1v1h-1z M1 14h1v1h-1z M2 14h1v1h-1z M3 14h1v1h-1z M4 14h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z M11 14h1v1h-1z M12 14h1v1h-1z M13 14h1v1h-1z M14 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-check" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M14 2h1v1h-1z M13 3h1v1h-1z M14 3h1v1h-1z M12 4h1v1h-1z M13 4h1v1h-1z M11 5h1v1h-1z M12 5h1v1h-1z M0 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M0 7h1v1h-1z M1 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M2 9h1v1h-1z M3 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M4 11h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z"/>
-</symbol>
-<symbol id="i-skull" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M2 3h1v1h-1z M3 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M12 3h1v1h-1z M13 3h1v1h-1z M2 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M3 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M12 6h1v1h-1z M13 6h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M9 9h1v1h-1z M10 9h1v1h-1z M12 9h1v1h-1z M3 10h1v1h-1z M5 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M10 10h1v1h-1z M12 10h1v1h-1z M3 11h1v1h-1z M4 11h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M10 11h1v1h-1z M11 11h1v1h-1z M12 11h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M4 13h1v1h-1z M6 13h1v1h-1z M9 13h1v1h-1z M11 13h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-refresh" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M12 3h1v1h-1z M4 4h1v1h-1z M5 4h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M13 6h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M2 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M2 9h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M11 10h1v1h-1z M12 10h1v1h-1z M10 11h1v1h-1z M11 11h1v1h-1z M3 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M4 14h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-crate" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M2 3h1v1h-1z M3 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M12 3h1v1h-1z M13 3h1v1h-1z M1 4h1v1h-1z M2 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M13 4h1v1h-1z M14 4h1v1h-1z M0 5h1v1h-1z M1 5h1v1h-1z M2 5h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M11 5h1v1h-1z M12 5h1v1h-1z M13 5h1v1h-1z M15 5h1v1h-1z M0 6h1v1h-1z M2 6h1v1h-1z M3 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M14 6h1v1h-1z M15 6h1v1h-1z M0 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M14 7h1v1h-1z M15 7h1v1h-1z M0 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M14 8h1v1h-1z M15 8h1v1h-1z M0 9h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M14 9h1v1h-1z M15 9h1v1h-1z M0 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M12 10h1v1h-1z M13 10h1v1h-1z M14 10h1v1h-1z M15 10h1v1h-1z M0 11h1v1h-1z M1 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M12 11h1v1h-1z M13 11h1v1h-1z M15 11h1v1h-1z M1 12h1v1h-1z M2 12h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M15 12h1v1h-1z M2 13h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M11 13h1v1h-1z M15 13h1v1h-1z"/>
-</symbol>
-<symbol id="i-clipboard" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M5 0h1v1h-1z M6 0h1v1h-1z M7 0h1v1h-1z M8 0h1v1h-1z M9 0h1v1h-1z M10 0h1v1h-1z M5 1h1v1h-1z M10 1h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M3 3h1v1h-1z M12 3h1v1h-1z M3 4h1v1h-1z M12 4h1v1h-1z M3 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M12 5h1v1h-1z M3 6h1v1h-1z M12 6h1v1h-1z M3 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M12 8h1v1h-1z M3 9h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M10 9h1v1h-1z M12 9h1v1h-1z M3 10h1v1h-1z M12 10h1v1h-1z M3 11h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M10 11h1v1h-1z M12 11h1v1h-1z M3 12h1v1h-1z M12 12h1v1h-1z M3 13h1v1h-1z M12 13h1v1h-1z M3 14h1v1h-1z M4 14h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z M11 14h1v1h-1z M12 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-books" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M2 1h1v1h-1z M3 1h1v1h-1z M4 1h1v1h-1z M5 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M12 1h1v1h-1z M13 1h1v1h-1z M2 2h1v1h-1z M5 2h1v1h-1z M8 2h1v1h-1z M13 2h1v1h-1z M2 3h1v1h-1z M5 3h1v1h-1z M8 3h1v1h-1z M13 3h1v1h-1z M2 4h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M13 6h1v1h-1z M2 7h1v1h-1z M13 7h1v1h-1z M2 8h1v1h-1z M13 8h1v1h-1z M2 9h1v1h-1z M13 9h1v1h-1z M2 10h1v1h-1z M13 10h1v1h-1z M2 11h1v1h-1z M13 11h1v1h-1z M2 12h1v1h-1z M13 12h1v1h-1z M2 13h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z M13 13h1v1h-1z"/>
-</symbol>
-<symbol id="i-down" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M7 1h1v1h-1z M8 1h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M10 9h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z"/>
-</symbol>
-<symbol id="i-up" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M7 1h1v1h-1z M8 1h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M10 3h1v1h-1z M4 4h1v1h-1z M5 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M10 4h1v1h-1z M11 4h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M11 5h1v1h-1z M12 5h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z"/>
-</symbol>
-<symbol id="i-antenna" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M3 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M12 4h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M10 11h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z M2 14h1v1h-1z M3 14h1v1h-1z M4 14h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z M11 14h1v1h-1z M12 14h1v1h-1z M13 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-trash" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M1 3h1v1h-1z M2 3h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M13 3h1v1h-1z M14 3h1v1h-1z M1 4h1v1h-1z M14 4h1v1h-1z M2 5h1v1h-1z M4 5h1v1h-1z M6 5h1v1h-1z M9 5h1v1h-1z M11 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M4 6h1v1h-1z M6 6h1v1h-1z M9 6h1v1h-1z M11 6h1v1h-1z M13 6h1v1h-1z M2 7h1v1h-1z M4 7h1v1h-1z M6 7h1v1h-1z M9 7h1v1h-1z M11 7h1v1h-1z M13 7h1v1h-1z M2 8h1v1h-1z M4 8h1v1h-1z M6 8h1v1h-1z M9 8h1v1h-1z M11 8h1v1h-1z M13 8h1v1h-1z M2 9h1v1h-1z M4 9h1v1h-1z M6 9h1v1h-1z M9 9h1v1h-1z M11 9h1v1h-1z M13 9h1v1h-1z M2 10h1v1h-1z M4 10h1v1h-1z M6 10h1v1h-1z M9 10h1v1h-1z M11 10h1v1h-1z M13 10h1v1h-1z M2 11h1v1h-1z M4 11h1v1h-1z M6 11h1v1h-1z M9 11h1v1h-1z M11 11h1v1h-1z M13 11h1v1h-1z M2 12h1v1h-1z M13 12h1v1h-1z M2 13h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z M13 13h1v1h-1z"/>
-</symbol>
-<symbol id="i-inbox" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M3 1h1v1h-1z M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M12 1h1v1h-1z M2 2h1v1h-1z M13 2h1v1h-1z M2 3h1v1h-1z M13 3h1v1h-1z M2 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M5 6h1v1h-1z M10 6h1v1h-1z M13 6h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M5 7h1v1h-1z M10 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M0 8h1v1h-1z M4 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M11 8h1v1h-1z M15 8h1v1h-1z M0 9h1v1h-1z M4 9h1v1h-1z M11 9h1v1h-1z M15 9h1v1h-1z M0 10h1v1h-1z M15 10h1v1h-1z M0 11h1v1h-1z M15 11h1v1h-1z M0 12h1v1h-1z M15 12h1v1h-1z M1 13h1v1h-1z M2 13h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z M13 13h1v1h-1z M14 13h1v1h-1z"/>
-</symbol>
-<symbol id="i-star" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M0 4h1v1h-1z M1 4h1v1h-1z M2 4h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M13 4h1v1h-1z M14 4h1v1h-1z M1 5h1v1h-1z M2 5h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M11 5h1v1h-1z M12 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M5 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M10 9h1v1h-1z M11 9h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M2 11h1v1h-1z M3 11h1v1h-1z M11 11h1v1h-1z M12 11h1v1h-1z M2 12h1v1h-1z M12 12h1v1h-1z"/>
-</symbol>
-<symbol id="i-palette" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M2 3h1v1h-1z M3 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M12 3h1v1h-1z M13 3h1v1h-1z M2 4h1v1h-1z M12 4h1v1h-1z M2 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M13 6h1v1h-1z M2 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M13 7h1v1h-1z M2 8h1v1h-1z M13 8h1v1h-1z M2 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M13 9h1v1h-1z M2 10h1v1h-1z M3 10h1v1h-1z M12 10h1v1h-1z M13 10h1v1h-1z M3 11h1v1h-1z M4 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M11 11h1v1h-1z M12 11h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-moon" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M12 3h1v1h-1z M13 3h1v1h-1z M4 4h1v1h-1z M5 4h1v1h-1z M13 4h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M4 11h1v1h-1z M5 11h1v1h-1z M13 11h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M12 12h1v1h-1z M13 12h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z M11 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-sun" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M1 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M14 1h1v1h-1z M2 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M13 2h1v1h-1z M3 3h1v1h-1z M12 3h1v1h-1z M4 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M9 4h1v1h-1z M11 4h1v1h-1z M5 5h1v1h-1z M10 5h1v1h-1z M1 6h1v1h-1z M2 6h1v1h-1z M4 6h1v1h-1z M11 6h1v1h-1z M13 6h1v1h-1z M14 6h1v1h-1z M0 7h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M0 8h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z M1 9h1v1h-1z M2 9h1v1h-1z M4 9h1v1h-1z M11 9h1v1h-1z M13 9h1v1h-1z M14 9h1v1h-1z M5 10h1v1h-1z M10 10h1v1h-1z M4 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M11 11h1v1h-1z M3 12h1v1h-1z M12 12h1v1h-1z M2 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M13 13h1v1h-1z M1 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M14 14h1v1h-1z M7 15h1v1h-1z M8 15h1v1h-1z"/>
-</symbol>
-<symbol id="i-speaker" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M8 1h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M6 3h1v1h-1z M8 3h1v1h-1z M5 4h1v1h-1z M8 4h1v1h-1z M12 4h1v1h-1z M1 5h1v1h-1z M2 5h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M5 5h1v1h-1z M8 5h1v1h-1z M1 6h1v1h-1z M8 6h1v1h-1z M11 6h1v1h-1z M13 6h1v1h-1z M1 7h1v1h-1z M8 7h1v1h-1z M1 8h1v1h-1z M8 8h1v1h-1z M11 8h1v1h-1z M13 8h1v1h-1z M1 9h1v1h-1z M2 9h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M8 9h1v1h-1z M5 10h1v1h-1z M8 10h1v1h-1z M12 10h1v1h-1z M6 11h1v1h-1z M8 11h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M8 13h1v1h-1z"/>
-</symbol>
-<symbol id="i-person" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M5 3h1v1h-1z M10 3h1v1h-1z M5 4h1v1h-1z M10 4h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M10 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M12 10h1v1h-1z M3 11h1v1h-1z M4 11h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M10 11h1v1h-1z M11 11h1v1h-1z M12 11h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z M3 14h1v1h-1z M4 14h1v1h-1z M11 14h1v1h-1z M12 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-rainbow" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="#ff6b6b" d="M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M2 3h1v1h-1z M3 3h1v1h-1z M12 3h1v1h-1z M13 3h1v1h-1z M1 4h1v1h-1z M2 4h1v1h-1z M13 4h1v1h-1z M14 4h1v1h-1z M1 5h1v1h-1z M14 5h1v1h-1z M1 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M14 8h1v1h-1z M1 9h1v1h-1z M14 9h1v1h-1z"/>
-<path fill="#e2a017" d="M5 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M2 5h1v1h-1z M3 5h1v1h-1z M12 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M13 6h1v1h-1z M2 7h1v1h-1z M13 7h1v1h-1z M2 8h1v1h-1z M13 8h1v1h-1z M2 9h1v1h-1z M3 9h1v1h-1z M12 9h1v1h-1z M13 9h1v1h-1z"/>
-<path fill="#f5c542" d="M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M4 5h1v1h-1z M5 5h1v1h-1z M10 5h1v1h-1z M11 5h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M10 9h1v1h-1z M11 9h1v1h-1z"/>
-<path fill="#3dd68c" d="M7 4h1v1h-1z M8 4h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M5 6h1v1h-1z M6 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M5 7h1v1h-1z M10 7h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z"/>
-<path fill="#4dabf7" d="M7 6h1v1h-1z M8 6h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z"/>
-</symbol>
-<symbol id="i-save" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M1 1h1v1h-1z M2 1h1v1h-1z M3 1h1v1h-1z M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M12 1h1v1h-1z M13 1h1v1h-1z M14 1h1v1h-1z M1 2h1v1h-1z M14 2h1v1h-1z M1 3h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M14 3h1v1h-1z M1 4h1v1h-1z M3 4h1v1h-1z M12 4h1v1h-1z M14 4h1v1h-1z M1 5h1v1h-1z M3 5h1v1h-1z M12 5h1v1h-1z M14 5h1v1h-1z M1 6h1v1h-1z M3 6h1v1h-1z M12 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M3 7h1v1h-1z M12 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M14 8h1v1h-1z M1 9h1v1h-1z M14 9h1v1h-1z M1 10h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M14 10h1v1h-1z M1 11h1v1h-1z M5 11h1v1h-1z M10 11h1v1h-1z M14 11h1v1h-1z M1 12h1v1h-1z M5 12h1v1h-1z M10 12h1v1h-1z M14 12h1v1h-1z M1 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M14 13h1v1h-1z M1 14h1v1h-1z M2 14h1v1h-1z M3 14h1v1h-1z M4 14h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z M11 14h1v1h-1z M12 14h1v1h-1z M13 14h1v1h-1z M14 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-undo" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M11 3h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M3 5h1v1h-1z M1 6h1v1h-1z M2 6h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M5 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M13 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M3 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M11 10h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M10 11h1v1h-1z M11 11h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z"/>
-</symbol>
-<symbol id="i-play" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M5 2h1v1h-1z M6 2h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M5 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M10 9h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z"/>
-</symbol>
-<symbol id="i-pause" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M3 2h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M5 4h1v1h-1z M10 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M5 5h1v1h-1z M10 5h1v1h-1z M11 5h1v1h-1z M12 5h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M5 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M10 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M12 10h1v1h-1z M3 11h1v1h-1z M4 11h1v1h-1z M5 11h1v1h-1z M10 11h1v1h-1z M11 11h1v1h-1z M12 11h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z"/>
-</symbol>
-<symbol id="i-left" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M7 1h1v1h-1z M8 1h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M4 4h1v1h-1z M5 4h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M2 6h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M5 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M13 6h1v1h-1z M14 6h1v1h-1z M15 6h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M15 7h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z"/>
-</symbol>
-<symbol id="i-wolf" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M4 1h1v1h-1z M5 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M3 3h1v1h-1z M6 3h1v1h-1z M9 3h1v1h-1z M12 3h1v1h-1z M3 4h1v1h-1z M12 4h1v1h-1z M3 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M12 5h1v1h-1z M3 6h1v1h-1z M12 6h1v1h-1z M3 7h1v1h-1z M5 7h1v1h-1z M10 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M12 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M4 11h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M10 11h1v1h-1z M11 11h1v1h-1z M5 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M10 12h1v1h-1z M5 13h1v1h-1z M10 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-cool" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M2 3h1v1h-1z M3 3h1v1h-1z M12 3h1v1h-1z M13 3h1v1h-1z M2 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M5 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M14 6h1v1h-1z M2 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M14 7h1v1h-1z M2 8h1v1h-1z M13 8h1v1h-1z M2 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M13 9h1v1h-1z M2 10h1v1h-1z M13 10h1v1h-1z M2 11h1v1h-1z M3 11h1v1h-1z M12 11h1v1h-1z M13 11h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-invader" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M3 1h1v1h-1z M12 1h1v1h-1z M4 2h1v1h-1z M11 2h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M2 4h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M9 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M13 4h1v1h-1z M1 5h1v1h-1z M2 5h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M11 5h1v1h-1z M12 5h1v1h-1z M13 5h1v1h-1z M14 5h1v1h-1z M1 6h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M5 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M3 7h1v1h-1z M12 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M3 8h1v1h-1z M12 8h1v1h-1z M14 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M2 10h1v1h-1z M5 10h1v1h-1z M10 10h1v1h-1z M13 10h1v1h-1z M1 11h1v1h-1z M14 11h1v1h-1z"/>
-</symbol>
-<symbol id="i-stick" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M3 5h1v1h-1z M12 5h1v1h-1z M3 6h1v1h-1z M5 6h1v1h-1z M10 6h1v1h-1z M12 6h1v1h-1z M3 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M12 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-target" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M2 4h1v1h-1z M3 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M12 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M13 5h1v1h-1z M1 6h1v1h-1z M2 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M13 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z M1 9h1v1h-1z M2 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M13 9h1v1h-1z M14 9h1v1h-1z M2 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M13 10h1v1h-1z M2 11h1v1h-1z M3 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M12 11h1v1h-1z M13 11h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-fire" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M9 2h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M9 3h1v1h-1z M4 4h1v1h-1z M5 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M4 5h1v1h-1z M7 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M6 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M3 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M8 7h1v1h-1z M11 7h1v1h-1z M3 8h1v1h-1z M5 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M11 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M10 9h1v1h-1z M11 9h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M7 13h1v1h-1z"/>
-</symbol>
-<symbol id="i-bolt" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M9 0h1v1h-1z M10 0h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M4 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M10 9h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-sparkle" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M3 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M12 3h1v1h-1z M4 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M11 4h1v1h-1z M5 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M10 5h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M0 7h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M15 7h1v1h-1z M0 8h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z M15 8h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M5 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M10 10h1v1h-1z M4 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M11 11h1v1h-1z M3 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M12 12h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M7 15h1v1h-1z M8 15h1v1h-1z"/>
-</symbol>
-<symbol id="i-fox" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M1 1h1v1h-1z M2 1h1v1h-1z M13 1h1v1h-1z M14 1h1v1h-1z M1 2h1v1h-1z M2 2h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M13 2h1v1h-1z M14 2h1v1h-1z M1 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M14 3h1v1h-1z M1 4h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M14 4h1v1h-1z M1 5h1v1h-1z M14 5h1v1h-1z M1 6h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M5 8h1v1h-1z M10 8h1v1h-1z M14 8h1v1h-1z M1 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M14 9h1v1h-1z M2 10h1v1h-1z M13 10h1v1h-1z M2 11h1v1h-1z M3 11h1v1h-1z M12 11h1v1h-1z M13 11h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-cat" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M1 1h1v1h-1z M2 1h1v1h-1z M13 1h1v1h-1z M14 1h1v1h-1z M1 2h1v1h-1z M2 2h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M13 2h1v1h-1z M14 2h1v1h-1z M1 3h1v1h-1z M2 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M13 3h1v1h-1z M14 3h1v1h-1z M1 4h1v1h-1z M14 4h1v1h-1z M1 5h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M11 5h1v1h-1z M12 5h1v1h-1z M14 5h1v1h-1z M1 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M5 7h1v1h-1z M10 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M14 8h1v1h-1z M1 9h1v1h-1z M14 9h1v1h-1z M1 10h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M14 10h1v1h-1z M2 11h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M10 11h1v1h-1z M13 11h1v1h-1z M3 12h1v1h-1z M12 12h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z"/>
-</symbol>
-<symbol id="i-uni" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M10 0h1v1h-1z M11 0h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M10 3h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M10 4h1v1h-1z M11 4h1v1h-1z M3 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M12 5h1v1h-1z M3 6h1v1h-1z M12 6h1v1h-1z M3 7h1v1h-1z M5 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M12 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M4 10h1v1h-1z M11 10h1v1h-1z M4 11h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M10 11h1v1h-1z M11 11h1v1h-1z M5 12h1v1h-1z M10 12h1v1h-1z M5 13h1v1h-1z M10 13h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-frog" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M2 2h1v1h-1z M3 2h1v1h-1z M12 2h1v1h-1z M13 2h1v1h-1z M1 3h1v1h-1z M2 3h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M13 3h1v1h-1z M14 3h1v1h-1z M1 4h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M14 4h1v1h-1z M1 5h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M12 5h1v1h-1z M14 5h1v1h-1z M1 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M14 8h1v1h-1z M2 9h1v1h-1z M13 9h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M12 10h1v1h-1z M4 11h1v1h-1z M11 11h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M5 13h1v1h-1z M10 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-ghost" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M2 4h1v1h-1z M3 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M9 4h1v1h-1z M12 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M13 6h1v1h-1z M2 7h1v1h-1z M13 7h1v1h-1z M2 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M13 8h1v1h-1z M2 9h1v1h-1z M13 9h1v1h-1z M2 10h1v1h-1z M13 10h1v1h-1z M2 11h1v1h-1z M5 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M10 11h1v1h-1z M13 11h1v1h-1z M2 12h1v1h-1z M4 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M11 12h1v1h-1z M13 12h1v1h-1z M2 13h1v1h-1z M3 13h1v1h-1z M12 13h1v1h-1z M13 13h1v1h-1z"/>
-</symbol>
-<symbol id="i-eagle" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M7 1h1v1h-1z M8 1h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M6 3h1v1h-1z M9 3h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M4 5h1v1h-1z M5 5h1v1h-1z M10 5h1v1h-1z M11 5h1v1h-1z M1 6h1v1h-1z M2 6h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M5 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M13 6h1v1h-1z M14 6h1v1h-1z M0 7h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M15 7h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M10 9h1v1h-1z M11 9h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-coin" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M2 4h1v1h-1z M3 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M12 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M13 5h1v1h-1z M1 6h1v1h-1z M2 6h1v1h-1z M6 6h1v1h-1z M9 6h1v1h-1z M13 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M6 7h1v1h-1z M9 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M6 8h1v1h-1z M9 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z M1 9h1v1h-1z M2 9h1v1h-1z M6 9h1v1h-1z M9 9h1v1h-1z M13 9h1v1h-1z M14 9h1v1h-1z M2 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M13 10h1v1h-1z M2 11h1v1h-1z M3 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M12 11h1v1h-1z M13 11h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z"/>
-</symbol>
-<symbol id="i-plus" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M7 2h1v1h-1z M8 2h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z"/>
-</symbol>
-<symbol id="i-minus" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<path fill="currentColor" d="M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z"/>
-</symbol>
-</svg>
-
 <div class="container">
 <header>
   <div class="logo">RGGV by NW</div>
   <p class="subtitle">Трансляция прогресса · только просмотр</p>
 </header>
 <div class="main-tabs">
-  <button class="main-tab active" data-tab="map" onclick="switchTab('map')"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-map"></use></svg> Карта и лог</button>
-  <button class="main-tab" data-tab="wheel" onclick="switchTab('wheel')"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-wheel"></use></svg> Колесо</button>
-  <button class="main-tab" data-tab="rules" onclick="switchTab('rules')"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-scroll"></use></svg> Правила</button>
+  <button class="main-tab active" data-tab="map" onclick="switchTab('map')">🗺️ Карта и лог</button>
+  <button class="main-tab" data-tab="wheel" onclick="switchTab('wheel')">🎡 Колесо</button>
+  <button class="main-tab" data-tab="rules" onclick="switchTab('rules')">📜 Правила</button>
 </div>
 <div id="panel-map" class="tab-panel active">
-  <div class="win-banner" id="win-banner"><h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-trophy"></use></svg> Финиш достигнут!</h2><p>Ивент завершён.</p></div>
+  <div class="win-banner" id="win-banner"><h2>🏆 Финиш достигнут!</h2><p>Ивент завершён.</p></div>
   <div class="stats-row">
     <div class="stat-box"><div class="val" id="stat-pos">—</div><div class="lbl">позиция</div></div>
     <div class="stat-box"><div class="val" id="stat-done">0</div><div class="lbl">пройдено</div></div>
@@ -419,7 +259,7 @@ h2 .pixicon,h3 .pixicon{margin-right:.4rem}
   <div class="card">
     <div class="map-header">
       <div class="player-badge" id="player-badge" style="display:none;">
-        <div class="player-token" id="player-token-display"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-wolf"></use></svg></div>
+        <div class="player-token" id="player-token-display">🐺</div>
         <span class="player-name" id="player-name-display">Игрок</span>
       </div>
       <div class="progress-wrap">
@@ -427,7 +267,7 @@ h2 .pixicon,h3 .pixicon{margin-right:.4rem}
         <div class="progress-text"><span>Старт</span><span id="progress-label">0 / 100</span><span>Финиш</span></div>
       </div>
       <span class="updated" id="updated-label">ждём данные…</span>
-      <button class="btn btn-secondary btn-sm" onclick="loadProgress(true)"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-refresh"></use></svg> Обновить</button>
+      <button class="btn btn-secondary btn-sm" onclick="loadProgress(true)">↻ Обновить</button>
     </div>
     <div class="map-grid-wrap"><div class="map-grid" id="map-grid"></div></div>
     <div class="now-playing" id="now-playing">
@@ -442,7 +282,7 @@ h2 .pixicon,h3 .pixicon{margin-right:.4rem}
     </div>
   </div>
   <div class="card">
-    <h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-clipboard"></use></svg> Лог</h2>
+    <h2>📋 Лог</h2>
     <div class="table-wrap full-log desktop-log">
       <table>
         <thead><tr><th>Ход</th><th>Дата</th><th>Движение</th><th>Клетка</th><th>Тип</th><th>Игра</th><th>Статус</th><th>Время</th><th>Оценка</th></tr></thead>
@@ -450,13 +290,13 @@ h2 .pixicon,h3 .pixicon{margin-right:.4rem}
       </table>
     </div>
     <div class="log-cards" id="log-cards"></div>
-    <div class="empty" id="empty-log"><div class="emoji"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-inbox"></use></svg></div><div>Лог пуст</div></div>
+    <div class="empty" id="empty-log"><div class="emoji">📭</div><div>Лог пуст</div></div>
   </div>
 </div>
 <div id="panel-wheel" class="tab-panel">
   <div class="card">
     <div class="map-header" style="margin-bottom:1rem;">
-      <h2 style="margin:0;"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-wheel"></use></svg> Колесо добра</h2>
+      <h2 style="margin:0;">🎡 Колесо добра</h2>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
         <div class="stat-box" style="padding:.45rem .8rem;margin:0;"><div class="val" id="wheel-now">0</div><div class="lbl">Сейчас</div></div>
         <div class="stat-box" style="padding:.45rem .8rem;margin:0;"><div class="val points-pos" id="wheel-plus">+0</div><div class="lbl">Плюс за всё</div></div>
@@ -469,121 +309,22 @@ h2 .pixicon,h3 .pixicon{margin-right:.4rem}
         <tbody id="spin-body"></tbody>
       </table>
     </div>
-    <div class="empty" id="empty-spins"><div class="emoji"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-wheel"></use></svg></div><div>История пуста</div></div>
+    <div class="empty" id="empty-spins"><div class="emoji">🎡</div><div>История пуста</div></div>
   </div>
   <div class="card">
-    <h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-scroll"></use></svg> Пункты колеса</h2>
+    <h2>📜 Пункты колеса</h2>
     <div id="wheel-items-list" class="wheel-items-list"></div>
   </div>
 </div>
 <div id="panel-rules" class="tab-panel">
   <div class="card">
-    <h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-scroll"></use></svg> Правила ивента</h2>
+    <h2>📜 Правила ивента</h2>
     <div id="rules-content" class="rules-content"></div>
   </div>
 </div>
 <footer>RGGV by NW · зрительская витрина · данные из progress.json</footer>
 </div>
 <script>
-
-const RGG_EMOJI_ICONS = {
-  '🗺️': 'map',
-  '🗺': 'map',
-  '🎡': 'wheel',
-  '📜': 'scroll',
-  '⚙️': 'gear',
-  '⚙': 'gear',
-  '🏆': 'trophy',
-  '🚀': 'rocket',
-  '🎲': 'dice',
-  '🎮': 'pad',
-  '✅': 'check',
-  '✓': 'check',
-  '💀': 'skull',
-  '🔄': 'refresh',
-  '📦': 'crate',
-  '📋': 'clipboard',
-  '📚': 'books',
-  '⬇': 'down',
-  '⬇️': 'down',
-  '⬆': 'up',
-  '⬆️': 'up',
-  '📡': 'antenna',
-  '🗑': 'trash',
-  '🗑️': 'trash',
-  '📭': 'inbox',
-  '⭐': 'star',
-  '🎨': 'palette',
-  '🌙': 'moon',
-  '☀️': 'sun',
-  '☀': 'sun',
-  '🔊': 'speaker',
-  '👤': 'person',
-  '🌈': 'rainbow',
-  '💾': 'save',
-  '↩': 'undo',
-  '↩️': 'undo',
-  '▶': 'play',
-  '▶️': 'play',
-  '⏸': 'pause',
-  '⏸️': 'pause',
-  '⬅': 'left',
-  '⬅️': 'left',
-  '🐺': 'wolf',
-  '😎': 'cool',
-  '👾': 'invader',
-  '🕹️': 'stick',
-  '🕹': 'stick',
-  '🎯': 'target',
-  '🔥': 'fire',
-  '⚡': 'bolt',
-  '⚡️': 'bolt',
-  '🌟': 'sparkle',
-  '🦊': 'fox',
-  '🐱': 'cat',
-  '🦄': 'uni',
-  '🐸': 'frog',
-  '👻': 'ghost',
-  '🦅': 'eagle',
-  '🪙': 'coin',
-  '➕': 'plus',
-  '➖': 'minus',
-  '↻': 'refresh',
-  '↑': 'up',
-  '↓': 'down'
-};
-function iconIdFor(ch){
-  if(!ch) return '';
-  const s=String(ch);
-  return RGG_EMOJI_ICONS[s] || RGG_EMOJI_ICONS[s.replace(/\uFE0F/g,'')] || '';
-}
-function iconSvg(name, extraClass){
-  const id=String(name||'').replace(/^i-/,'');
-  if(!id) return '';
-  const cls='pixicon'+(extraClass?' '+extraClass:'');
-  return '<svg class="'+cls+'" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-'+id+'"></use></svg>';
-}
-function withIcons(text){
-  let s=esc(String(text==null?'':text));
-  const keys=Object.keys(RGG_EMOJI_ICONS).sort(function(a,b){return b.length-a.length;});
-  for(let i=0;i<keys.length;i++){
-    const e=keys[i], id=RGG_EMOJI_ICONS[e];
-    if(!e||s.indexOf(e)<0) continue;
-    s=s.split(e).join(iconSvg(id));
-  }
-  return s.replace(/(<\/svg>)(?:\s|&nbsp;)+/g,'$1\u00a0');
-}
-function setTextWithIcons(el, text){
-  if(!el) return;
-  el.innerHTML=withIcons(text);
-}
-function setEmojiIcon(el, emoji, extraClass){
-  if(!el) return;
-  const id=iconIdFor(emoji);
-  if(id) el.innerHTML=iconSvg(id, extraClass);
-  else el.textContent=emoji||'';
-}
-
 const PLATFORMS=['NES','SNES','GC','SMD','Dreamcast','PS1','PS2','PSP','GB','GBA','DS','3DS','Steam'];
 const PIGGY_THRESHOLD=100;
 const RULES_HTML = `
@@ -733,7 +474,7 @@ function renderMap(){
     if(pos===num){
       div.classList.add('current');
       const token=document.createElement('div'); token.className='token';
-      setEmojiIcon(token, emoji); token.style.filter='drop-shadow(0 0 4px '+color+')';
+      token.textContent=emoji; token.style.filter='drop-shadow(0 0 4px '+color+')';
       div.appendChild(token);
     }
     grid.appendChild(div);
@@ -761,7 +502,7 @@ function renderAll(){
   const badgeEl=document.getElementById('player-badge');
   if(state.setupDone&&state.player){
     badgeEl.style.display='flex';
-    setEmojiIcon(document.getElementById('player-token-display'), state.player.emoji||'🐺');
+    document.getElementById('player-token-display').textContent=state.player.emoji||'🐺';
     document.getElementById('player-token-display').style.background=state.player.color||'#7c5cff';
     document.getElementById('player-name-display').textContent=state.player.name||'Игрок';
   } else badgeEl.style.display='none';
