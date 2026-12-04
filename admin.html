@@ -324,6 +324,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
           <button class="theme-btn" id="theme-light" onclick="setTheme('light')">☀️ Светлая</button>
         </div>
       </div>
+      <div class="card"><h2>🔊 Звук</h2>
+        <label style="display:flex;align-items:center;gap:.5rem;font-size:.88rem;margin:.2rem 0 .85rem;cursor:pointer;">
+          <input type="checkbox" id="settings-sound-enabled" checked onchange="saveSoundSettings()"> Включить звук
+        </label>
+        <div class="form-group"><label>Громкость: <span id="settings-sound-volume-val">80%</span></label>
+          <input type="range" id="settings-sound-volume" min="0" max="100" value="80" oninput="previewSoundVolume()" onchange="saveSoundSettings()" style="width:100%;">
+        </div>
+        <p style="color:var(--text-muted);font-size:.82rem;line-height:1.45;margin:0;">Звук прокрутки и темы выпавшей игры. Браузер включает звук после первого клика по странице.</p>
+      </div>
       <div class="card"><h2>👤 Игрок</h2>
         <div class="form-group"><label>Имя</label><input type="text" id="settings-name" maxlength="24" placeholder="Имя игрока"></div>
         <div class="form-group"><label>Смайлик фишки</label><div class="picker-row" id="settings-emoji-picker"></div></div>
@@ -460,7 +469,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
           <div id="game-roll-controls" style="display:flex; gap:.4rem; justify-content:center; flex-wrap:wrap; margin-bottom:.5rem;">
             <button class="btn btn-primary" type="button" id="btn-start-roll" onclick="startGameRoll()" style="padding:.45rem .8rem; font-size:.9rem;">🎲 Крутить</button>
             <button class="btn btn-secondary" type="button" id="btn-stop-roll" onclick="stopGameRoll()" style="display:none; padding:.45rem .8rem; font-size:.9rem;">Стоп</button>
-            <button class="btn btn-secondary" type="button" id="btn-instant-roll" onclick="instantGameRoll()" style="padding:.45rem .7rem; font-size:.85rem;">На ультратоненького</button>
+            <button class="btn btn-secondary" type="button" id="btn-instant-roll" onclick="instantGameRoll()" style="display:none; padding:.45rem .7rem; font-size:.85rem;">На ультратоненького</button>
           </div>
           <div id="game-roll-links" style="display:flex; gap:.4rem; justify-content:center; flex-wrap:wrap;">
             <a id="link-youtube" class="btn" target="_blank" style="text-decoration:none; border:2px solid #555; color:#666; background:transparent; padding:.3rem .6rem; border-radius:7px; font-weight:700; font-size:.85rem; pointer-events:none; opacity:.45;">YT</a>
@@ -819,6 +828,7 @@ function init(){
   applyAppColors(state.appColors||DEFAULT_APP_COLORS);
   selectInPicker('emoji-picker',state.player.emoji||'🐺',true);
   selectInPicker('color-picker',state.player.color||'#7c5cff',false);
+  initRggSound();
   syncSettingsUI();
   renderChangelog();
   renderAll();
@@ -1131,12 +1141,445 @@ function openGamePickModal(){
   if(info) info.innerHTML=(p.direction==='reroll'?'Реролл на клетке ':'Клетка ')+'<strong>'+p.to+'</strong> · <span style="color:'+(isPlat?'var(--platform)':'var(--special)')+'">'+esc(p.cellType||'—')+'</span>'+countHtml;
   const inp=document.getElementById('game-name-input');
   if(inp) inp.value='';
+  cancelGameRoll();
   state.phase='waiting_game';
   openModal('modal-game');
   updateGameCatalogHints();
 }
 
-let gameRoll = { timer:null, phase:'idle', list:[], target:null, currentIndex:0, speed:55 };
+// ===== RGG ROLL: PARAMETERS (original rgg_roll.exe 0.9.8.29) =====
+// All randomisation / spin-timing parameters live here in one place.
+const RGG_ROLL = {
+  // --- Shuffle (Fisher-Yates, as in the original) ---
+  SHUFFLE_PASSES: 6,            // passes over the list before every roll
+  SHUFFLE_PASSES_SMALL: 4,      // passes for small lists
+  SHUFFLE_SMALL_LIST_LIMIT: 50, // list is "small" if it has fewer games than this
+  // No repeat exclusion: every roll reshuffles the whole list from scratch.
+
+  // --- Gacha / gold games (OFF by default) ---
+  // When it fires, the game is rolled from the GAME_LISTS['Gold'] list instead of the cell's list.
+  GACHA_ENABLED: false,
+  // Original: Random.Next(1, gachaChance) == 1. Next() upper bound is EXCLUSIVE,
+  // so the real chance is 1/(gachaChance-1) = 1/9 ~ 11.1%, not 1/10. Kept like the original.
+  GACHA_CHANCE: 10,
+  GACHA_PITY_ENABLED: false,    // guaranteed gold after GARANT_VALUE rolls without gold (pity)
+  GARANT_VALUE: 10,
+  // Wheel parameters (original values). The wheel here has no gold list, so they are NOT wired yet:
+  GACHA_CHANCE_WHEEL: 20,       // Random.Next(1, 20) == 1  -> 1/19
+  GARANT_VALUE_WHEEL: 25,
+
+  // --- Spin (tape, result is the centre row) ---
+  STOP_LENGTH: 500,             // original StopLength
+  // stopwheel = randInt(STOP_LENGTH - floor(STOP_LENGTH/STOP_DIV), STOP_LENGTH) -> 429..499 ticks of fast spin
+  STOP_DIV: 7,
+  TICK_START: 5,                // tick counter (mas_j) starts at 5
+  BASE_INTERVAL_MS: 60,         // original base tick (scaled by DURATION_SCALE)
+  DECEL_DIV: 8,                 // after stopwheel: interval += floor(interval/8) + FLATSTOP
+  FLATSTOP: 0,                  // extra flat ms added to each slowdown step
+  // Original grew the interval only when the tape passed the END of the list, so on long lists a roll lasted
+  // minutes. Here slowdown is applied every tick after stopwheel. true = reproduce the original behaviour.
+  DECEL_ONLY_AT_LIST_END: false,
+  FAST_PHASE_MAX_INTERVAL_MS: 1500, // interval > this ends the fast/slowdown phase (scaled)
+  HOLD_MS: 3000,                // timer2: pause before the final steps (scaled)
+  FINAL_STEPS_MIN: 1,           // final steps: randInt(1, 5) = 1..4
+  FINAL_STEPS_MAX_EXCL: 5,
+  FINAL_TICK_MS: 60,            // tick of the final steps, timer3 (scaled)
+  // Original timings (scale 1) averaged ~42 s. 1/1.5 keeps the same shape (fast + slowdown + hold + finish) at ~28 s.
+  DURATION_SCALE: 1/1.5,
+  // In the original the Roll button was re-enabled 5000 ms after the start, which let you
+  // restart mid-animation. Here it stays hidden/disabled until the result is shown.
+  ULTRA_STOP_MIN_MS: 60,        // "ultra stop": stop after randInt(60, 200) ms
+  ULTRA_STOP_MAX_EXCL: 200
+};
+
+// System.Random.Next(min, maxExclusive) analogue: integer in [min, maxExclusive)
+function randInt(min, maxExcl){
+  if(maxExcl <= min) return min;
+  return min + Math.floor(Math.random()*(maxExcl - min));
+}
+
+// One Fisher-Yates pass exactly as in the original: for i = len-1..0: j = Next(i) -> [0,i), swap(i,j).
+// (Because j < i the pass is Sattolo-like - an element never stays in place; kept for fidelity.)
+function rggShufflePass(a){
+  for(let i=a.length-1; i>=0; i--){
+    const j = randInt(0, i);
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+}
+function rggShufflePasses(len){
+  return len < RGG_ROLL.SHUFFLE_SMALL_LIST_LIMIT ? RGG_ROLL.SHUFFLE_PASSES_SMALL : RGG_ROLL.SHUFFLE_PASSES;
+}
+// Returns a new shuffled copy; reshuffled on every roll, no repeat exclusion.
+function shuffleArray(arr){
+  const a = arr.slice();
+  const passes = rggShufflePasses(a.length);
+  for(let p=0; p<passes; p++) rggShufflePass(a);
+  return a;
+}
+
+// Number of fast-spin ticks before slowdown: randInt(500 - floor(500/7), 500) = 429..499
+function rggStopWheel(){
+  const L = RGG_ROLL.STOP_LENGTH;
+  return randInt(L - Math.floor(L / RGG_ROLL.STOP_DIV), L);
+}
+// Next tick interval during slowdown (integer maths like C# int)
+function rggDurationMs(base){
+  const s = RGG_ROLL.DURATION_SCALE;
+  const scale = (typeof s === 'number' && s > 0) ? s : 1;
+  return Math.max(1, Math.round(base * scale));
+}
+function rggNextInterval(iv){
+  return iv + Math.floor(iv / RGG_ROLL.DECEL_DIV) + RGG_ROLL.FLATSTOP;
+}
+
+// Gacha decision. g = {count:number}; returns true if the gold list should be used. Counter grows every roll
+// and is reset to 0 when the gacha fires.
+function rggGachaRoll(g){
+  g.count = (g.count||0) + 1;
+  let hit = false;
+  if(RGG_ROLL.GACHA_PITY_ENABLED && g.count >= RGG_ROLL.GARANT_VALUE) hit = true;
+  else if(randInt(1, RGG_ROLL.GACHA_CHANCE) === 1) hit = true;
+  if(hit) g.count = 0;
+  return hit;
+}
+// ===== /RGG ROLL: PARAMETERS =====
+
+let gameRoll = { timer:null, ultraTimer:null, startedAt:0, phase:'idle', list:[], target:null, currentIndex:0, speed:RGG_ROLL.BASE_INTERVAL_MS };
+
+// ===== RGG ROLL: AUDIO (original rgg_roll.exe 0.9.8.29 + web pack) =====
+// Sound files are the .ogg pack from the web version of RGG Roll (WAVs were too large).
+// Theme map is kept in audio/list.dat and embedded here so it works without fetch (file://).
+const RGG_SOUND = {
+  DIR: 'audio/',
+  DEFAULT_START: 'audio/roll.ogg',
+  FALLBACK_THEME: 'audio/stop.ogg', // original getSound() default when no list.dat key matches
+  THEME_DELAY_MS: 400,              // as in RGG_Roll_Web
+  // Start-sound exceptions: exact list/cell name, as in Form1.button1_Click
+  START_EXCEPTIONS: [
+    {names:['NEC PC-98','Touhou'], src:'audio/bad_apple.ogg'},
+    {names:['Замок'], src:'audio/Rabi.ogg'}
+  ],
+  // Start sounds for special lists, as in Form1.ButtonPressAction
+  START_BY_LIST: {
+    Mario:'audio/mario_coin.ogg',
+    Megaman:'audio/megaman_snd.ogg',
+    Castlevania:'audio/castlevania_snd.ogg',
+    Sonic:'audio/sonic_ring.ogg',
+    Capcom:'audio/capcom_snd.ogg',
+    Konami:'audio/konami_snd.ogg',
+    Playstation:'audio/playstation.ogg'
+  },
+  // [keyword, filename] in list.dat order; match is gameName.includes(keyword), first hit wins (as in getSound)
+  MAP: [
+  ['Super Mario','smb.ogg'],
+  ['Final Fantasy','ff.ogg'],
+  ['Fire Emblem','fe.ogg'],
+  ['Zelda','zelda.ogg'],
+  ['Pepsiman','secret.ogg'],
+  ['Contra','contra.ogg'],
+  ['Castlevania','castla.ogg'],
+  ['Donkey Kong','dk.ogg'],
+  ['Sonic ','sonic.ogg'],
+  ['Metal Gear','mgs.ogg'],
+  ['Mega Man','mm.ogg'],
+  ['Megaman','mm.ogg'],
+  ['Rockman','mm.ogg'],
+  ['RockMan','mm.ogg'],
+  ['Metroid','metroid.ogg'],
+  ['Resident Evil','re.ogg'],
+  ['Mortal Kombat','mortal.ogg'],
+  ['Ninja Gaiden','ninja.ogg'],
+  ['Ninja Ryukenden','ninja.ogg'],
+  ['Barbie','barbie.ogg'],
+  ['Tetris','tetris.ogg'],
+  ['Pac-Man','pacman.ogg'],
+  ['Command & Conquer','cnc.ogg'],
+  ['X-COM','xcom.ogg'],
+  ['Smurf','no.ogg'],
+  ['Tintin','no.ogg'],
+  ['Pirat','pirate.ogg'],
+  ['pirat','pirate.ogg'],
+  ['One Piece','pirate.ogg'],
+  ['Jazz Jackrabbit','jj.ogg'],
+  ['Disney','disney.ogg'],
+  ['DuckTales','disney.ogg'],
+  ['TaleSpin','disney.ogg'],
+  ['Chip to Dale','disney.ogg'],
+  ['Chip \'n Dale','disney.ogg'],
+  ['Mickey','disney.ogg'],
+  ['Little Mermaid','disney.ogg'],
+  ['Sport','sport.ogg'],
+  ['Football','sport.ogg'],
+  ['FIFA','sport.ogg'],
+  ['NHL','sport.ogg'],
+  ['Madden','sport.ogg'],
+  ['NBA','sport.ogg'],
+  ['Basketball','sport.ogg'],
+  ['Volleyball','sport.ogg'],
+  ['Baseball','sport.ogg'],
+  ['Soccer','sport.ogg'],
+  ['Hockey','sport.ogg'],
+  ['Olympic','sport.ogg'],
+  ['Kirby','kirby.ogg'],
+  ['Batman','batman.ogg'],
+  ['Fight','fight.ogg'],
+  ['Mahjong','japan.ogg'],
+  ['Nihon','japan.ogg'],
+  ['Japan','japan.ogg'],
+  ['Sumo','japan.ogg'],
+  ['Earthworm Jim','jim.ogg'],
+  ['Lost Vikings','lv.ogg'],
+  ['McDonald','mc.ogg'],
+  ['M.C. Kids','mc.ogg'],
+  ['Pokemon','poke.ogg'],
+  ['Racing','dejavu.ogg'],
+  ['Race','dejavu.ogg'],
+  ['Rally','dejavu.ogg'],
+  ['Dragon Ball','chala.ogg'],
+  ['Simpson','simpsons.ogg']
+  ]
+};
+
+let rggSound = { enabled:true, volume:0.8, ctx:null, gain:null, source:null, fallback:null, themeTimer:null, buffers:{}, loading:{} };
+
+function ensureSoundState(){
+  if(typeof state.soundEnabled !== 'boolean') state.soundEnabled = true;
+  if(typeof state.soundVolume !== 'number' || state.soundVolume < 0 || state.soundVolume > 1) state.soundVolume = 0.8;
+  rggSound.enabled = state.soundEnabled;
+  rggSound.volume = state.soundVolume;
+}
+function rggAudioCtxClass(){
+  const root = (typeof window !== 'undefined') ? window : (typeof globalThis !== 'undefined' ? globalThis : null);
+  return (root && (root.AudioContext || root.webkitAudioContext)) || null;
+}
+function getRggAudioCtx(){
+  const AC = rggAudioCtxClass();
+  if(!AC) return null;
+  if(!rggSound.ctx){
+    try{ rggSound.ctx = new AC(); }catch(e){ console.warn('RGGV audio: cannot create AudioContext', e); return null; }
+  }
+  if(!rggSound.gain && rggSound.ctx){
+    try{
+      rggSound.gain = rggSound.ctx.createGain();
+      rggSound.gain.connect(rggSound.ctx.destination);
+    }catch(e){ console.warn('RGGV audio: cannot create gain', e); }
+  }
+  applySoundVolume();
+  return rggSound.ctx;
+}
+function applySoundVolume(){
+  const v = rggSound.enabled ? rggSound.volume : 0;
+  if(rggSound.gain && rggSound.gain.gain) rggSound.gain.gain.value = v;
+  if(rggSound.fallback){ rggSound.fallback.muted = false; rggSound.fallback.volume = v; }
+}
+// Resume AudioContext inside the user-gesture call stack (no media element play/pause).
+function resumeRggAudioFromGesture(){
+  const ctx = getRggAudioCtx();
+  if(ctx && ctx.state === 'suspended' && ctx.resume){
+    ctx.resume().catch(function(err){ console.warn('RGGV audio: AudioContext.resume failed', err); });
+  }
+  return ctx;
+}
+function preloadRggBuffer(url){
+  if(!url) return null;
+  if(rggSound.buffers[url]) return Promise.resolve(rggSound.buffers[url]);
+  if(rggSound.loading[url]) return rggSound.loading[url];
+  const ctx = getRggAudioCtx();
+  if(!ctx || !ctx.decodeAudioData || typeof fetch !== 'function') return null;
+  rggSound.loading[url] = fetch(url).then(function(res){
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    return res.arrayBuffer();
+  }).then(function(arr){
+    return ctx.decodeAudioData(arr.slice ? arr.slice(0) : arr);
+  }).then(function(buf){
+    rggSound.buffers[url] = buf;
+    delete rggSound.loading[url];
+    return buf;
+  }).catch(function(err){
+    console.warn('RGGV audio: failed to load', url, err);
+    delete rggSound.loading[url];
+    return null;
+  });
+  return rggSound.loading[url];
+}
+function preloadRggStartSounds(){
+  const urls = [RGG_SOUND.DEFAULT_START, RGG_SOUND.FALLBACK_THEME];
+  RGG_SOUND.START_EXCEPTIONS.forEach(function(ex){ urls.push(ex.src); });
+  Object.keys(RGG_SOUND.START_BY_LIST).forEach(function(k){ urls.push(RGG_SOUND.START_BY_LIST[k]); });
+  urls.forEach(function(u){ preloadRggBuffer(u); });
+  if(RGG_SOUND.MAP){
+    RGG_SOUND.MAP.forEach(function(pair){ preloadRggBuffer(rggSoundSrc(pair[1])); });
+  }
+}
+function initRggSound(){
+  ensureSoundState();
+  getRggAudioCtx();
+  if(!rggSound._preloaded){
+    rggSound._preloaded = true;
+    preloadRggStartSounds();
+  }
+  applySoundVolume();
+}
+function rggSoundSrc(file){
+  if(!file) return '';
+  if(/^https?:|^data:|^blob:|\//.test(file) || file.indexOf('audio/')===0) return file;
+  return RGG_SOUND.DIR + file;
+}
+function startSoundForContext(){
+  const cell = String((state.pendingMove && state.pendingMove.cellType) || '');
+  for(let i=0;i<RGG_SOUND.START_EXCEPTIONS.length;i++){
+    const ex = RGG_SOUND.START_EXCEPTIONS[i];
+    for(let j=0;j<ex.names.length;j++){
+      if(cell.toLowerCase() === ex.names[j].toLowerCase()) return ex.src;
+    }
+  }
+  const keys = Object.keys(RGG_SOUND.START_BY_LIST);
+  for(let i=0;i<keys.length;i++){
+    if(keys[i].toLowerCase() === cell.toLowerCase()) return RGG_SOUND.START_BY_LIST[keys[i]];
+  }
+  return RGG_SOUND.DEFAULT_START;
+}
+function findThemeSound(gameName){
+  const name = String(gameName||'');
+  const nameLower = name.toLowerCase();
+  for(let i=0;i<RGG_SOUND.MAP.length;i++){
+    const kw = RGG_SOUND.MAP[i][0];
+    const file = RGG_SOUND.MAP[i][1];
+    if(!kw || !file) continue;
+    if(nameLower.indexOf(kw.trim().toLowerCase()) !== -1) return file;
+  }
+  return null;
+}
+// Stop playback without leaving a paused HTMLAudioElement (that is what shows the tab media player).
+function clearFallbackAudio(){
+  const a = rggSound.fallback;
+  if(!a) return;
+  try{ a.pause(); }catch(e){}
+  try{ a.removeAttribute('src'); a.src = ''; a.load(); }catch(e){}
+}
+function stopRggSources(){
+  if(rggSound.source){
+    try{ rggSound.source.stop(); }catch(e){}
+    try{ rggSound.source.disconnect(); }catch(e){}
+    rggSound.source = null;
+  }
+  clearFallbackAudio();
+}
+function stopRggSounds(){
+  if(rggSound.themeTimer){ clearTimeout(rggSound.themeTimer); rggSound.themeTimer = null; }
+  stopRggSources();
+}
+function playViaBuffer(url){
+  const ctx = getRggAudioCtx();
+  const buf = rggSound.buffers[url];
+  if(!ctx || !buf || !rggSound.gain) return false;
+  stopRggSources();
+  try{
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(rggSound.gain);
+    applySoundVolume();
+    src.start(0);
+    rggSound.source = src;
+    src.onended = function(){ if(rggSound.source === src) rggSound.source = null; };
+    return true;
+  }catch(err){
+    console.warn('RGGV audio: BufferSource.start failed', url, err);
+    return false;
+  }
+}
+function playViaElement(url){
+  // Used only when the decoded buffer is not ready yet, and only from a click handler if possible.
+  stopRggSources();
+  let a = rggSound.fallback;
+  if(!a){
+    a = new Audio();
+    a.preload = 'auto';
+    a.controls = false;
+    a.autoplay = false;
+    a.muted = false;
+    try{ a.disableRemotePlayback = true; }catch(e){}
+    rggSound.fallback = a;
+  }
+  a.muted = false;
+  a.volume = rggSound.enabled ? rggSound.volume : 0;
+  a.src = url;
+  try{ a.currentTime = 0; }catch(e){}
+  const p = a.play();
+  if(p && p.then){
+    p.catch(function(err){ console.warn('RGGV audio: element.play() failed', url, err); });
+  }
+}
+function playRggUrl(url, fromGesture){
+  if(!url) return;
+  if(playViaBuffer(url)) return;
+  if(fromGesture) playViaElement(url);
+  else {
+    const pending = preloadRggBuffer(url);
+    if(pending && pending.then){
+      pending.then(function(buf){ if(buf) playViaBuffer(url); });
+    }
+  }
+}
+function playRollStartSound(){
+  initRggSound();
+  resumeRggAudioFromGesture(); // must stay synchronous in the «Крутить» click stack
+  if(!rggSound.enabled || rggSound.volume <= 0) return;
+  if(rggSound.themeTimer){ clearTimeout(rggSound.themeTimer); rggSound.themeTimer = null; }
+  const url = startSoundForContext();
+  playRggUrl(url, true);
+  preloadRggBuffer(url);
+}
+function playThemeForGame(name){
+  initRggSound();
+  if(!rggSound.enabled || rggSound.volume <= 0){
+    stopRggSources();
+    return;
+  }
+  const file = findThemeSound(name);
+  const url = rggSoundSrc(file || RGG_SOUND.FALLBACK_THEME);
+  preloadRggBuffer(url);
+  if(rggSound.themeTimer) clearTimeout(rggSound.themeTimer);
+  rggSound.themeTimer = setTimeout(function(){
+    rggSound.themeTimer = null;
+    if(!rggSound.enabled) return;
+    stopRggSources();
+    if(!playViaBuffer(url)){
+      playViaElement(url);
+    }
+  }, RGG_SOUND.THEME_DELAY_MS);
+}
+function previewSoundVolume(){
+  const sl = document.getElementById('settings-sound-volume');
+  const lab = document.getElementById('settings-sound-volume-val');
+  if(!sl) return;
+  const v = Math.max(0, Math.min(100, +sl.value || 0)) / 100;
+  if(lab) lab.textContent = Math.round(v*100) + '%';
+  rggSound.volume = v;
+  applySoundVolume();
+}
+function saveSoundSettings(){
+  initRggSound();
+  const cb = document.getElementById('settings-sound-enabled');
+  const sl = document.getElementById('settings-sound-volume');
+  state.soundEnabled = cb ? !!cb.checked : true;
+  state.soundVolume = sl ? Math.max(0, Math.min(100, +sl.value || 0)) / 100 : 0.8;
+  rggSound.enabled = state.soundEnabled;
+  rggSound.volume = state.soundVolume;
+  applySoundVolume();
+  if(!state.soundEnabled) stopRggSounds();
+  saveState();
+}
+function syncSoundSettingsUI(){
+  ensureSoundState();
+  const cb = document.getElementById('settings-sound-enabled');
+  const sl = document.getElementById('settings-sound-volume');
+  if(cb) cb.checked = !!state.soundEnabled;
+  if(sl) sl.value = Math.round(state.soundVolume * 100);
+  previewSoundVolume();
+}
+// ===== /RGG ROLL: AUDIO =====
+
 
 function getCurrentGameList(){
   const p = state.pendingMove;
@@ -1159,16 +1602,6 @@ function renderRollTitles(centerIdx){
   }
   el.innerHTML = lines.join('');
 }
-
-function shuffleArray(arr){
-  const a = arr.slice();
-  for(let i=a.length-1; i>0; i--){
-    const j = Math.floor(Math.random()*(i+1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
 
 function setRollLinksActive(active, name){
   const yt = document.getElementById('link-youtube');
@@ -1198,114 +1631,158 @@ function setRollLinksActive(active, name){
   }
 }
 
+function clearGameRollTimers(){
+  if(gameRoll.timer){ clearTimeout(gameRoll.timer); gameRoll.timer = null; }
+  if(gameRoll.ultraTimer){ clearTimeout(gameRoll.ultraTimer); gameRoll.ultraTimer = null; }
+}
+
+// Abort a running roll silently (modal closed / reopened).
+function cancelGameRoll(){
+  clearGameRollTimers();
+  if(typeof stopRggSounds==='function') stopRggSounds();
+  gameRoll.phase = 'idle';
+  setStartRollEnabled(true);
+  setRollingControls(false);
+}
+
+// Picks the list to roll from (gacha hook: may swap in the Gold list when enabled).
+function pickRollSourceList(){
+  let list = getCurrentGameList();
+  if(!list || !list.length) return list;
+  const p = state.pendingMove;
+  if(RGG_ROLL.GACHA_ENABLED && p && p.cellType !== 'Gold' && typeof GAME_LISTS !== 'undefined' && GAME_LISTS['Gold'] && GAME_LISTS['Gold'].length){
+    const g = { count: state.gachaCount || 0 };
+    const hit = rggGachaRoll(g);
+    state.gachaCount = g.count;
+    saveState();
+    if(hit){ showToast('Золотая игра!', 'success'); return GAME_LISTS['Gold']; }
+  }
+  return list;
+}
+
+function isGameRollActive(){
+  return gameRoll.phase !== 'idle' && gameRoll.phase !== 'done';
+}
+function setStartRollEnabled(on){
+  const sb = document.getElementById('btn-start-roll');
+  if(!sb) return;
+  sb.style.display = 'inline-flex';
+  sb.disabled = !on;
+}
+// «Стоп» and «На ультратоненького» are visible only while a roll is running.
+function setRollingControls(rolling){
+  const st = document.getElementById('btn-stop-roll');
+  const inst = document.getElementById('btn-instant-roll');
+  if(st) st.style.display = rolling ? 'inline-flex' : 'none';
+  if(inst) inst.style.display = rolling ? 'inline-flex' : 'none';
+}
 function startGameRoll(){
-  const list = getCurrentGameList();
-  if(!list || !list.length){ showToast('Нет списка для этой клетки','error'); return; }
-  gameRoll.list = shuffleArray(list);
-  gameRoll.target = Math.floor(Math.random()*gameRoll.list.length);
-  gameRoll.currentIndex = Math.floor(Math.random()*gameRoll.list.length);
+  // Ignore a click while a roll is already running (do not restart mid-animation).
+  if(isGameRollActive()) return;
+  const list = pickRollSourceList();
+  if(!list || !list.length){
+    showToast('Нет списка для этой клетки','error');
+    setStartRollEnabled(true);
+    setRollingControls(false);
+    return;
+  }
+  clearGameRollTimers();
+  gameRoll.list = shuffleArray(list);                 // reshuffle before every roll, no repeat exclusion
+  gameRoll.currentIndex = randInt(0, gameRoll.list.length);
+  gameRoll.target = gameRoll.currentIndex;            // result = whatever is in the centre when the tape stops
   gameRoll.phase = 'fast';
-  gameRoll.speed = 50;
-  gameRoll.ticks = 0;
-  gameRoll.peppered = false;
-  document.getElementById('btn-start-roll').style.display = 'none';
-  document.getElementById('btn-stop-roll').style.display = 'inline-flex';
-  document.getElementById('btn-instant-roll').style.display = 'inline-flex';
+  gameRoll.interval = rggDurationMs(RGG_ROLL.BASE_INTERVAL_MS);
+  gameRoll.speed = gameRoll.interval;
+  gameRoll.ticks = RGG_ROLL.TICK_START;               // mas_j
+  gameRoll.stopwheel = rggStopWheel();                // 429..499
+  gameRoll.finalSteps = 0;
+  gameRoll.startedAt = Date.now();
+  const sb = document.getElementById('btn-start-roll');
+  if(sb){ sb.style.display = 'none'; sb.disabled = true; }
+  setRollingControls(true);
   setRollLinksActive(false);
+  playRollStartSound();
   runGameRoll();
 }
 
 function runGameRoll(){
   if(gameRoll.timer) clearTimeout(gameRoll.timer);
-  // init timing state
-  if(!gameRoll.ticks){
-    gameRoll.ticks = 0;
-    gameRoll.fastTicks = 28 + Math.floor(Math.random()*12); // ~1.5-2.5s of steady spin
-    gameRoll.slowTicks = 18 + Math.floor(Math.random()*8);
-    gameRoll.peppered = false;
-  }
-  const step = ()=>{
-    gameRoll.ticks++;
-    gameRoll.currentIndex = (gameRoll.currentIndex + 1) % gameRoll.list.length;
+  const schedule = (ms)=>{ gameRoll.timer = setTimeout(step, ms); };
+  const advance = ()=>{
+    const n = gameRoll.list.length;
+    gameRoll.currentIndex = (gameRoll.currentIndex + 1) % n;
+    gameRoll.target = gameRoll.currentIndex;
     renderRollTitles(gameRoll.currentIndex);
-
+    return gameRoll.currentIndex === 0; // true = the tape just passed the end of the list
+  };
+  const step = ()=>{
+    gameRoll.timer = null;
     if(gameRoll.phase === 'fast'){
-      // steady normal speed
-      gameRoll.speed = 48 + Math.sin(gameRoll.ticks * 0.15) * 4;
-      if(gameRoll.ticks >= gameRoll.fastTicks){
-        gameRoll.phase = 'slow';
-        gameRoll.slowStartTick = gameRoll.ticks;
+      const wrapped = advance();
+      gameRoll.ticks++;
+      if(gameRoll.ticks >= gameRoll.stopwheel){
+        // slowdown: every tick (fix), or only at the list end (original behaviour, flag)
+        if(!RGG_ROLL.DECEL_ONLY_AT_LIST_END || wrapped){
+          gameRoll.interval = rggNextInterval(gameRoll.interval);
+        }
       }
-    } else if(gameRoll.phase === 'slow'){
-      const t = (gameRoll.ticks - gameRoll.slowStartTick) / gameRoll.slowTicks;
-      // smooth ease-out curve: starts near 55ms, ends ~320ms
-      const eased = 1 - Math.pow(1 - Math.min(t, 1), 2.2);
-      gameRoll.speed = 55 + eased * 270;
-      // optional pepper near the end of slowdown
-      if(!gameRoll.peppered && t > 0.72 && Math.random() < 0.12){
-        gameRoll.peppered = true;
-        const dir = Math.random() < 0.5 ? 1 : -1;
-        const jumps = 1 + Math.floor(Math.random()*3);
-        gameRoll.currentIndex = (gameRoll.currentIndex + dir*jumps + gameRoll.list.length) % gameRoll.list.length;
-        gameRoll.target = gameRoll.currentIndex; // stay consistent with what is shown
-      }
-      if(t >= 1){
-        gameRoll.phase = 'finish';
-        gameRoll.finishTicks = 0;
-        gameRoll.target = gameRoll.currentIndex; // lock to what is on screen
-      }
-    } else if(gameRoll.phase === 'finish'){
-      // lock onto whatever is currently centered — no jump to a different target
-      gameRoll.target = gameRoll.currentIndex;
-      gameRoll.finishTicks = (gameRoll.finishTicks||0) + 1;
-      gameRoll.speed = 220 + gameRoll.finishTicks * 30;
-      if(gameRoll.finishTicks > 6 || gameRoll.speed > 400){
-        finishGameRoll();
+      gameRoll.speed = gameRoll.interval;
+      if(gameRoll.interval > rggDurationMs(RGG_ROLL.FAST_PHASE_MAX_INTERVAL_MS)){
+        gameRoll.phase = 'hold';
+        schedule(rggDurationMs(RGG_ROLL.HOLD_MS)); // timer2
         return;
       }
-      // do not advance further
-      gameRoll.timer = setTimeout(step, Math.max(30, gameRoll.speed));
-      return;
+      schedule(gameRoll.interval);
+    } else if(gameRoll.phase === 'hold'){
+      gameRoll.phase = 'final';
+      gameRoll.finalSteps = randInt(RGG_ROLL.FINAL_STEPS_MIN, RGG_ROLL.FINAL_STEPS_MAX_EXCL); // 1..4
+      gameRoll.speed = rggDurationMs(RGG_ROLL.FINAL_TICK_MS);
+      step();
+    } else if(gameRoll.phase === 'final'){
+      if(gameRoll.finalSteps > 0){
+        advance();
+        gameRoll.finalSteps--;
+        schedule(rggDurationMs(RGG_ROLL.FINAL_TICK_MS)); // timer3
+      } else {
+        finishGameRoll();
+      }
     }
-    gameRoll.timer = setTimeout(step, Math.max(30, gameRoll.speed));
   };
-  step();
+  schedule(0 + gameRoll.interval); // first tick after one base interval
 }
 
+// "Stop": during the fast phase start the slowdown right away (original "flat": stopwheel = 0);
+// during slowdown/hold/final stop on the currently centred game.
 function stopGameRoll(){
-  // skip remaining fast phase and go into slowdown
   if(gameRoll.phase === 'fast'){
-    gameRoll.phase = 'slow';
-    gameRoll.slowStartTick = gameRoll.ticks || 0;
-    gameRoll.speed = 90;
-  } else {
+    gameRoll.stopwheel = 0;
+  } else if(gameRoll.phase !== 'idle' && gameRoll.phase !== 'done'){
     finishGameRoll();
   }
 }
 
+// "Ultra stop": stop after randInt(60, 200) ms on whatever is in the centre.
 function instantGameRoll(){
-  const list = getCurrentGameList();
-  if(!list || !list.length){ showToast('Нет списка','error'); return; }
-  gameRoll.list = shuffleArray(list);
-  gameRoll.target = Math.floor(Math.random()*gameRoll.list.length);
-  gameRoll.currentIndex = gameRoll.target;
-  finishGameRoll();
+  // Only during an active roll (the button is hidden otherwise).
+  if(!isGameRollActive()) return;
+  if(gameRoll.ultraTimer) return;
+  gameRoll.ultraTimer = setTimeout(()=>{ gameRoll.ultraTimer = null; finishGameRoll(); }, randInt(RGG_ROLL.ULTRA_STOP_MIN_MS, RGG_ROLL.ULTRA_STOP_MAX_EXCL));
 }
 
 function finishGameRoll(){
-  if(gameRoll.timer) clearTimeout(gameRoll.timer);
+  clearGameRollTimers();
   gameRoll.phase = 'done';
-  gameRoll.currentIndex = gameRoll.target;
+  gameRoll.target = gameRoll.currentIndex; // the centred game is the result
   renderRollTitles(gameRoll.currentIndex);
   const name = gameRoll.list[gameRoll.target];
   const inp = document.getElementById('game-name-input');
   if(inp) inp.value = name;
-  document.getElementById('btn-start-roll').style.display = 'inline-flex';
-  document.getElementById('btn-stop-roll').style.display = 'none';
-  document.getElementById('btn-instant-roll').style.display = 'inline-flex';
+  setStartRollEnabled(true);
+  setRollingControls(false);
   setRollLinksActive(true, name);
   if(typeof updateGameCatalogHints === 'function') updateGameCatalogHints();
   showToast('Выпало: ' + name, 'success');
+  playThemeForGame(name);
 }
 
 function copyRolledGame(){
@@ -1598,6 +2075,7 @@ function syncSettingsUI(){
   selectInPicker('settings-color-picker',settingsColor,false);
   updateSettingsPreview(); syncColorInputs(); applyTheme(state.theme||'dark');
   if(typeof syncGithubSettingsUI==='function') syncGithubSettingsUI();
+  if(typeof syncSoundSettingsUI==='function') syncSoundSettingsUI();
 }
 function updateSettingsPreview(){
   const token=document.getElementById('settings-preview-token'), nameEl=document.getElementById('settings-preview-name');
@@ -2359,7 +2837,7 @@ function openModal(id){
     if(inp) setTimeout(function(){inp.focus();},40);
   }
 }
-function closeModal(id){const el=document.getElementById(id); if(el) el.classList.remove('open');}
+function closeModal(id){const el=document.getElementById(id); if(el) el.classList.remove('open'); if(id==='modal-game' && typeof cancelGameRoll==='function') cancelGameRoll();}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function today(){return new Date().toISOString().slice(0,10);}
 function formatDate(d){if(!d) return '—'; const p=String(d).slice(0,10).split('-'); return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:d;}
