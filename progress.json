@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "2.23",
-  "exportedAt": "2026-12-04T13:58:38.897Z",
+  "exportedAt": "2026-12-04T13:58:46.265Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -784,19 +784,17 @@
         "cellNum": 28,
         "cellType": "DS",
         "game": "Jewel Match",
-        "status": "Играется",
-        "time": null,
+        "status": "Пройдено",
+        "time": "1 мин",
         "rating": null,
-        "comment": ""
+        "comment": "",
+        "timeMinutes": 1,
+        "wheelSpins": 0,
+        "piggyDeposit": 1
       }
     ],
-    "phase": "playing",
-    "currentGame": {
-      "name": "Jewel Match",
-      "cellType": "DS",
-      "cellNum": 28,
-      "logId": "mx91jw4c6j9rt"
-    },
+    "phase": "waiting_dice",
+    "currentGame": null,
     "pendingMove": null,
     "lastDice": 2,
     "rules": "",
@@ -1575,9 +1573,9 @@
         "key": "luck_kick"
       }
     ],
-    "inventoryRerolls": 0,
-    "consecutiveDone": 1,
-    "piggyMinutes": 50,
+    "inventoryRerolls": 1,
+    "consecutiveDone": 2,
+    "piggyMinutes": 51,
     "piggyThreshold": 100,
     "currentGameSpinCosts": [],
     "nextDiceDir": "forward",
@@ -1586,7 +1584,7 @@
     "wheelTimerActive": false,
     "timerBaseMin": 30,
     "timerStepMin": 5,
-    "wheelTimerPausedMs": 1739183,
+    "wheelTimerPausedMs": 0,
     "soundEnabled": true,
     "soundVolume": 0.8,
     "wheelTimerSegmentMs": 0
