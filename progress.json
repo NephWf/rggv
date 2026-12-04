@@ -1,14 +1,14 @@
 {
   "app": "RGGV by NW",
   "version": "3.0",
-  "exportedAt": "2026-12-04T19:00:48.640Z",
+  "exportedAt": "2026-12-04T19:01:00.059Z",
   "state": {
     "player": {
       "name": "NephWolf",
       "emoji": "🐺",
       "color": "#20c997"
     },
-    "position": 34,
+    "position": 23,
     "cells": [
       null,
       {
@@ -141,11 +141,11 @@
       },
       {
         "type": "Comix",
-        "revealed": true
+        "revealed": false
       },
       {
         "type": "GC",
-        "revealed": true
+        "revealed": false
       },
       {
         "type": "Dreamcast",
@@ -767,89 +767,23 @@
         "cellNum": 23,
         "cellType": "Castlevania",
         "game": "Castlevania II: Belmont's Revenge (GBC)",
-        "status": "Пройдено",
+        "status": "Играется",
         "time": "3 ч 50 мин",
         "rating": null,
         "comment": "",
         "timeMinutes": 230,
-        "wheelSpins": 6,
-        "piggyDeposit": 0
-      },
-      {
-        "id": "mx91jw4c6j9rt",
-        "hod": 23,
-        "date": "2026-12-04",
-        "dice": 2,
-        "move": "23 → 28 (кубик 2 + 3 очк.)",
-        "cellNum": 28,
-        "cellType": "DS",
-        "game": "Jewel Match",
-        "status": "Пройдено",
-        "time": "1 мин",
-        "rating": null,
-        "comment": "",
-        "timeMinutes": 1,
-        "wheelSpins": 0,
-        "piggyDeposit": 1
-      },
-      {
-        "id": "mx9224mon5gw1",
-        "hod": 24,
-        "date": "2026-12-04",
-        "dice": 1,
-        "move": "28 → 29",
-        "cellNum": 29,
-        "cellType": "SMD",
-        "game": "Second Samurai (SMD)",
-        "status": "Пройдено",
-        "time": "0",
-        "rating": null,
-        "comment": "",
-        "timeMinutes": 0,
-        "wheelSpins": 0,
-        "piggyDeposit": 0
-      },
-      {
-        "id": "mx924mu4h296t",
-        "hod": 25,
-        "date": "2026-12-04",
-        "dice": 4,
-        "move": "29 → 33",
-        "cellNum": 33,
-        "cellType": "Comix",
-        "game": "Marvel Nemesis: Rise of the Imperfects (PlayStation 2)",
-        "status": "Пройдено",
-        "time": "0",
-        "rating": null,
-        "comment": "",
-        "timeMinutes": 0,
-        "wheelSpins": 0,
-        "piggyDeposit": 0
-      },
-      {
-        "id": "mx92mt2vq5xmv",
-        "hod": 26,
-        "date": "2026-12-04",
-        "dice": 1,
-        "move": "33 → 34",
-        "cellNum": 34,
-        "cellType": "GC",
-        "game": "Lego Star Wars: The Video Game",
-        "status": "Играется",
-        "time": null,
-        "rating": null,
-        "comment": ""
+        "wheelSpins": 6
       }
     ],
     "phase": "playing",
     "currentGame": {
-      "name": "Lego Star Wars: The Video Game",
-      "cellType": "GC",
-      "cellNum": 34,
-      "logId": "mx92mt2vq5xmv"
+      "name": "Castlevania II: Belmont's Revenge (GBC)",
+      "cellType": "Castlevania",
+      "cellNum": 23,
+      "logId": "mtudaw2wutcod"
     },
     "pendingMove": null,
-    "lastDice": 1,
+    "lastDice": 5,
     "rules": "",
     "setupDone": true,
     "theme": "dark",
@@ -861,9 +795,17 @@
       "green": "#3dd68c",
       "red": "#ff6b6b"
     },
-    "points": -2,
+    "points": 3,
     "currentGameSpins": 1,
-    "currentGameWheelMinutes": 30,
+    "currentGameWheelMinutes": 230,
+    "currentGameSpinCosts": [
+      30,
+      35,
+      40,
+      45,
+      50,
+      30
+    ],
     "spinHistory": [
       {
         "id": "mt0hx8qcufow8",
@@ -1436,17 +1378,6 @@
         "delta": 3,
         "pointsAfter": 3,
         "cost": 30
-      },
-      {
-        "id": "mx9cmwfg3srqy",
-        "date": "2026-12-04",
-        "game": "Lego Star Wars: The Video Game",
-        "gameId": "mx92mt2vq5xmv",
-        "title": "Орел орел или решка решка",
-        "detail": "решка → -2",
-        "delta": -2,
-        "pointsAfter": -2,
-        "cost": 30
       }
     ],
     "wheelItems": [
@@ -1637,22 +1568,19 @@
         "key": "luck_kick"
       }
     ],
-    "inventoryRerolls": 3,
-    "consecutiveDone": 4,
-    "piggyMinutes": 51,
+    "inventoryRerolls": 0,
+    "consecutiveDone": 0,
+    "piggyMinutes": 50,
     "piggyThreshold": 100,
-    "currentGameSpinCosts": [
-      30
-    ],
-    "nextDiceDir": "forward",
+    "nextDiceDir": "back",
     "availableSpins": 0,
-    "wheelTimerEndsAt": 1796412632584,
-    "wheelTimerActive": true,
+    "wheelTimerEndsAt": 0,
+    "wheelTimerActive": false,
     "timerBaseMin": 30,
     "timerStepMin": 5,
-    "wheelTimerPausedMs": 0,
+    "wheelTimerPausedMs": 1796917,
     "soundEnabled": true,
     "soundVolume": 0.8,
-    "wheelTimerSegmentMs": 1800000
+    "wheelTimerSegmentMs": 0
   }
 }
