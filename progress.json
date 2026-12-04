@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "2.23",
-  "exportedAt": "2026-12-04T14:04:51.770Z",
+  "exportedAt": "2026-12-04T14:04:55.956Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -801,19 +801,17 @@
         "cellNum": 29,
         "cellType": "SMD",
         "game": "Second Samurai (SMD)",
-        "status": "Играется",
-        "time": null,
+        "status": "Пройдено",
+        "time": "0",
         "rating": null,
-        "comment": ""
+        "comment": "",
+        "timeMinutes": 0,
+        "wheelSpins": 0,
+        "piggyDeposit": 0
       }
     ],
-    "phase": "playing",
-    "currentGame": {
-      "name": "Second Samurai (SMD)",
-      "cellType": "SMD",
-      "cellNum": 29,
-      "logId": "mx9224mon5gw1"
-    },
+    "phase": "waiting_dice",
+    "currentGame": null,
     "pendingMove": null,
     "lastDice": 1,
     "rules": "",
@@ -1592,20 +1590,20 @@
         "key": "luck_kick"
       }
     ],
-    "inventoryRerolls": 1,
-    "consecutiveDone": 2,
+    "inventoryRerolls": 2,
+    "consecutiveDone": 3,
     "piggyMinutes": 51,
     "piggyThreshold": 100,
     "currentGameSpinCosts": [],
     "nextDiceDir": "forward",
     "availableSpins": 0,
-    "wheelTimerEndsAt": 1796394889769,
-    "wheelTimerActive": true,
+    "wheelTimerEndsAt": 0,
+    "wheelTimerActive": false,
     "timerBaseMin": 30,
     "timerStepMin": 5,
     "wheelTimerPausedMs": 0,
     "soundEnabled": true,
     "soundVolume": 0.8,
-    "wheelTimerSegmentMs": 1800000
+    "wheelTimerSegmentMs": 0
   }
 }
