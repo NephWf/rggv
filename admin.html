@@ -379,7 +379,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
         </div>
       </div>
       <div class="card"><h2>📦 Версия и история</h2>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">Текущая версия: <strong style="color:var(--accent);" id="settings-version">2.16</strong></p>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">Текущая версия: <strong style="color:var(--accent);" id="settings-version">2.17</strong></p>
         <div id="changelog-list" class="changelog-list"></div>
       </div>
     </div>
@@ -472,8 +472,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
             <button class="btn btn-secondary" type="button" id="btn-instant-roll" onclick="instantGameRoll()" style="display:none; padding:.45rem .7rem; font-size:.85rem;">На ультратоненького</button>
           </div>
           <div id="game-roll-links" style="display:flex; gap:.4rem; justify-content:center; flex-wrap:wrap;">
-            <a id="link-youtube" class="btn" target="_blank" style="text-decoration:none; border:2px solid #555; color:#666; background:transparent; padding:.3rem .6rem; border-radius:7px; font-weight:700; font-size:.85rem; pointer-events:none; opacity:.45;">YT</a>
-            <a id="link-gamefaqs" class="btn" target="_blank" style="text-decoration:none; border:2px solid #555; color:#666; background:transparent; padding:.3rem .6rem; border-radius:7px; font-weight:700; font-size:.85rem; pointer-events:none; opacity:.45;">GFAQs</a>
+            <a id="link-youtube" class="btn" target="_blank" rel="noopener noreferrer" style="text-decoration:none; border:2px solid #555; color:#666; background:transparent; padding:.3rem .6rem; border-radius:7px; font-weight:700; font-size:.85rem; pointer-events:none; opacity:.45;">YT</a>
+            <a id="link-gamefaqs" class="btn" target="_blank" rel="noopener noreferrer" style="text-decoration:none; border:2px solid #555; color:#666; background:transparent; padding:.3rem .6rem; border-radius:7px; font-weight:700; font-size:.85rem; pointer-events:none; opacity:.45;">GFAQs</a>
+            <a id="link-romspure" class="btn" target="_blank" rel="noopener noreferrer" style="text-decoration:none; border:2px solid #555; color:#666; background:transparent; padding:.3rem .6rem; border-radius:7px; font-weight:700; font-size:.85rem; pointer-events:none; opacity:.45;">ROM</a>
             <button class="btn" type="button" id="btn-copy-roll" onclick="copyRolledGame()" title="Копировать" disabled style="border:2px solid #555; color:#666; background:transparent; padding:.3rem .5rem; border-radius:7px; font-size:1rem; opacity:.45; cursor:not-allowed;">📋</button>
           </div>
         </div>
@@ -526,7 +527,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
   </div></div>
 
 </div>
-<footer>RGGV by NW · v<span id="app-version">2.16</span> · Данные хранятся локально в браузере</footer>
+<footer>RGGV by NW · v<span id="app-version">2.17</span> · Данные хранятся локально в браузере</footer>
 <div class="modal-overlay" id="modal-catalog"><div class="modal wide">
     <h3>📚 Архив игр</h3>
     <div class="form-group"><label>Поиск</label><input type="text" id="catalog-search" placeholder="Название / платформа / ивент" oninput="renderCatalogList('catalog-body','catalog-search','catalog-filter')"></div>
@@ -546,11 +547,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
   </div></div>
 <div class="toast" id="toast"></div>
 <script>
-const APP_VERSION = '2.16';
+const APP_VERSION = '2.17';
 const ARCHIVE_GAMES = [{"event": "SPRGGB NW", "date": "2024-01-06", "platform": "GBA", "game": "Mary-Kate and Ashley: Sweet 16 - Licensed to Drive", "status": "Пройдено", "comment": "Приятная, но душноватая симулятор таксиста. 5/10", "time": "4 ч 10 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-07", "platform": "SNES", "game": "Resident Evil Gaiden (GBC)", "status": "Пройдено", "comment": "Прикольный портативный резик, но блять послений босс идёт нахуй 6/10", "time": "7 ч", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-09", "platform": "GB", "game": "Undercover Cops Gaiden: Hakaishin Garumaa (GB)", "status": "Реролл", "comment": "Джапан онли", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-09", "platform": "GB", "game": "Krusty's Fun House / Asterix & Obelix", "status": "Пройдено", "comment": "Хороший платформер. 6/10", "time": "5 ч 6 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-10", "platform": "PSP", "game": "Asterix and Obelix Take on Caesar (GBC)", "status": "Пройдено", "comment": "Чисто мини игры для убивания времени. 5/10", "time": "3 ч 48 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-13", "platform": "SMD", "game": "Asterix & Obelix: Bash Them All (GBA)", "status": "Пройдено", "comment": "Прошёл ремейк уже пройденой игры на GB. Под конец игры просто бежал +D. 7/10", "time": "3 ч 17 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-13", "platform": "NES", "game": "F-15 Strike Eagle / Double Dribble", "status": "Пройдено", "comment": "Самый душный кликер. Автопилот просто забирает возможность нормально летать и остаётся только стрелять ракетами самонавидения. И выполнил ноудес челленж. 2/10", "time": "3 ч 55 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-15", "platform": "PS1", "game": "Metal Gear Solid", "status": "Пройдено", "comment": "2024-10-11 00:00:00", "time": "18 ч 5 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-21", "platform": "SNES", "game": "Ghoul Patrol", "status": "Реролл", "comment": "Ркролл по причине хуйня.", "time": "4 ч 6 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-12", "platform": "SNES", "game": "Donkey Kong Country", "status": "Пройдено", "comment": "В детстве была на GBA, далеко не проходил. Игра очень хорошая. 8/10", "time": "8 ч 39 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-16", "platform": "GB", "game": "Atlantis: The Lost Empire (GBA)", "status": "Пройдено", "comment": "Игра детства. 6/10", "time": "4 ч 8 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-18", "platform": "PSP", "game": "God of War: Chains of Olympus", "status": "Пройдено", "comment": "2024-10-07 00:00:00", "time": "7 ч 17 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-18", "platform": "SMD", "game": "God of War: Ghost of Sparta (PSP)", "status": "Пройдено", "comment": "2024-10-08 00:00:00", "time": "5 ч 58 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-19", "platform": "NES", "game": "Chip ’n Dale Rescue Rangers", "status": "Пройдено", "comment": "2024-10-07 00:00:00", "time": "29 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-19", "platform": "SNES", "game": "Chip ’n Dale Rescue Rangers 2 (NES)", "status": "Пройдено", "comment": "2024-10-07 00:00:00", "time": "32 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-19", "platform": "GB", "game": "Spider-Man (GBC)", "status": "Реролл", "comment": "Ркролл по причине хуйня.", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-23", "platform": "GB", "game": "Mega Man III (GB)", "status": "Пройдено", "comment": "", "time": "7 ч 6 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "SMD", "game": "Mega Man II (NES)", "status": "Пройдено", "comment": "", "time": "1 ч 45 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "NES", "game": "Ginga Denshou: Galaxy Odyssey", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "NES", "game": "Battle City", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "NES", "game": "Rambo", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "NES", "game": "Ikari Warriors II: Victory Road", "status": "Пройдено", "comment": "", "time": "3 ч 50 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-03-18", "platform": "NES", "game": "BioShock (STEAM)", "status": "Пройдено", "comment": "", "time": "10 ч", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-26", "platform": "SNES", "game": "Williams Arcade's Greatest Hits", "status": "Реролл", "comment": "Сборник Аркадных игра без хайскора", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-26", "platform": "SNES", "game": "Fuzzy Shooting", "status": "Реролл", "comment": "Демо", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-26", "platform": "SNES", "game": "Tri-Star", "status": "Реролл", "comment": "Игра для преблуды", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-26", "platform": "SNES", "game": "Super Castlevania IV", "status": "Пройдено", "comment": "", "time": "8 ч 40 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-28", "platform": "GBA", "game": "Garfield: The Search for Pooky", "status": "Пройдено", "comment": "", "time": "5 ч 40 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-30", "platform": "PS1", "game": "Skullmonkeys", "status": "Пройдено", "comment": "", "time": "6 ч 17 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-08-15", "platform": "GB", "game": "Lion King: Simba's Mighty Adventure", "status": "Пройдено", "comment": "", "time": "56 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-08-16", "platform": "NES", "game": "Castlevania III: Dracula’s Curse", "status": "Реролл", "comment": "", "time": "7 ч", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-08-23", "platform": "NES", "game": "Akumajou Densetsu", "status": "Пройдено", "comment": "", "time": "9 ч 40 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-09-17", "platform": "SMD", "game": "Sonic the Hedgehog 3", "status": "Пройдено", "comment": "", "time": "6 ч 40 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-05", "platform": "PSP", "game": "Captain Commando", "status": "Реролл", "comment": "", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-05", "platform": "PSP", "game": "Sengoku Basara Chronicle Heroes", "status": "Реролл", "comment": "Джапан онли", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-05", "platform": "PSP", "game": "Mobile Suit Gundam SEED: Federation vs ZAFT", "status": "Реролл", "comment": "Джапан онли", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-05", "platform": "PSP", "game": "Ultimate Ghosts 'n Goblins", "status": "Реролл", "comment": "Предметом", "time": "2 ч 5 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-06", "platform": "PSP", "game": "Mega Man Powered Up", "status": "Пройдено", "comment": "", "time": "1 ч 53 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-06", "platform": "GBA", "game": "X-Men: The Official Game", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-06", "platform": "GBA", "game": "Spider-Man: Battle for New York", "status": "Пройдено", "comment": "", "time": "3 ч", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-07", "platform": "PS1", "game": "Tigger's Honey Hunt", "status": "Пройдено", "comment": "", "time": "1 ч 33 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-09", "platform": "NES", "game": "Mega Man 4", "status": "Реролл", "comment": "Поддельный автограф", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-09", "platform": "NES", "game": "Mega Man 6", "status": "Пройдено", "comment": "", "time": "3 ч 13 мин", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "Big Mutha Truckers", "status": "Реролл", "comment": "Игра является симулятором.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "Pokemon - Sapphire Version", "status": "Реролл", "comment": "Игра является RPG.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "ESPN Great Outdoor Games - Bass Tournament", "status": "Реролл", "comment": "Игра является симулятором.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "Backyard Football 2006", "status": "Реролл", "comment": "Игра является спортивной.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "Rockman & Forte", "status": "Пройдено", "comment": "", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Triple Play 96", "status": "Реролл", "comment": "Игра является спортивной.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Wukong Waizhuan", "status": "Реролл", "comment": "Игра является RPG и UNL.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "King of Fighters '99, The", "status": "Реролл", "comment": "Игра является UNL, на китайском, не запускается.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Nightmare Circus", "status": "Реролл", "comment": "По gречине хуйня | +1 GB", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Mars Sample Program - Gnu Sierra (32X)", "status": "Реролл", "comment": "", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Wayne's World (SMD)", "status": "Реролл", "comment": "По gречине хуйня | +1 STEAM", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Da Hanghai Shidai II (SMD)", "status": "Реролл", "comment": "", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Comix Zone (SMD)", "status": "Реролл", "comment": "По gречине хуйня | +1 PS2", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-07-20", "platform": "SMD", "game": "Dashin' Desperadoes (SMD)", "status": "Играется", "comment": "", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-03", "platform": "GBA", "game": "Ultimate Puzzle Games", "status": "Пройдено", "comment": "", "time": "2 ч 48 мин", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-03", "platform": "NES", "game": "Darkwing Duck", "status": "Пройдено", "comment": "", "time": "5 ч", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-06", "platform": "PS2", "game": "Score International Baja 1000 - World Championship Off Road Racing", "status": "Реролл", "comment": "Игра является симулятором", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "PS2", "game": "Freekstyle", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "PS2", "game": "Bujingai", "status": "Пройдено", "comment": "Китайстий DMC", "time": "5 ч 23 мин", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "SNES", "game": "Ultima - The False Prophet", "status": "Реролл", "comment": "Игра является RPG", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "SNES", "game": "Super Air Diver 2", "status": "Реролл", "comment": "Игра является симулятором", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "SNES", "game": "Parlor! Mini 5 - Pachinko Jikki Simulation Game", "status": "Реролл", "comment": "Игра является симулятором(казино)", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "SNES", "game": "The Pirates of Dark Water", "status": "Реролл", "comment": "Предметом", "time": "3 ч 45 мин", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-08", "platform": "SNES", "game": "Yoshi’s Island", "status": "Пройдено", "comment": "", "time": "11 ч 15 мин", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "Brazooka's - Herois Nacionais", "status": "Реролл", "comment": "Игра явлчется Хоумбрю", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "Syd of Valis", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "Xin Qigai Wangzi", "status": "Реролл", "comment": "Игра является RPG", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "Fatman", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "RoboCop Versus The Terminator", "status": "Играется", "comment": "", "time": "", "source": "archive"}];
 const PIGGY_THRESHOLD = 100;
 const PREVIEW_ROWS = 15;
 const CHANGELOG = [
+  {version:'2.17', date:'2026-12-04', changes:[
+    'Прежняя скорость ленты при сокращённой прокрутке (около 29 с)',
+    'Кнопка ROM — поиск выпавшей игры на romspure.cc'
+  ]},
   {version:'2.16', date:'2026-12-04', changes:[
     'Ролл игр как в оригинальном RGG Roll: перемешивание, замедление ленты, стоп и ультрастоп',
     'Золотые игры — опция, по умолчанию выключена',
@@ -1177,23 +1182,25 @@ const RGG_ROLL = {
   GARANT_VALUE_WHEEL: 25,
 
   // --- Spin (tape, result is the centre row) ---
-  STOP_LENGTH: 500,             // original StopLength
-  // stopwheel = randInt(STOP_LENGTH - floor(STOP_LENGTH/STOP_DIV), STOP_LENGTH) -> 429..499 ticks of fast spin
+  // Duration is shortened by fewer fast-phase ticks, NOT by speeding up the tape.
+  // Original StopLength was 500 (stopwheel 429..499, ~42 s at 60 ms/tick).
+  // 250 → stopwheel 215..249, ~28.6 s average, same 60 ms tick and slowdown curve.
+  STOP_LENGTH: 250,
+  // stopwheel = randInt(STOP_LENGTH - floor(STOP_LENGTH/STOP_DIV), STOP_LENGTH) -> 215..249 ticks of fast spin
   STOP_DIV: 7,
   TICK_START: 5,                // tick counter (mas_j) starts at 5
-  BASE_INTERVAL_MS: 60,         // original base tick (scaled by DURATION_SCALE)
+  BASE_INTERVAL_MS: 60,         // tape speed: base tick (do not scale this — it is the visible speed)
   DECEL_DIV: 8,                 // after stopwheel: interval += floor(interval/8) + FLATSTOP
   FLATSTOP: 0,                  // extra flat ms added to each slowdown step
   // Original grew the interval only when the tape passed the END of the list, so on long lists a roll lasted
   // minutes. Here slowdown is applied every tick after stopwheel. true = reproduce the original behaviour.
   DECEL_ONLY_AT_LIST_END: false,
-  FAST_PHASE_MAX_INTERVAL_MS: 1500, // interval > this ends the fast/slowdown phase (scaled)
-  HOLD_MS: 3000,                // timer2: pause before the final steps (scaled)
+  FAST_PHASE_MAX_INTERVAL_MS: 1500, // interval > this ends the fast/slowdown phase
+  HOLD_MS: 3000,                // timer2: pause before the final steps
   FINAL_STEPS_MIN: 1,           // final steps: randInt(1, 5) = 1..4
   FINAL_STEPS_MAX_EXCL: 5,
-  FINAL_TICK_MS: 60,            // tick of the final steps, timer3 (scaled)
-  // Original timings (scale 1) averaged ~42 s. 1/1.5 keeps the same shape (fast + slowdown + hold + finish) at ~28 s.
-  DURATION_SCALE: 1/1.5,
+  FINAL_TICK_MS: 60,            // tick of the final steps (timer3)
+  // DURATION_SCALE was tried (1/1.5) but it sped up the tape. Duration is now controlled only by STOP_LENGTH.
   // In the original the Roll button was re-enabled 5000 ms after the start, which let you
   // restart mid-animation. Here it stays hidden/disabled until the result is shown.
   ULTRA_STOP_MIN_MS: 60,        // "ultra stop": stop after randInt(60, 200) ms
@@ -1231,11 +1238,6 @@ function rggStopWheel(){
   return randInt(L - Math.floor(L / RGG_ROLL.STOP_DIV), L);
 }
 // Next tick interval during slowdown (integer maths like C# int)
-function rggDurationMs(base){
-  const s = RGG_ROLL.DURATION_SCALE;
-  const scale = (typeof s === 'number' && s > 0) ? s : 1;
-  return Math.max(1, Math.round(base * scale));
-}
 function rggNextInterval(iv){
   return iv + Math.floor(iv / RGG_ROLL.DECEL_DIV) + RGG_ROLL.FLATSTOP;
 }
@@ -1611,11 +1613,24 @@ function renderRollTitles(centerIdx){
   el.innerHTML = lines.join('');
 }
 
+// Strip a trailing "(Platform)" suffix from a rolled title for site searches.
+function rollSearchTitle(name){
+  return String(name||'').replace(/\s*\([^)]+\)\s*$/, '').trim();
+}
+function styleRollLink(el, on, color){
+  if(!el) return;
+  if(on){
+    el.style.borderColor = color; el.style.color = color; el.style.opacity = '1'; el.style.pointerEvents = 'auto';
+  } else {
+    el.href = '#';
+    el.style.borderColor = '#555'; el.style.color = '#666'; el.style.opacity = '.45'; el.style.pointerEvents = 'none';
+  }
+}
 function setRollLinksActive(active, name){
   const yt = document.getElementById('link-youtube');
   const gf = document.getElementById('link-gamefaqs');
+  const rs = document.getElementById('link-romspure');
   const cp = document.getElementById('btn-copy-roll');
-  if(!yt || !gf || !cp) return;
   if(active && name){
     const cellType = (state.pendingMove && state.pendingMove.cellType) || '';
     const isPlatform = (typeof PLATFORMS !== 'undefined') && PLATFORMS.includes(cellType);
@@ -1626,16 +1641,15 @@ function setRollLinksActive(active, name){
       searchPlat = cellType;
     }
     const q = encodeURIComponent(searchPlat ? (name + ' ' + searchPlat) : name);
-    yt.href = 'https://www.youtube.com/results?search_query=' + q;
-    gf.href = 'https://gamefaqs.gamespot.com/search?game=' + encodeURIComponent(name);
-    yt.style.borderColor = '#ff0000'; yt.style.color = '#ff0000'; yt.style.opacity = '1'; yt.style.pointerEvents = 'auto';
-    gf.style.borderColor = '#4da6ff'; gf.style.color = '#4da6ff'; gf.style.opacity = '1'; gf.style.pointerEvents = 'auto';
-    cp.disabled = false; cp.style.borderColor = 'var(--border)'; cp.style.color = 'var(--text)'; cp.style.opacity = '1'; cp.style.cursor = 'pointer';
+    const title = rollSearchTitle(name);
+    if(yt){ yt.href = 'https://www.youtube.com/results?search_query=' + q; styleRollLink(yt, true, '#ff0000'); }
+    if(gf){ gf.href = 'https://gamefaqs.gamespot.com/search?game=' + encodeURIComponent(name); styleRollLink(gf, true, '#4da6ff'); }
+    // romspure.cc search form is GET /?s=<title>. minerva-archive.org has no URL that pre-fills/runs a search.
+    if(rs){ rs.href = 'https://romspure.cc/?s=' + encodeURIComponent(title); styleRollLink(rs, true, '#e2a017'); }
+    if(cp){ cp.disabled = false; cp.style.borderColor = 'var(--border)'; cp.style.color = 'var(--text)'; cp.style.opacity = '1'; cp.style.cursor = 'pointer'; }
   } else {
-    yt.href = '#'; gf.href = '#';
-    yt.style.borderColor = '#555'; yt.style.color = '#666'; yt.style.opacity = '.45'; yt.style.pointerEvents = 'none';
-    gf.style.borderColor = '#555'; gf.style.color = '#666'; gf.style.opacity = '.45'; gf.style.pointerEvents = 'none';
-    cp.disabled = true; cp.style.borderColor = '#555'; cp.style.color = '#666'; cp.style.opacity = '.45'; cp.style.cursor = 'not-allowed';
+    styleRollLink(yt, false); styleRollLink(gf, false); styleRollLink(rs, false);
+    if(cp){ cp.disabled = true; cp.style.borderColor = '#555'; cp.style.color = '#666'; cp.style.opacity = '.45'; cp.style.cursor = 'not-allowed'; }
   }
 }
 
@@ -1699,7 +1713,7 @@ function startGameRoll(){
   gameRoll.currentIndex = randInt(0, gameRoll.list.length);
   gameRoll.target = gameRoll.currentIndex;            // result = whatever is in the centre when the tape stops
   gameRoll.phase = 'fast';
-  gameRoll.interval = rggDurationMs(RGG_ROLL.BASE_INTERVAL_MS);
+  gameRoll.interval = RGG_ROLL.BASE_INTERVAL_MS;
   gameRoll.speed = gameRoll.interval;
   gameRoll.ticks = RGG_ROLL.TICK_START;               // mas_j
   gameRoll.stopwheel = rggStopWheel();                // 429..499
@@ -1735,22 +1749,22 @@ function runGameRoll(){
         }
       }
       gameRoll.speed = gameRoll.interval;
-      if(gameRoll.interval > rggDurationMs(RGG_ROLL.FAST_PHASE_MAX_INTERVAL_MS)){
+      if(gameRoll.interval > RGG_ROLL.FAST_PHASE_MAX_INTERVAL_MS){
         gameRoll.phase = 'hold';
-        schedule(rggDurationMs(RGG_ROLL.HOLD_MS)); // timer2
+        schedule(RGG_ROLL.HOLD_MS); // timer2
         return;
       }
       schedule(gameRoll.interval);
     } else if(gameRoll.phase === 'hold'){
       gameRoll.phase = 'final';
       gameRoll.finalSteps = randInt(RGG_ROLL.FINAL_STEPS_MIN, RGG_ROLL.FINAL_STEPS_MAX_EXCL); // 1..4
-      gameRoll.speed = rggDurationMs(RGG_ROLL.FINAL_TICK_MS);
+      gameRoll.speed = RGG_ROLL.FINAL_TICK_MS;
       step();
     } else if(gameRoll.phase === 'final'){
       if(gameRoll.finalSteps > 0){
         advance();
         gameRoll.finalSteps--;
-        schedule(rggDurationMs(RGG_ROLL.FINAL_TICK_MS)); // timer3
+        schedule(RGG_ROLL.FINAL_TICK_MS); // timer3
       } else {
         finishGameRoll();
       }
