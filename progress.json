@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "2.22",
-  "exportedAt": "2026-12-04T13:49:31.563Z",
+  "exportedAt": "2026-12-04T13:50:32.493Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -774,18 +774,30 @@
         "timeMinutes": 230,
         "wheelSpins": 6,
         "piggyDeposit": 0
+      },
+      {
+        "id": "mx91jw4c6j9rt",
+        "hod": 23,
+        "date": "2026-12-04",
+        "dice": 2,
+        "move": "23 → 28 (кубик 2 + 3 очк.)",
+        "cellNum": 28,
+        "cellType": "DS",
+        "game": "Jewel Match",
+        "status": "Играется",
+        "time": null,
+        "rating": null,
+        "comment": ""
       }
     ],
-    "phase": "waiting_game",
-    "currentGame": null,
-    "pendingMove": {
-      "from": 23,
-      "to": 28,
-      "dice": 2,
-      "moveStr": "23 → 28 (кубик 2 + 3 очк.)",
+    "phase": "playing",
+    "currentGame": {
+      "name": "Jewel Match",
       "cellType": "DS",
-      "direction": "forward"
+      "cellNum": 28,
+      "logId": "mx91jw4c6j9rt"
     },
+    "pendingMove": null,
     "lastDice": 2,
     "rules": "",
     "setupDone": true,
