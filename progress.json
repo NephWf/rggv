@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
-  "version": "2.14",
-  "exportedAt": "2026-12-04T10:55:22.560Z",
+  "version": "2.16",
+  "exportedAt": "2026-12-04T12:32:53.251Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -768,11 +768,11 @@
         "cellType": "Castlevania",
         "game": "Castlevania II: Belmont's Revenge (GBC)",
         "status": "Играется",
-        "time": "3 ч 50 мин",
+        "time": "5 ч 5 мин",
         "rating": null,
         "comment": "",
-        "timeMinutes": 230,
-        "wheelSpins": 6
+        "timeMinutes": 305,
+        "wheelSpins": 8
       }
     ],
     "phase": "playing",
@@ -1597,11 +1597,13 @@
       40
     ],
     "nextDiceDir": "back",
-    "availableSpins": 0,
-    "wheelTimerEndsAt": 1796384110253,
+    "availableSpins": 1,
+    "wheelTimerEndsAt": 1796389369085,
     "wheelTimerActive": true,
     "timerBaseMin": 30,
     "timerStepMin": 5,
-    "wheelTimerPausedMs": 0
+    "wheelTimerPausedMs": 0,
+    "soundEnabled": true,
+    "soundVolume": 0.8
   }
 }
