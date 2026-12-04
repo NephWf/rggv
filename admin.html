@@ -469,7 +469,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
           <div id="game-roll-controls" style="display:flex; gap:.4rem; justify-content:center; flex-wrap:wrap; margin-bottom:.5rem;">
             <button class="btn btn-primary" type="button" id="btn-start-roll" onclick="startGameRoll()" style="padding:.45rem .8rem; font-size:.9rem;">🎲 Крутить</button>
             <button class="btn btn-secondary" type="button" id="btn-stop-roll" onclick="stopGameRoll()" style="display:none; padding:.45rem .8rem; font-size:.9rem;">Стоп</button>
-            <button class="btn btn-secondary" type="button" id="btn-instant-roll" onclick="instantGameRoll()" style="padding:.45rem .7rem; font-size:.85rem;">На ультратоненького</button>
+            <button class="btn btn-secondary" type="button" id="btn-instant-roll" onclick="instantGameRoll()" style="display:none; padding:.45rem .7rem; font-size:.85rem;">На ультратоненького</button>
           </div>
           <div id="game-roll-links" style="display:flex; gap:.4rem; justify-content:center; flex-wrap:wrap;">
             <a id="link-youtube" class="btn" target="_blank" style="text-decoration:none; border:2px solid #555; color:#666; background:transparent; padding:.3rem .6rem; border-radius:7px; font-weight:700; font-size:.85rem; pointer-events:none; opacity:.45;">YT</a>
@@ -1538,8 +1538,7 @@ function cancelGameRoll(){
   if(typeof stopRggSounds==='function') stopRggSounds();
   gameRoll.phase = 'idle';
   setStartRollEnabled(true);
-  const st = document.getElementById('btn-stop-roll');
-  if(st) st.style.display = 'none';
+  setRollingControls(false);
 }
 
 // Picks the list to roll from (gacha hook: may swap in the Gold list when enabled).
@@ -1566,6 +1565,13 @@ function setStartRollEnabled(on){
   sb.style.display = 'inline-flex';
   sb.disabled = !on;
 }
+// «Стоп» and «На ультратоненького» are visible only while a roll is running.
+function setRollingControls(rolling){
+  const st = document.getElementById('btn-stop-roll');
+  const inst = document.getElementById('btn-instant-roll');
+  if(st) st.style.display = rolling ? 'inline-flex' : 'none';
+  if(inst) inst.style.display = rolling ? 'inline-flex' : 'none';
+}
 function startGameRoll(){
   // Ignore a click while a roll is already running (do not restart mid-animation).
   if(isGameRollActive()) return;
@@ -1573,6 +1579,7 @@ function startGameRoll(){
   if(!list || !list.length){
     showToast('Нет списка для этой клетки','error');
     setStartRollEnabled(true);
+    setRollingControls(false);
     return;
   }
   clearGameRollTimers();
@@ -1588,8 +1595,7 @@ function startGameRoll(){
   gameRoll.startedAt = Date.now();
   const sb = document.getElementById('btn-start-roll');
   if(sb){ sb.style.display = 'none'; sb.disabled = true; }
-  document.getElementById('btn-stop-roll').style.display = 'inline-flex';
-  document.getElementById('btn-instant-roll').style.display = 'inline-flex';
+  setRollingControls(true);
   setRollLinksActive(false);
   playRollStartSound();
   runGameRoll();
@@ -1651,12 +1657,10 @@ function stopGameRoll(){
   }
 }
 
-// "Ultra stop": stop after randInt(60, 200) ms on whatever is in the centre (starts a roll if idle).
+// "Ultra stop": stop after randInt(60, 200) ms on whatever is in the centre.
 function instantGameRoll(){
-  if(gameRoll.phase === 'idle' || gameRoll.phase === 'done'){
-    startGameRoll();
-    if(gameRoll.phase === 'idle' || gameRoll.phase === 'done') return; // no list
-  }
+  // Only during an active roll (the button is hidden otherwise).
+  if(!isGameRollActive()) return;
   if(gameRoll.ultraTimer) return;
   gameRoll.ultraTimer = setTimeout(()=>{ gameRoll.ultraTimer = null; finishGameRoll(); }, randInt(RGG_ROLL.ULTRA_STOP_MIN_MS, RGG_ROLL.ULTRA_STOP_MAX_EXCL));
 }
@@ -1670,8 +1674,7 @@ function finishGameRoll(){
   const inp = document.getElementById('game-name-input');
   if(inp) inp.value = name;
   setStartRollEnabled(true);
-  document.getElementById('btn-stop-roll').style.display = 'none';
-  document.getElementById('btn-instant-roll').style.display = 'inline-flex';
+  setRollingControls(false);
   setRollLinksActive(true, name);
   if(typeof updateGameCatalogHints === 'function') updateGameCatalogHints();
   showToast('Выпало: ' + name, 'success');
