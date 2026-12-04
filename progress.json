@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "2.23",
-  "exportedAt": "2026-12-04T14:05:00.310Z",
+  "exportedAt": "2026-12-04T14:06:40.237Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -808,18 +808,30 @@
         "timeMinutes": 0,
         "wheelSpins": 0,
         "piggyDeposit": 0
+      },
+      {
+        "id": "mx924mu4h296t",
+        "hod": 25,
+        "date": "2026-12-04",
+        "dice": 4,
+        "move": "29 → 33",
+        "cellNum": 33,
+        "cellType": "Comix",
+        "game": "Marvel Nemesis: Rise of the Imperfects (PlayStation 2)",
+        "status": "Играется",
+        "time": null,
+        "rating": null,
+        "comment": ""
       }
     ],
-    "phase": "waiting_game",
-    "currentGame": null,
-    "pendingMove": {
-      "from": 29,
-      "to": 33,
-      "dice": 4,
-      "moveStr": "29 → 33",
+    "phase": "playing",
+    "currentGame": {
+      "name": "Marvel Nemesis: Rise of the Imperfects (PlayStation 2)",
       "cellType": "Comix",
-      "direction": "forward"
+      "cellNum": 33,
+      "logId": "mx924mu4h296t"
     },
+    "pendingMove": null,
     "lastDice": 4,
     "rules": "",
     "setupDone": true,
