@@ -555,15 +555,18 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 <div id="rom-site-menu" class="rom-site-menu" hidden role="menu" aria-label="Сайт для поиска ROM">
   <button type="button" role="menuitem" class="rom-site-menu-item" data-host="romspure.cc" onclick="chooseRomSite(event)">romspure.cc</button>
   <button type="button" role="menuitem" class="rom-site-menu-item" data-host="gbaroms.ru" onclick="chooseRomSite(event)">gbaroms.ru</button>
-  <button type="button" role="menuitem" class="rom-site-menu-item" data-host="minerva-archive.org" onclick="chooseRomSite(event)">minerva-archive.org<span class="rom-site-menu-note">название копируется — вставь в поиск</span></button>
+  <button type="button" role="menuitem" class="rom-site-menu-item" data-host="minerva-archive.org" onclick="chooseRomSite(event)">minerva-archive.org<span id="rom-minerva-note" class="rom-site-menu-note">папка платформы или поиск</span></button>
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const APP_VERSION = '2.19';
+const APP_VERSION = '2.20';
 const ARCHIVE_GAMES = [{"event": "SPRGGB NW", "date": "2024-01-06", "platform": "GBA", "game": "Mary-Kate and Ashley: Sweet 16 - Licensed to Drive", "status": "Пройдено", "comment": "Приятная, но душноватая симулятор таксиста. 5/10", "time": "4 ч 10 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-07", "platform": "SNES", "game": "Resident Evil Gaiden (GBC)", "status": "Пройдено", "comment": "Прикольный портативный резик, но блять послений босс идёт нахуй 6/10", "time": "7 ч", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-09", "platform": "GB", "game": "Undercover Cops Gaiden: Hakaishin Garumaa (GB)", "status": "Реролл", "comment": "Джапан онли", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-09", "platform": "GB", "game": "Krusty's Fun House / Asterix & Obelix", "status": "Пройдено", "comment": "Хороший платформер. 6/10", "time": "5 ч 6 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-10", "platform": "PSP", "game": "Asterix and Obelix Take on Caesar (GBC)", "status": "Пройдено", "comment": "Чисто мини игры для убивания времени. 5/10", "time": "3 ч 48 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-13", "platform": "SMD", "game": "Asterix & Obelix: Bash Them All (GBA)", "status": "Пройдено", "comment": "Прошёл ремейк уже пройденой игры на GB. Под конец игры просто бежал +D. 7/10", "time": "3 ч 17 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-13", "platform": "NES", "game": "F-15 Strike Eagle / Double Dribble", "status": "Пройдено", "comment": "Самый душный кликер. Автопилот просто забирает возможность нормально летать и остаётся только стрелять ракетами самонавидения. И выполнил ноудес челленж. 2/10", "time": "3 ч 55 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-15", "platform": "PS1", "game": "Metal Gear Solid", "status": "Пройдено", "comment": "2024-10-11 00:00:00", "time": "18 ч 5 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-21", "platform": "SNES", "game": "Ghoul Patrol", "status": "Реролл", "comment": "Ркролл по причине хуйня.", "time": "4 ч 6 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-12", "platform": "SNES", "game": "Donkey Kong Country", "status": "Пройдено", "comment": "В детстве была на GBA, далеко не проходил. Игра очень хорошая. 8/10", "time": "8 ч 39 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-16", "platform": "GB", "game": "Atlantis: The Lost Empire (GBA)", "status": "Пройдено", "comment": "Игра детства. 6/10", "time": "4 ч 8 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-18", "platform": "PSP", "game": "God of War: Chains of Olympus", "status": "Пройдено", "comment": "2024-10-07 00:00:00", "time": "7 ч 17 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-18", "platform": "SMD", "game": "God of War: Ghost of Sparta (PSP)", "status": "Пройдено", "comment": "2024-10-08 00:00:00", "time": "5 ч 58 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-19", "platform": "NES", "game": "Chip ’n Dale Rescue Rangers", "status": "Пройдено", "comment": "2024-10-07 00:00:00", "time": "29 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-19", "platform": "SNES", "game": "Chip ’n Dale Rescue Rangers 2 (NES)", "status": "Пройдено", "comment": "2024-10-07 00:00:00", "time": "32 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-19", "platform": "GB", "game": "Spider-Man (GBC)", "status": "Реролл", "comment": "Ркролл по причине хуйня.", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-23", "platform": "GB", "game": "Mega Man III (GB)", "status": "Пройдено", "comment": "", "time": "7 ч 6 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "SMD", "game": "Mega Man II (NES)", "status": "Пройдено", "comment": "", "time": "1 ч 45 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "NES", "game": "Ginga Denshou: Galaxy Odyssey", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "NES", "game": "Battle City", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "NES", "game": "Rambo", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "NES", "game": "Ikari Warriors II: Victory Road", "status": "Пройдено", "comment": "", "time": "3 ч 50 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-03-18", "platform": "NES", "game": "BioShock (STEAM)", "status": "Пройдено", "comment": "", "time": "10 ч", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-26", "platform": "SNES", "game": "Williams Arcade's Greatest Hits", "status": "Реролл", "comment": "Сборник Аркадных игра без хайскора", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-26", "platform": "SNES", "game": "Fuzzy Shooting", "status": "Реролл", "comment": "Демо", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-26", "platform": "SNES", "game": "Tri-Star", "status": "Реролл", "comment": "Игра для преблуды", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-26", "platform": "SNES", "game": "Super Castlevania IV", "status": "Пройдено", "comment": "", "time": "8 ч 40 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-28", "platform": "GBA", "game": "Garfield: The Search for Pooky", "status": "Пройдено", "comment": "", "time": "5 ч 40 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-30", "platform": "PS1", "game": "Skullmonkeys", "status": "Пройдено", "comment": "", "time": "6 ч 17 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-08-15", "platform": "GB", "game": "Lion King: Simba's Mighty Adventure", "status": "Пройдено", "comment": "", "time": "56 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-08-16", "platform": "NES", "game": "Castlevania III: Dracula’s Curse", "status": "Реролл", "comment": "", "time": "7 ч", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-08-23", "platform": "NES", "game": "Akumajou Densetsu", "status": "Пройдено", "comment": "", "time": "9 ч 40 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-09-17", "platform": "SMD", "game": "Sonic the Hedgehog 3", "status": "Пройдено", "comment": "", "time": "6 ч 40 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-05", "platform": "PSP", "game": "Captain Commando", "status": "Реролл", "comment": "", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-05", "platform": "PSP", "game": "Sengoku Basara Chronicle Heroes", "status": "Реролл", "comment": "Джапан онли", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-05", "platform": "PSP", "game": "Mobile Suit Gundam SEED: Federation vs ZAFT", "status": "Реролл", "comment": "Джапан онли", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-05", "platform": "PSP", "game": "Ultimate Ghosts 'n Goblins", "status": "Реролл", "comment": "Предметом", "time": "2 ч 5 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-06", "platform": "PSP", "game": "Mega Man Powered Up", "status": "Пройдено", "comment": "", "time": "1 ч 53 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-06", "platform": "GBA", "game": "X-Men: The Official Game", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-06", "platform": "GBA", "game": "Spider-Man: Battle for New York", "status": "Пройдено", "comment": "", "time": "3 ч", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-07", "platform": "PS1", "game": "Tigger's Honey Hunt", "status": "Пройдено", "comment": "", "time": "1 ч 33 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-09", "platform": "NES", "game": "Mega Man 4", "status": "Реролл", "comment": "Поддельный автограф", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-09", "platform": "NES", "game": "Mega Man 6", "status": "Пройдено", "comment": "", "time": "3 ч 13 мин", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "Big Mutha Truckers", "status": "Реролл", "comment": "Игра является симулятором.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "Pokemon - Sapphire Version", "status": "Реролл", "comment": "Игра является RPG.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "ESPN Great Outdoor Games - Bass Tournament", "status": "Реролл", "comment": "Игра является симулятором.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "Backyard Football 2006", "status": "Реролл", "comment": "Игра является спортивной.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "Rockman & Forte", "status": "Пройдено", "comment": "", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Triple Play 96", "status": "Реролл", "comment": "Игра является спортивной.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Wukong Waizhuan", "status": "Реролл", "comment": "Игра является RPG и UNL.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "King of Fighters '99, The", "status": "Реролл", "comment": "Игра является UNL, на китайском, не запускается.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Nightmare Circus", "status": "Реролл", "comment": "По gречине хуйня | +1 GB", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Mars Sample Program - Gnu Sierra (32X)", "status": "Реролл", "comment": "", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Wayne's World (SMD)", "status": "Реролл", "comment": "По gречине хуйня | +1 STEAM", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Da Hanghai Shidai II (SMD)", "status": "Реролл", "comment": "", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Comix Zone (SMD)", "status": "Реролл", "comment": "По gречине хуйня | +1 PS2", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-07-20", "platform": "SMD", "game": "Dashin' Desperadoes (SMD)", "status": "Играется", "comment": "", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-03", "platform": "GBA", "game": "Ultimate Puzzle Games", "status": "Пройдено", "comment": "", "time": "2 ч 48 мин", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-03", "platform": "NES", "game": "Darkwing Duck", "status": "Пройдено", "comment": "", "time": "5 ч", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-06", "platform": "PS2", "game": "Score International Baja 1000 - World Championship Off Road Racing", "status": "Реролл", "comment": "Игра является симулятором", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "PS2", "game": "Freekstyle", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "PS2", "game": "Bujingai", "status": "Пройдено", "comment": "Китайстий DMC", "time": "5 ч 23 мин", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "SNES", "game": "Ultima - The False Prophet", "status": "Реролл", "comment": "Игра является RPG", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "SNES", "game": "Super Air Diver 2", "status": "Реролл", "comment": "Игра является симулятором", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "SNES", "game": "Parlor! Mini 5 - Pachinko Jikki Simulation Game", "status": "Реролл", "comment": "Игра является симулятором(казино)", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "SNES", "game": "The Pirates of Dark Water", "status": "Реролл", "comment": "Предметом", "time": "3 ч 45 мин", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-08", "platform": "SNES", "game": "Yoshi’s Island", "status": "Пройдено", "comment": "", "time": "11 ч 15 мин", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "Brazooka's - Herois Nacionais", "status": "Реролл", "comment": "Игра явлчется Хоумбрю", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "Syd of Valis", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "Xin Qigai Wangzi", "status": "Реролл", "comment": "Игра является RPG", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "Fatman", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "RoboCop Versus The Terminator", "status": "Играется", "comment": "", "time": "", "source": "archive"}];
 const PIGGY_THRESHOLD = 100;
 const PREVIEW_ROWS = 15;
 const CHANGELOG = [
+  {version:'2.20', date:'2026-12-04', changes:[
+    'Пункт Minerva в меню ROM открывает папку платформы на Redump или No-Intro'
+  ]},
   {version:'2.19', date:'2026-12-04', changes:[
     'ПКМ по кнопке ROM открывает меню выбора сайта: romspure.cc, gbaroms.ru и minerva-archive.org'
   ]},
@@ -1731,13 +1734,76 @@ let rollRomActiveName = '';
 let romSiteMenuBound = false;
 const ROM_SITE_MENU_ITEMS = ['romspure.cc','gbaroms.ru','minerva-archive.org'];
 const MINERVA_SEARCH_PAGE = 'https://minerva-archive.org/search/';
+const MINERVA_BROWSE_BASE = 'https://minerva-archive.org/browse/';
 const MINERVA_COPY_TOAST = 'Название скопировано — вставь в поиск Minerva';
+const MINERVA_FOLDER_TOAST = 'Название скопировано — найди Ctrl+F';
+// Exact Minerva directory names, verified HTTP 200. Disc platforms → Redump, cartridges → No-Intro.
+// Keys are normalized suffixes / cellType values that appear in GAME_LISTS and PLATFORMS.
+const MINERVA_PLATFORM_FOLDERS = {
+  'NES': {set:'No-Intro', folder:'Nintendo - Nintendo Entertainment System (Headered)'},
+  'SNES': {set:'No-Intro', folder:'Nintendo - Super Nintendo Entertainment System'},
+  'GB': {set:'No-Intro', folder:'Nintendo - Game Boy'},
+  'GBC': {set:'No-Intro', folder:'Nintendo - Game Boy Color'},
+  'GB/GBC': {set:'No-Intro', folder:'Nintendo - Game Boy'},
+  'GBA': {set:'No-Intro', folder:'Nintendo - Game Boy Advance'},
+  'DS': {set:'No-Intro', folder:'Nintendo - Nintendo DS (Decrypted)'},
+  'NDS': {set:'No-Intro', folder:'Nintendo - Nintendo DS (Decrypted)'},
+  'NINTENDO DS': {set:'No-Intro', folder:'Nintendo - Nintendo DS (Decrypted)'},
+  '3DS': {set:'No-Intro', folder:'Nintendo - Nintendo 3DS (Decrypted)'},
+  'SMD': {set:'No-Intro', folder:'Sega - Mega Drive - Genesis'},
+  'GENESIS': {set:'No-Intro', folder:'Sega - Mega Drive - Genesis'},
+  '32X': {set:'No-Intro', folder:'Sega - 32X'},
+  'SEGA 32X': {set:'No-Intro', folder:'Sega - 32X'},
+  'SMD 32X': {set:'No-Intro', folder:'Sega - 32X'},
+  'SMS': {set:'No-Intro', folder:'Sega - Master System - Mark III'},
+  'PS3-PSN': {set:'No-Intro', folder:'Sony - PlayStation 3 (PSN) (Content)'},
+  'STEAM': {set:'No-Intro', folder:'IBM - PC and Compatibles (Digital) (Steam)'},
+  'PS1': {set:'Redump', folder:'Sony - PlayStation'},
+  'PS': {set:'Redump', folder:'Sony - PlayStation'},
+  'PLAYSTATION': {set:'Redump', folder:'Sony - PlayStation'},
+  'PS2': {set:'Redump', folder:'Sony - PlayStation 2'},
+  'PLAYSTATION 2': {set:'Redump', folder:'Sony - PlayStation 2'},
+  'PS3': {set:'Redump', folder:'Sony - PlayStation 3'},
+  'PSP': {set:'Redump', folder:'Sony - PlayStation Portable'},
+  'GC': {set:'Redump', folder:'Nintendo - GameCube - NKit RVZ [zstd-19-128k]'},
+  'GAMECUBE': {set:'Redump', folder:'Nintendo - GameCube - NKit RVZ [zstd-19-128k]'},
+  'DREAMCAST': {set:'Redump', folder:'Sega - Dreamcast'},
+  'DC': {set:'Redump', folder:'Sega - Dreamcast'},
+  'SEGA DREAMCAST': {set:'Redump', folder:'Sega - Dreamcast'},
+  'SEGA CD': {set:'Redump', folder:'Sega - Mega CD & Sega CD'},
+  'SMD SEGA CD': {set:'Redump', folder:'Sega - Mega CD & Sega CD'}
+};
+function minervaFolderFor(name, cellType){
+  const m = String(name||'').match(/\s*\(([^)]+)\)\s*$/);
+  const suffix = m ? normalizeRollPlatform(m[1]) : '';
+  if(suffix && MINERVA_PLATFORM_FOLDERS[suffix]) return MINERVA_PLATFORM_FOLDERS[suffix];
+  const cell = normalizeRollPlatform(cellType);
+  if(cell && MINERVA_PLATFORM_FOLDERS[cell]) return MINERVA_PLATFORM_FOLDERS[cell];
+  return null;
+}
+function minervaBrowseUrl(info){
+  return MINERVA_BROWSE_BASE + encodeURIComponent(info.set) + '/' + encodeURIComponent(info.folder) + '/';
+}
+function minervaTarget(name, cellType){
+  const info = minervaFolderFor(name, cellType);
+  if(!info){
+    return {url: MINERVA_SEARCH_PAGE, label: 'поиск /search/', toast: MINERVA_COPY_TOAST, folder: null};
+  }
+  return {
+    url: minervaBrowseUrl(info),
+    label: info.set + ' / ' + info.folder,
+    toast: MINERVA_FOLDER_TOAST,
+    folder: info
+  };
+}
 function isRomLinkActive(){
   const rs = document.getElementById('link-romspure');
   return !!(rollRomActiveName && rs && rs.style.pointerEvents === 'auto');
 }
-function romSiteUrl(host, title){
-  if(host === 'minerva-archive.org') return MINERVA_SEARCH_PAGE;
+function romSiteUrl(host, title, name, cellType){
+  if(host === 'minerva-archive.org'){
+    return minervaTarget(name != null ? name : title, cellType).url;
+  }
   return 'https://' + host + '/?s=' + encodeURIComponent(title);
 }
 function openRomSiteTab(url){
@@ -1765,17 +1831,19 @@ function copyTextToClipboard(text){
 }
 function openRomSite(host, name){
   const title = rollSearchTitle(name);
-  const url = romSiteUrl(host, title);
+  const cellType = (state.pendingMove && state.pendingMove.cellType) || '';
   if(host === 'minerva-archive.org'){
+    const target = minervaTarget(name, cellType);
     copyTextToClipboard(title).then(function(){
-      openRomSiteTab(url);
-      showToast(MINERVA_COPY_TOAST, 'success');
+      openRomSiteTab(target.url);
+      showToast(target.toast, 'success');
     }).catch(function(){
-      openRomSiteTab(url);
+      openRomSiteTab(target.url);
       showToast('Не удалось скопировать название', 'error');
     });
-    return url;
+    return target.url;
   }
+  const url = romSiteUrl(host, title);
   openRomSiteTab(url);
   return url;
 }
@@ -1830,6 +1898,11 @@ function showRomSiteMenu(x, y){
   for(let i=0;i<items.length;i++){
     const host = items[i].getAttribute('data-host');
     items[i].classList.toggle('is-default', host === preferred);
+  }
+  const note = document.getElementById('rom-minerva-note');
+  if(note){
+    const target = minervaTarget(rollRomActiveName, cellType);
+    note.textContent = target.label;
   }
   menu.hidden = false;
   menu.classList.add('open');
