@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "2.23",
-  "exportedAt": "2026-12-04T14:07:43.297Z",
+  "exportedAt": "2026-12-04T14:07:49.261Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -818,19 +818,17 @@
         "cellNum": 33,
         "cellType": "Comix",
         "game": "Marvel Nemesis: Rise of the Imperfects (PlayStation 2)",
-        "status": "Играется",
-        "time": null,
+        "status": "Пройдено",
+        "time": "0",
         "rating": null,
-        "comment": ""
+        "comment": "",
+        "timeMinutes": 0,
+        "wheelSpins": 0,
+        "piggyDeposit": 0
       }
     ],
-    "phase": "playing",
-    "currentGame": {
-      "name": "Marvel Nemesis: Rise of the Imperfects (PlayStation 2)",
-      "cellType": "Comix",
-      "cellNum": 33,
-      "logId": "mx924mu4h296t"
-    },
+    "phase": "waiting_dice",
+    "currentGame": null,
     "pendingMove": null,
     "lastDice": 4,
     "rules": "",
@@ -1609,8 +1607,8 @@
         "key": "luck_kick"
       }
     ],
-    "inventoryRerolls": 2,
-    "consecutiveDone": 3,
+    "inventoryRerolls": 3,
+    "consecutiveDone": 4,
     "piggyMinutes": 51,
     "piggyThreshold": 100,
     "currentGameSpinCosts": [],
@@ -1620,9 +1618,9 @@
     "wheelTimerActive": false,
     "timerBaseMin": 30,
     "timerStepMin": 5,
-    "wheelTimerPausedMs": 1744279,
+    "wheelTimerPausedMs": 0,
     "soundEnabled": true,
     "soundVolume": 0.8,
-    "wheelTimerSegmentMs": 1800000
+    "wheelTimerSegmentMs": 0
   }
 }
