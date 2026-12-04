@@ -1,14 +1,14 @@
 {
   "app": "RGGV by NW",
   "version": "2.23",
-  "exportedAt": "2026-12-04T14:07:49.261Z",
+  "exportedAt": "2026-12-04T14:07:52.996Z",
   "state": {
     "player": {
       "name": "NephWolf",
       "emoji": "🐺",
       "color": "#20c997"
     },
-    "position": 33,
+    "position": 34,
     "cells": [
       null,
       {
@@ -145,7 +145,7 @@
       },
       {
         "type": "GC",
-        "revealed": false
+        "revealed": true
       },
       {
         "type": "Dreamcast",
@@ -827,10 +827,17 @@
         "piggyDeposit": 0
       }
     ],
-    "phase": "waiting_dice",
+    "phase": "waiting_game",
     "currentGame": null,
-    "pendingMove": null,
-    "lastDice": 4,
+    "pendingMove": {
+      "from": 33,
+      "to": 34,
+      "dice": 1,
+      "moveStr": "33 → 34",
+      "cellType": "GC",
+      "direction": "forward"
+    },
+    "lastDice": 1,
     "rules": "",
     "setupDone": true,
     "theme": "dark",
