@@ -324,6 +324,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
           <button class="theme-btn" id="theme-light" onclick="setTheme('light')">☀️ Светлая</button>
         </div>
       </div>
+      <div class="card"><h2>🔊 Звук</h2>
+        <label style="display:flex;align-items:center;gap:.5rem;font-size:.88rem;margin:.2rem 0 .85rem;cursor:pointer;">
+          <input type="checkbox" id="settings-sound-enabled" checked onchange="saveSoundSettings()"> Включить звук
+        </label>
+        <div class="form-group"><label>Громкость: <span id="settings-sound-volume-val">80%</span></label>
+          <input type="range" id="settings-sound-volume" min="0" max="100" value="80" oninput="previewSoundVolume()" onchange="saveSoundSettings()" style="width:100%;">
+        </div>
+        <p style="color:var(--text-muted);font-size:.82rem;line-height:1.45;margin:0;">Звук прокрутки и темы выпавшей игры. Браузер включает звук после первого клика по странице.</p>
+      </div>
       <div class="card"><h2>👤 Игрок</h2>
         <div class="form-group"><label>Имя</label><input type="text" id="settings-name" maxlength="24" placeholder="Имя игрока"></div>
         <div class="form-group"><label>Смайлик фишки</label><div class="picker-row" id="settings-emoji-picker"></div></div>
@@ -819,6 +828,7 @@ function init(){
   applyAppColors(state.appColors||DEFAULT_APP_COLORS);
   selectInPicker('emoji-picker',state.player.emoji||'🐺',true);
   selectInPicker('color-picker',state.player.color||'#7c5cff',false);
+  initRggSound();
   syncSettingsUI();
   renderChangelog();
   renderAll();
@@ -1228,6 +1238,244 @@ function rggGachaRoll(g){
 
 let gameRoll = { timer:null, unlockTimer:null, ultraTimer:null, startedAt:0, phase:'idle', list:[], target:null, currentIndex:0, speed:RGG_ROLL.BASE_INTERVAL_MS };
 
+// ===== RGG ROLL: AUDIO (original rgg_roll.exe 0.9.8.29 + web pack) =====
+// Sound files are the .ogg pack from the web version of RGG Roll (WAVs were too large).
+// Theme map is kept in audio/list.dat and embedded here so it works without fetch (file://).
+const RGG_SOUND = {
+  DIR: 'audio/',
+  DEFAULT_START: 'audio/roll.ogg',
+  FALLBACK_THEME: 'audio/stop.ogg', // original getSound() default when no list.dat key matches
+  THEME_DELAY_MS: 400,              // as in RGG_Roll_Web
+  // Start-sound exceptions: exact list/cell name, as in Form1.button1_Click
+  START_EXCEPTIONS: [
+    {names:['NEC PC-98','Touhou'], src:'audio/bad_apple.ogg'},
+    {names:['Замок'], src:'audio/Rabi.ogg'}
+  ],
+  // Start sounds for special lists, as in Form1.ButtonPressAction
+  START_BY_LIST: {
+    Mario:'audio/mario_coin.ogg',
+    Megaman:'audio/megaman_snd.ogg',
+    Castlevania:'audio/castlevania_snd.ogg',
+    Sonic:'audio/sonic_ring.ogg',
+    Capcom:'audio/capcom_snd.ogg',
+    Konami:'audio/konami_snd.ogg',
+    Playstation:'audio/playstation.ogg'
+  },
+  // [keyword, filename] in list.dat order; match is gameName.includes(keyword), first hit wins (as in getSound)
+  MAP: [
+  ['Super Mario','smb.ogg'],
+  ['Final Fantasy','ff.ogg'],
+  ['Fire Emblem','fe.ogg'],
+  ['Zelda','zelda.ogg'],
+  ['Pepsiman','secret.ogg'],
+  ['Contra','contra.ogg'],
+  ['Castlevania','castla.ogg'],
+  ['Donkey Kong','dk.ogg'],
+  ['Sonic ','sonic.ogg'],
+  ['Metal Gear','mgs.ogg'],
+  ['Mega Man','mm.ogg'],
+  ['Megaman','mm.ogg'],
+  ['Rockman','mm.ogg'],
+  ['RockMan','mm.ogg'],
+  ['Metroid','metroid.ogg'],
+  ['Resident Evil','re.ogg'],
+  ['Mortal Kombat','mortal.ogg'],
+  ['Ninja Gaiden','ninja.ogg'],
+  ['Ninja Ryukenden','ninja.ogg'],
+  ['Barbie','barbie.ogg'],
+  ['Tetris','tetris.ogg'],
+  ['Pac-Man','pacman.ogg'],
+  ['Command & Conquer','cnc.ogg'],
+  ['X-COM','xcom.ogg'],
+  ['Smurf','no.ogg'],
+  ['Tintin','no.ogg'],
+  ['Pirat','pirate.ogg'],
+  ['pirat','pirate.ogg'],
+  ['One Piece','pirate.ogg'],
+  ['Jazz Jackrabbit','jj.ogg'],
+  ['Disney','disney.ogg'],
+  ['DuckTales','disney.ogg'],
+  ['TaleSpin','disney.ogg'],
+  ['Chip to Dale','disney.ogg'],
+  ['Chip \'n Dale','disney.ogg'],
+  ['Mickey','disney.ogg'],
+  ['Little Mermaid','disney.ogg'],
+  ['Sport','sport.ogg'],
+  ['Football','sport.ogg'],
+  ['FIFA','sport.ogg'],
+  ['NHL','sport.ogg'],
+  ['Madden','sport.ogg'],
+  ['NBA','sport.ogg'],
+  ['Basketball','sport.ogg'],
+  ['Volleyball','sport.ogg'],
+  ['Baseball','sport.ogg'],
+  ['Soccer','sport.ogg'],
+  ['Hockey','sport.ogg'],
+  ['Olympic','sport.ogg'],
+  ['Kirby','kirby.ogg'],
+  ['Batman','batman.ogg'],
+  ['Fight','fight.ogg'],
+  ['Mahjong','japan.ogg'],
+  ['Nihon','japan.ogg'],
+  ['Japan','japan.ogg'],
+  ['Sumo','japan.ogg'],
+  ['Earthworm Jim','jim.ogg'],
+  ['Lost Vikings','lv.ogg'],
+  ['McDonald','mc.ogg'],
+  ['M.C. Kids','mc.ogg'],
+  ['Pokemon','poke.ogg'],
+  ['Racing','dejavu.ogg'],
+  ['Race','dejavu.ogg'],
+  ['Rally','dejavu.ogg'],
+  ['Dragon Ball','chala.ogg'],
+  ['Simpson','simpsons.ogg']
+  ]
+};
+
+let rggSound = { enabled:true, volume:0.8, unlocked:false, roll:null, theme:null, themeTimer:null, _bound:false };
+
+function ensureSoundState(){
+  if(typeof state.soundEnabled !== 'boolean') state.soundEnabled = true;
+  if(typeof state.soundVolume !== 'number' || state.soundVolume < 0 || state.soundVolume > 1) state.soundVolume = 0.8;
+  rggSound.enabled = state.soundEnabled;
+  rggSound.volume = state.soundVolume;
+}
+function applySoundVolume(){
+  const v = rggSound.enabled ? rggSound.volume : 0;
+  if(rggSound.roll) rggSound.roll.volume = v;
+  if(rggSound.theme) rggSound.theme.volume = v;
+}
+function initRggSound(){
+  ensureSoundState();
+  if(!rggSound.roll){
+    rggSound.roll = new Audio();
+    rggSound.roll.preload = 'auto';
+    rggSound.theme = new Audio();
+    rggSound.theme.preload = 'auto';
+  }
+  applySoundVolume();
+  if(!rggSound._bound){
+    rggSound._bound = true;
+    const unlock = function(){ unlockRggSound(); };
+    document.addEventListener('pointerdown', unlock, {passive:true});
+    document.addEventListener('keydown', unlock, {passive:true});
+  }
+}
+// Call play() once after a user gesture so a later setTimeout (theme after 400 ms) is not blocked.
+function unlockRggSound(){
+  initRggSound();
+  if(rggSound.unlocked) return;
+  const a = rggSound.roll;
+  if(!a) return;
+  const prevVol = a.volume;
+  a.volume = 0;
+  const p = a.play();
+  const done = function(){ try{ a.pause(); a.currentTime = 0; }catch(e){} a.volume = prevVol; rggSound.unlocked = true; };
+  if(p && p.then) p.then(done).catch(function(){ a.volume = prevVol; });
+  else { try{ a.pause(); }catch(e){} a.volume = prevVol; rggSound.unlocked = true; }
+}
+function rggSoundSrc(file){
+  if(!file) return '';
+  if(/^https?:|^data:|^blob:|\//.test(file) || file.indexOf('audio/')===0) return file;
+  return RGG_SOUND.DIR + file;
+}
+function startSoundForContext(){
+  const cell = String((state.pendingMove && state.pendingMove.cellType) || '');
+  for(let i=0;i<RGG_SOUND.START_EXCEPTIONS.length;i++){
+    const ex = RGG_SOUND.START_EXCEPTIONS[i];
+    for(let j=0;j<ex.names.length;j++){
+      if(cell.toLowerCase() === ex.names[j].toLowerCase()) return ex.src;
+    }
+  }
+  const keys = Object.keys(RGG_SOUND.START_BY_LIST);
+  for(let i=0;i<keys.length;i++){
+    if(keys[i].toLowerCase() === cell.toLowerCase()) return RGG_SOUND.START_BY_LIST[keys[i]];
+  }
+  return RGG_SOUND.DEFAULT_START;
+}
+// Theme for a game title: first list.dat key contained in the name, as in original getSound().
+function findThemeSound(gameName){
+  const name = String(gameName||'');
+  const nameLower = name.toLowerCase();
+  for(let i=0;i<RGG_SOUND.MAP.length;i++){
+    const kw = RGG_SOUND.MAP[i][0];
+    const file = RGG_SOUND.MAP[i][1];
+    if(!kw || !file) continue;
+    if(nameLower.indexOf(kw.trim().toLowerCase()) !== -1) return file;
+  }
+  return null;
+}
+function stopRggSounds(){
+  if(rggSound.themeTimer){ clearTimeout(rggSound.themeTimer); rggSound.themeTimer = null; }
+  ['roll','theme'].forEach(function(k){
+    const a = rggSound[k];
+    if(!a) return;
+    try{ a.pause(); a.currentTime = 0; }catch(e){}
+  });
+}
+function playRollStartSound(){
+  initRggSound();
+  if(!rggSound.enabled) return;
+  if(rggSound.themeTimer){ clearTimeout(rggSound.themeTimer); rggSound.themeTimer = null; }
+  if(rggSound.theme){ try{ rggSound.theme.pause(); rggSound.theme.currentTime = 0; }catch(e){} }
+  const a = rggSound.roll;
+  a.src = startSoundForContext();
+  a.volume = rggSound.volume;
+  try{ a.currentTime = 0; }catch(e){}
+  a.play().catch(function(){});
+}
+function playThemeForGame(name){
+  initRggSound();
+  if(!rggSound.enabled){
+    if(rggSound.roll){ try{ rggSound.roll.pause(); }catch(e){} }
+    return;
+  }
+  const file = findThemeSound(name);
+  const src = rggSoundSrc(file || RGG_SOUND.FALLBACK_THEME);
+  if(rggSound.themeTimer) clearTimeout(rggSound.themeTimer);
+  rggSound.themeTimer = setTimeout(function(){
+    rggSound.themeTimer = null;
+    if(!rggSound.enabled) return;
+    if(rggSound.roll){ try{ rggSound.roll.pause(); }catch(e){} }
+    const a = rggSound.theme;
+    a.src = src;
+    a.volume = rggSound.volume;
+    try{ a.currentTime = 0; }catch(e){}
+    a.play().catch(function(){});
+  }, RGG_SOUND.THEME_DELAY_MS);
+}
+function previewSoundVolume(){
+  const sl = document.getElementById('settings-sound-volume');
+  const lab = document.getElementById('settings-sound-volume-val');
+  if(!sl) return;
+  const v = Math.max(0, Math.min(100, +sl.value || 0)) / 100;
+  if(lab) lab.textContent = Math.round(v*100) + '%';
+  rggSound.volume = v;
+  applySoundVolume();
+}
+function saveSoundSettings(){
+  initRggSound();
+  const cb = document.getElementById('settings-sound-enabled');
+  const sl = document.getElementById('settings-sound-volume');
+  state.soundEnabled = cb ? !!cb.checked : true;
+  state.soundVolume = sl ? Math.max(0, Math.min(100, +sl.value || 0)) / 100 : 0.8;
+  rggSound.enabled = state.soundEnabled;
+  rggSound.volume = state.soundVolume;
+  applySoundVolume();
+  if(!state.soundEnabled) stopRggSounds();
+  saveState();
+}
+function syncSoundSettingsUI(){
+  ensureSoundState();
+  const cb = document.getElementById('settings-sound-enabled');
+  const sl = document.getElementById('settings-sound-volume');
+  if(cb) cb.checked = !!state.soundEnabled;
+  if(sl) sl.value = Math.round(state.soundVolume * 100);
+  previewSoundVolume();
+}
+// ===== /RGG ROLL: AUDIO =====
+
+
 function getCurrentGameList(){
   const p = state.pendingMove;
   if(!p || !p.cellType) return null;
@@ -1287,6 +1535,7 @@ function clearGameRollTimers(){
 // Abort a running roll silently (modal closed / reopened).
 function cancelGameRoll(){
   clearGameRollTimers();
+  if(typeof stopRggSounds==='function') stopRggSounds();
   gameRoll.phase = 'idle';
   const sb = document.getElementById('btn-start-roll');
   if(sb){ sb.style.display = 'inline-flex'; sb.disabled = false; }
@@ -1336,6 +1585,7 @@ function startGameRoll(){
       sb.style.display = 'inline-flex'; sb.disabled = false;
     }
   }, RGG_ROLL.ROLL_BUTTON_REENABLE_MS);
+  playRollStartSound();
   runGameRoll();
 }
 
@@ -1426,6 +1676,7 @@ function finishGameRoll(){
   setRollLinksActive(true, name);
   if(typeof updateGameCatalogHints === 'function') updateGameCatalogHints();
   showToast('Выпало: ' + name, 'success');
+  playThemeForGame(name);
 }
 
 function copyRolledGame(){
@@ -1718,6 +1969,7 @@ function syncSettingsUI(){
   selectInPicker('settings-color-picker',settingsColor,false);
   updateSettingsPreview(); syncColorInputs(); applyTheme(state.theme||'dark');
   if(typeof syncGithubSettingsUI==='function') syncGithubSettingsUI();
+  if(typeof syncSoundSettingsUI==='function') syncSoundSettingsUI();
 }
 function updateSettingsPreview(){
   const token=document.getElementById('settings-preview-token'), nameEl=document.getElementById('settings-preview-name');
