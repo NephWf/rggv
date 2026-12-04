@@ -1131,12 +1131,102 @@ function openGamePickModal(){
   if(info) info.innerHTML=(p.direction==='reroll'?'Реролл на клетке ':'Клетка ')+'<strong>'+p.to+'</strong> · <span style="color:'+(isPlat?'var(--platform)':'var(--special)')+'">'+esc(p.cellType||'—')+'</span>'+countHtml;
   const inp=document.getElementById('game-name-input');
   if(inp) inp.value='';
+  cancelGameRoll();
   state.phase='waiting_game';
   openModal('modal-game');
   updateGameCatalogHints();
 }
 
-let gameRoll = { timer:null, phase:'idle', list:[], target:null, currentIndex:0, speed:55 };
+// ===== RGG ROLL: PARAMETERS (original rgg_roll.exe 0.9.8.29) =====
+// All randomisation / spin-timing parameters live here in one place.
+const RGG_ROLL = {
+  // --- Shuffle (Fisher-Yates, as in the original) ---
+  SHUFFLE_PASSES: 6,            // passes over the list before every roll
+  SHUFFLE_PASSES_SMALL: 4,      // passes for small lists
+  SHUFFLE_SMALL_LIST_LIMIT: 50, // list is "small" if it has fewer games than this
+  // No repeat exclusion: every roll reshuffles the whole list from scratch.
+
+  // --- Gacha / gold games (OFF by default) ---
+  // When it fires, the game is rolled from the GAME_LISTS['Gold'] list instead of the cell's list.
+  GACHA_ENABLED: false,
+  // Original: Random.Next(1, gachaChance) == 1. Next() upper bound is EXCLUSIVE,
+  // so the real chance is 1/(gachaChance-1) = 1/9 ~ 11.1%, not 1/10. Kept like the original.
+  GACHA_CHANCE: 10,
+  GACHA_PITY_ENABLED: false,    // guaranteed gold after GARANT_VALUE rolls without gold (pity)
+  GARANT_VALUE: 10,
+  // Wheel parameters (original values). The wheel here has no gold list, so they are NOT wired yet:
+  GACHA_CHANCE_WHEEL: 20,       // Random.Next(1, 20) == 1  -> 1/19
+  GARANT_VALUE_WHEEL: 25,
+
+  // --- Spin (tape, result is the centre row) ---
+  STOP_LENGTH: 500,             // original StopLength
+  // stopwheel = randInt(STOP_LENGTH - floor(STOP_LENGTH/STOP_DIV), STOP_LENGTH) -> 429..499 ticks of fast spin
+  STOP_DIV: 7,
+  TICK_START: 5,                // tick counter (mas_j) starts at 5
+  BASE_INTERVAL_MS: 60,         // base tick
+  DECEL_DIV: 8,                 // after stopwheel: interval += floor(interval/8) + FLATSTOP
+  FLATSTOP: 0,                  // extra flat ms added to each slowdown step
+  // Original grew the interval only when the tape passed the END of the list, so on long lists a roll lasted
+  // minutes. Here slowdown is applied every tick after stopwheel. true = reproduce the original behaviour.
+  DECEL_ONLY_AT_LIST_END: false,
+  FAST_PHASE_MAX_INTERVAL_MS: 1500, // interval > this ends the fast/slowdown phase
+  HOLD_MS: 3000,                // timer2: pause before the final steps
+  FINAL_STEPS_MIN: 1,           // final steps: randInt(1, 5) = 1..4
+  FINAL_STEPS_MAX_EXCL: 5,
+  FINAL_TICK_MS: 60,            // tick of the final steps (timer3)
+  ROLL_BUTTON_REENABLE_MS: 5000,// "Roll" becomes active again this long after the start
+  ULTRA_STOP_MIN_MS: 60,        // "ultra stop": stop after randInt(60, 200) ms
+  ULTRA_STOP_MAX_EXCL: 200
+};
+
+// System.Random.Next(min, maxExclusive) analogue: integer in [min, maxExclusive)
+function randInt(min, maxExcl){
+  if(maxExcl <= min) return min;
+  return min + Math.floor(Math.random()*(maxExcl - min));
+}
+
+// One Fisher-Yates pass exactly as in the original: for i = len-1..0: j = Next(i) -> [0,i), swap(i,j).
+// (Because j < i the pass is Sattolo-like - an element never stays in place; kept for fidelity.)
+function rggShufflePass(a){
+  for(let i=a.length-1; i>=0; i--){
+    const j = randInt(0, i);
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+}
+function rggShufflePasses(len){
+  return len < RGG_ROLL.SHUFFLE_SMALL_LIST_LIMIT ? RGG_ROLL.SHUFFLE_PASSES_SMALL : RGG_ROLL.SHUFFLE_PASSES;
+}
+// Returns a new shuffled copy; reshuffled on every roll, no repeat exclusion.
+function shuffleArray(arr){
+  const a = arr.slice();
+  const passes = rggShufflePasses(a.length);
+  for(let p=0; p<passes; p++) rggShufflePass(a);
+  return a;
+}
+
+// Number of fast-spin ticks before slowdown: randInt(500 - floor(500/7), 500) = 429..499
+function rggStopWheel(){
+  const L = RGG_ROLL.STOP_LENGTH;
+  return randInt(L - Math.floor(L / RGG_ROLL.STOP_DIV), L);
+}
+// Next tick interval during slowdown (integer maths like C# int)
+function rggNextInterval(iv){
+  return iv + Math.floor(iv / RGG_ROLL.DECEL_DIV) + RGG_ROLL.FLATSTOP;
+}
+
+// Gacha decision. g = {count:number}; returns true if the gold list should be used. Counter grows every roll
+// and is reset to 0 when the gacha fires.
+function rggGachaRoll(g){
+  g.count = (g.count||0) + 1;
+  let hit = false;
+  if(RGG_ROLL.GACHA_PITY_ENABLED && g.count >= RGG_ROLL.GARANT_VALUE) hit = true;
+  else if(randInt(1, RGG_ROLL.GACHA_CHANCE) === 1) hit = true;
+  if(hit) g.count = 0;
+  return hit;
+}
+// ===== /RGG ROLL: PARAMETERS =====
+
+let gameRoll = { timer:null, unlockTimer:null, ultraTimer:null, startedAt:0, phase:'idle', list:[], target:null, currentIndex:0, speed:RGG_ROLL.BASE_INTERVAL_MS };
 
 function getCurrentGameList(){
   const p = state.pendingMove;
@@ -1159,16 +1249,6 @@ function renderRollTitles(centerIdx){
   }
   el.innerHTML = lines.join('');
 }
-
-function shuffleArray(arr){
-  const a = arr.slice();
-  for(let i=a.length-1; i>0; i--){
-    const j = Math.floor(Math.random()*(i+1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
 
 function setRollLinksActive(active, name){
   const yt = document.getElementById('link-youtube');
@@ -1198,109 +1278,149 @@ function setRollLinksActive(active, name){
   }
 }
 
+function clearGameRollTimers(){
+  if(gameRoll.timer){ clearTimeout(gameRoll.timer); gameRoll.timer = null; }
+  if(gameRoll.unlockTimer){ clearTimeout(gameRoll.unlockTimer); gameRoll.unlockTimer = null; }
+  if(gameRoll.ultraTimer){ clearTimeout(gameRoll.ultraTimer); gameRoll.ultraTimer = null; }
+}
+
+// Abort a running roll silently (modal closed / reopened).
+function cancelGameRoll(){
+  clearGameRollTimers();
+  gameRoll.phase = 'idle';
+  const sb = document.getElementById('btn-start-roll');
+  if(sb){ sb.style.display = 'inline-flex'; sb.disabled = false; }
+  const st = document.getElementById('btn-stop-roll');
+  if(st) st.style.display = 'none';
+}
+
+// Picks the list to roll from (gacha hook: may swap in the Gold list when enabled).
+function pickRollSourceList(){
+  let list = getCurrentGameList();
+  if(!list || !list.length) return list;
+  const p = state.pendingMove;
+  if(RGG_ROLL.GACHA_ENABLED && p && p.cellType !== 'Gold' && typeof GAME_LISTS !== 'undefined' && GAME_LISTS['Gold'] && GAME_LISTS['Gold'].length){
+    const g = { count: state.gachaCount || 0 };
+    const hit = rggGachaRoll(g);
+    state.gachaCount = g.count;
+    saveState();
+    if(hit){ showToast('Золотая игра!', 'success'); return GAME_LISTS['Gold']; }
+  }
+  return list;
+}
+
 function startGameRoll(){
-  const list = getCurrentGameList();
+  if(gameRoll.phase !== 'idle' && gameRoll.phase !== 'done') clearGameRollTimers(); // restart (Roll re-enabled after 5 s)
+  const list = pickRollSourceList();
   if(!list || !list.length){ showToast('Нет списка для этой клетки','error'); return; }
-  gameRoll.list = shuffleArray(list);
-  gameRoll.target = Math.floor(Math.random()*gameRoll.list.length);
-  gameRoll.currentIndex = Math.floor(Math.random()*gameRoll.list.length);
+  clearGameRollTimers();
+  gameRoll.list = shuffleArray(list);                 // reshuffle before every roll, no repeat exclusion
+  gameRoll.currentIndex = randInt(0, gameRoll.list.length);
+  gameRoll.target = gameRoll.currentIndex;            // result = whatever is in the centre when the tape stops
   gameRoll.phase = 'fast';
-  gameRoll.speed = 50;
-  gameRoll.ticks = 0;
-  gameRoll.peppered = false;
-  document.getElementById('btn-start-roll').style.display = 'none';
+  gameRoll.interval = RGG_ROLL.BASE_INTERVAL_MS;
+  gameRoll.speed = gameRoll.interval;
+  gameRoll.ticks = RGG_ROLL.TICK_START;               // mas_j
+  gameRoll.stopwheel = rggStopWheel();                // 429..499
+  gameRoll.finalSteps = 0;
+  gameRoll.startedAt = Date.now();
+  const sb = document.getElementById('btn-start-roll');
+  sb.style.display = 'none'; sb.disabled = false;
   document.getElementById('btn-stop-roll').style.display = 'inline-flex';
   document.getElementById('btn-instant-roll').style.display = 'inline-flex';
   setRollLinksActive(false);
+  // Roll is active again ROLL_BUTTON_REENABLE_MS after the start (click = restart the roll)
+  gameRoll.unlockTimer = setTimeout(()=>{
+    gameRoll.unlockTimer = null;
+    if(gameRoll.phase !== 'idle' && gameRoll.phase !== 'done'){
+      sb.style.display = 'inline-flex'; sb.disabled = false;
+    }
+  }, RGG_ROLL.ROLL_BUTTON_REENABLE_MS);
   runGameRoll();
 }
 
 function runGameRoll(){
   if(gameRoll.timer) clearTimeout(gameRoll.timer);
-  // init timing state
-  if(!gameRoll.ticks){
-    gameRoll.ticks = 0;
-    gameRoll.fastTicks = 28 + Math.floor(Math.random()*12); // ~1.5-2.5s of steady spin
-    gameRoll.slowTicks = 18 + Math.floor(Math.random()*8);
-    gameRoll.peppered = false;
-  }
-  const step = ()=>{
-    gameRoll.ticks++;
-    gameRoll.currentIndex = (gameRoll.currentIndex + 1) % gameRoll.list.length;
+  const schedule = (ms)=>{ gameRoll.timer = setTimeout(step, ms); };
+  const advance = ()=>{
+    const n = gameRoll.list.length;
+    gameRoll.currentIndex = (gameRoll.currentIndex + 1) % n;
+    gameRoll.target = gameRoll.currentIndex;
     renderRollTitles(gameRoll.currentIndex);
-
+    return gameRoll.currentIndex === 0; // true = the tape just passed the end of the list
+  };
+  const step = ()=>{
+    gameRoll.timer = null;
     if(gameRoll.phase === 'fast'){
-      // steady normal speed
-      gameRoll.speed = 48 + Math.sin(gameRoll.ticks * 0.15) * 4;
-      if(gameRoll.ticks >= gameRoll.fastTicks){
-        gameRoll.phase = 'slow';
-        gameRoll.slowStartTick = gameRoll.ticks;
+      const wrapped = advance();
+      gameRoll.ticks++;
+      if(gameRoll.ticks >= gameRoll.stopwheel){
+        // slowdown: every tick (fix), or only at the list end (original behaviour, flag)
+        if(!RGG_ROLL.DECEL_ONLY_AT_LIST_END || wrapped){
+          gameRoll.interval = rggNextInterval(gameRoll.interval);
+        }
       }
-    } else if(gameRoll.phase === 'slow'){
-      const t = (gameRoll.ticks - gameRoll.slowStartTick) / gameRoll.slowTicks;
-      // smooth ease-out curve: starts near 55ms, ends ~320ms
-      const eased = 1 - Math.pow(1 - Math.min(t, 1), 2.2);
-      gameRoll.speed = 55 + eased * 270;
-      // optional pepper near the end of slowdown
-      if(!gameRoll.peppered && t > 0.72 && Math.random() < 0.12){
-        gameRoll.peppered = true;
-        const dir = Math.random() < 0.5 ? 1 : -1;
-        const jumps = 1 + Math.floor(Math.random()*3);
-        gameRoll.currentIndex = (gameRoll.currentIndex + dir*jumps + gameRoll.list.length) % gameRoll.list.length;
-        gameRoll.target = gameRoll.currentIndex; // stay consistent with what is shown
-      }
-      if(t >= 1){
-        gameRoll.phase = 'finish';
-        gameRoll.finishTicks = 0;
-        gameRoll.target = gameRoll.currentIndex; // lock to what is on screen
-      }
-    } else if(gameRoll.phase === 'finish'){
-      // lock onto whatever is currently centered — no jump to a different target
-      gameRoll.target = gameRoll.currentIndex;
-      gameRoll.finishTicks = (gameRoll.finishTicks||0) + 1;
-      gameRoll.speed = 220 + gameRoll.finishTicks * 30;
-      if(gameRoll.finishTicks > 6 || gameRoll.speed > 400){
-        finishGameRoll();
+      gameRoll.speed = gameRoll.interval;
+      if(gameRoll.interval > RGG_ROLL.FAST_PHASE_MAX_INTERVAL_MS){
+        gameRoll.phase = 'hold';
+        schedule(RGG_ROLL.HOLD_MS); // timer2
         return;
       }
-      // do not advance further
-      gameRoll.timer = setTimeout(step, Math.max(30, gameRoll.speed));
-      return;
+      schedule(gameRoll.interval);
+    } else if(gameRoll.phase === 'hold'){
+      gameRoll.phase = 'final';
+      gameRoll.finalSteps = randInt(RGG_ROLL.FINAL_STEPS_MIN, RGG_ROLL.FINAL_STEPS_MAX_EXCL); // 1..4
+      gameRoll.speed = RGG_ROLL.FINAL_TICK_MS;
+      step();
+    } else if(gameRoll.phase === 'final'){
+      if(gameRoll.finalSteps > 0){
+        advance();
+        gameRoll.finalSteps--;
+        schedule(RGG_ROLL.FINAL_TICK_MS); // timer3
+      } else {
+        finishGameRoll();
+      }
     }
-    gameRoll.timer = setTimeout(step, Math.max(30, gameRoll.speed));
   };
-  step();
+  schedule(0 + gameRoll.interval); // first tick after one base interval
 }
 
+// "Stop": during the fast phase start the slowdown right away (original "flat": stopwheel = 0);
+// during slowdown/hold/final stop on the currently centred game.
 function stopGameRoll(){
-  // skip remaining fast phase and go into slowdown
   if(gameRoll.phase === 'fast'){
-    gameRoll.phase = 'slow';
-    gameRoll.slowStartTick = gameRoll.ticks || 0;
-    gameRoll.speed = 90;
-  } else {
+    gameRoll.stopwheel = 0;
+  } else if(gameRoll.phase !== 'idle' && gameRoll.phase !== 'done'){
     finishGameRoll();
   }
 }
 
+// "Ultra stop": stop after randInt(60, 200) ms on whatever is in the centre (starts a roll if idle).
 function instantGameRoll(){
-  const list = getCurrentGameList();
-  if(!list || !list.length){ showToast('Нет списка','error'); return; }
-  gameRoll.list = shuffleArray(list);
-  gameRoll.target = Math.floor(Math.random()*gameRoll.list.length);
-  gameRoll.currentIndex = gameRoll.target;
-  finishGameRoll();
+  if(gameRoll.phase === 'idle' || gameRoll.phase === 'done'){
+    startGameRoll();
+    if(gameRoll.phase === 'idle' || gameRoll.phase === 'done') return; // no list
+  }
+  if(gameRoll.ultraTimer) return;
+  gameRoll.ultraTimer = setTimeout(()=>{ gameRoll.ultraTimer = null; finishGameRoll(); }, randInt(RGG_ROLL.ULTRA_STOP_MIN_MS, RGG_ROLL.ULTRA_STOP_MAX_EXCL));
 }
 
 function finishGameRoll(){
-  if(gameRoll.timer) clearTimeout(gameRoll.timer);
+  clearGameRollTimers();
   gameRoll.phase = 'done';
-  gameRoll.currentIndex = gameRoll.target;
+  gameRoll.target = gameRoll.currentIndex; // the centred game is the result
   renderRollTitles(gameRoll.currentIndex);
   const name = gameRoll.list[gameRoll.target];
   const inp = document.getElementById('game-name-input');
   if(inp) inp.value = name;
-  document.getElementById('btn-start-roll').style.display = 'inline-flex';
+  const sb = document.getElementById('btn-start-roll');
+  sb.style.display = 'inline-flex';
+  // Roll stays inactive until ROLL_BUTTON_REENABLE_MS after the start
+  const left = RGG_ROLL.ROLL_BUTTON_REENABLE_MS - (Date.now() - gameRoll.startedAt);
+  if(left > 0){
+    sb.disabled = true;
+    gameRoll.unlockTimer = setTimeout(()=>{ gameRoll.unlockTimer = null; sb.disabled = false; }, left);
+  } else sb.disabled = false;
   document.getElementById('btn-stop-roll').style.display = 'none';
   document.getElementById('btn-instant-roll').style.display = 'inline-flex';
   setRollLinksActive(true, name);
@@ -2359,7 +2479,7 @@ function openModal(id){
     if(inp) setTimeout(function(){inp.focus();},40);
   }
 }
-function closeModal(id){const el=document.getElementById(id); if(el) el.classList.remove('open');}
+function closeModal(id){const el=document.getElementById(id); if(el) el.classList.remove('open'); if(id==='modal-game' && typeof cancelGameRoll==='function') cancelGameRoll();}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function today(){return new Date().toISOString().slice(0,10);}
 function formatDate(d){if(!d) return '—'; const p=String(d).slice(0,10).split('-'); return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:d;}
