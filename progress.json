@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "2.25",
-  "exportedAt": "2026-12-04T14:19:54.312Z",
+  "exportedAt": "2026-12-04T14:20:48.137Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -825,18 +825,30 @@
         "timeMinutes": 0,
         "wheelSpins": 0,
         "piggyDeposit": 0
+      },
+      {
+        "id": "mx92mt2vq5xmv",
+        "hod": 26,
+        "date": "2026-12-04",
+        "dice": 1,
+        "move": "33 → 34",
+        "cellNum": 34,
+        "cellType": "GC",
+        "game": "Lego Star Wars: The Video Game",
+        "status": "Играется",
+        "time": null,
+        "rating": null,
+        "comment": ""
       }
     ],
-    "phase": "waiting_game",
-    "currentGame": null,
-    "pendingMove": {
-      "from": 33,
-      "to": 34,
-      "dice": 1,
-      "moveStr": "33 → 34",
+    "phase": "playing",
+    "currentGame": {
+      "name": "Lego Star Wars: The Video Game",
       "cellType": "GC",
-      "direction": "forward"
+      "cellNum": 34,
+      "logId": "mx92mt2vq5xmv"
     },
+    "pendingMove": null,
     "lastDice": 1,
     "rules": "",
     "setupDone": true,
