@@ -1173,17 +1173,19 @@ const RGG_ROLL = {
   // stopwheel = randInt(STOP_LENGTH - floor(STOP_LENGTH/STOP_DIV), STOP_LENGTH) -> 429..499 ticks of fast spin
   STOP_DIV: 7,
   TICK_START: 5,                // tick counter (mas_j) starts at 5
-  BASE_INTERVAL_MS: 60,         // base tick
+  BASE_INTERVAL_MS: 60,         // original base tick (scaled by DURATION_SCALE)
   DECEL_DIV: 8,                 // after stopwheel: interval += floor(interval/8) + FLATSTOP
   FLATSTOP: 0,                  // extra flat ms added to each slowdown step
   // Original grew the interval only when the tape passed the END of the list, so on long lists a roll lasted
   // minutes. Here slowdown is applied every tick after stopwheel. true = reproduce the original behaviour.
   DECEL_ONLY_AT_LIST_END: false,
-  FAST_PHASE_MAX_INTERVAL_MS: 1500, // interval > this ends the fast/slowdown phase
-  HOLD_MS: 3000,                // timer2: pause before the final steps
+  FAST_PHASE_MAX_INTERVAL_MS: 1500, // interval > this ends the fast/slowdown phase (scaled)
+  HOLD_MS: 3000,                // timer2: pause before the final steps (scaled)
   FINAL_STEPS_MIN: 1,           // final steps: randInt(1, 5) = 1..4
   FINAL_STEPS_MAX_EXCL: 5,
-  FINAL_TICK_MS: 60,            // tick of the final steps (timer3)
+  FINAL_TICK_MS: 60,            // tick of the final steps, timer3 (scaled)
+  // Original timings (scale 1) averaged ~42 s. 1/1.5 keeps the same shape (fast + slowdown + hold + finish) at ~28 s.
+  DURATION_SCALE: 1/1.5,
   // In the original the Roll button was re-enabled 5000 ms after the start, which let you
   // restart mid-animation. Here it stays hidden/disabled until the result is shown.
   ULTRA_STOP_MIN_MS: 60,        // "ultra stop": stop after randInt(60, 200) ms
@@ -1221,6 +1223,11 @@ function rggStopWheel(){
   return randInt(L - Math.floor(L / RGG_ROLL.STOP_DIV), L);
 }
 // Next tick interval during slowdown (integer maths like C# int)
+function rggDurationMs(base){
+  const s = RGG_ROLL.DURATION_SCALE;
+  const scale = (typeof s === 'number' && s > 0) ? s : 1;
+  return Math.max(1, Math.round(base * scale));
+}
 function rggNextInterval(iv){
   return iv + Math.floor(iv / RGG_ROLL.DECEL_DIV) + RGG_ROLL.FLATSTOP;
 }
@@ -1333,7 +1340,7 @@ const RGG_SOUND = {
   ]
 };
 
-let rggSound = { enabled:true, volume:0.8, unlocked:false, roll:null, theme:null, themeTimer:null, _bound:false };
+let rggSound = { enabled:true, volume:0.8, ctx:null, gain:null, source:null, fallback:null, themeTimer:null, buffers:{}, loading:{} };
 
 function ensureSoundState(){
   if(typeof state.soundEnabled !== 'boolean') state.soundEnabled = true;
@@ -1341,39 +1348,77 @@ function ensureSoundState(){
   rggSound.enabled = state.soundEnabled;
   rggSound.volume = state.soundVolume;
 }
+function rggAudioCtxClass(){
+  const root = (typeof window !== 'undefined') ? window : (typeof globalThis !== 'undefined' ? globalThis : null);
+  return (root && (root.AudioContext || root.webkitAudioContext)) || null;
+}
+function getRggAudioCtx(){
+  const AC = rggAudioCtxClass();
+  if(!AC) return null;
+  if(!rggSound.ctx){
+    try{ rggSound.ctx = new AC(); }catch(e){ console.warn('RGGV audio: cannot create AudioContext', e); return null; }
+  }
+  if(!rggSound.gain && rggSound.ctx){
+    try{
+      rggSound.gain = rggSound.ctx.createGain();
+      rggSound.gain.connect(rggSound.ctx.destination);
+    }catch(e){ console.warn('RGGV audio: cannot create gain', e); }
+  }
+  applySoundVolume();
+  return rggSound.ctx;
+}
 function applySoundVolume(){
   const v = rggSound.enabled ? rggSound.volume : 0;
-  if(rggSound.roll) rggSound.roll.volume = v;
-  if(rggSound.theme) rggSound.theme.volume = v;
+  if(rggSound.gain && rggSound.gain.gain) rggSound.gain.gain.value = v;
+  if(rggSound.fallback){ rggSound.fallback.muted = false; rggSound.fallback.volume = v; }
+}
+// Resume AudioContext inside the user-gesture call stack (no media element play/pause).
+function resumeRggAudioFromGesture(){
+  const ctx = getRggAudioCtx();
+  if(ctx && ctx.state === 'suspended' && ctx.resume){
+    ctx.resume().catch(function(err){ console.warn('RGGV audio: AudioContext.resume failed', err); });
+  }
+  return ctx;
+}
+function preloadRggBuffer(url){
+  if(!url) return null;
+  if(rggSound.buffers[url]) return Promise.resolve(rggSound.buffers[url]);
+  if(rggSound.loading[url]) return rggSound.loading[url];
+  const ctx = getRggAudioCtx();
+  if(!ctx || !ctx.decodeAudioData || typeof fetch !== 'function') return null;
+  rggSound.loading[url] = fetch(url).then(function(res){
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    return res.arrayBuffer();
+  }).then(function(arr){
+    return ctx.decodeAudioData(arr.slice ? arr.slice(0) : arr);
+  }).then(function(buf){
+    rggSound.buffers[url] = buf;
+    delete rggSound.loading[url];
+    return buf;
+  }).catch(function(err){
+    console.warn('RGGV audio: failed to load', url, err);
+    delete rggSound.loading[url];
+    return null;
+  });
+  return rggSound.loading[url];
+}
+function preloadRggStartSounds(){
+  const urls = [RGG_SOUND.DEFAULT_START, RGG_SOUND.FALLBACK_THEME];
+  RGG_SOUND.START_EXCEPTIONS.forEach(function(ex){ urls.push(ex.src); });
+  Object.keys(RGG_SOUND.START_BY_LIST).forEach(function(k){ urls.push(RGG_SOUND.START_BY_LIST[k]); });
+  urls.forEach(function(u){ preloadRggBuffer(u); });
+  if(RGG_SOUND.MAP){
+    RGG_SOUND.MAP.forEach(function(pair){ preloadRggBuffer(rggSoundSrc(pair[1])); });
+  }
 }
 function initRggSound(){
   ensureSoundState();
-  if(!rggSound.roll){
-    rggSound.roll = new Audio();
-    rggSound.roll.preload = 'auto';
-    rggSound.theme = new Audio();
-    rggSound.theme.preload = 'auto';
+  getRggAudioCtx();
+  if(!rggSound._preloaded){
+    rggSound._preloaded = true;
+    preloadRggStartSounds();
   }
   applySoundVolume();
-  if(!rggSound._bound){
-    rggSound._bound = true;
-    const unlock = function(){ unlockRggSound(); };
-    document.addEventListener('pointerdown', unlock, {passive:true});
-    document.addEventListener('keydown', unlock, {passive:true});
-  }
-}
-// Call play() once after a user gesture so a later setTimeout (theme after 400 ms) is not blocked.
-function unlockRggSound(){
-  initRggSound();
-  if(rggSound.unlocked) return;
-  const a = rggSound.roll;
-  if(!a) return;
-  const prevVol = a.volume;
-  a.volume = 0;
-  const p = a.play();
-  const done = function(){ try{ a.pause(); a.currentTime = 0; }catch(e){} a.volume = prevVol; rggSound.unlocked = true; };
-  if(p && p.then) p.then(done).catch(function(){ a.volume = prevVol; });
-  else { try{ a.pause(); }catch(e){} a.volume = prevVol; rggSound.unlocked = true; }
 }
 function rggSoundSrc(file){
   if(!file) return '';
@@ -1394,7 +1439,6 @@ function startSoundForContext(){
   }
   return RGG_SOUND.DEFAULT_START;
 }
-// Theme for a game title: first list.dat key contained in the name, as in original getSound().
 function findThemeSound(gameName){
   const name = String(gameName||'');
   const nameLower = name.toLowerCase();
@@ -1406,43 +1450,103 @@ function findThemeSound(gameName){
   }
   return null;
 }
+// Stop playback without leaving a paused HTMLAudioElement (that is what shows the tab media player).
+function clearFallbackAudio(){
+  const a = rggSound.fallback;
+  if(!a) return;
+  try{ a.pause(); }catch(e){}
+  try{ a.removeAttribute('src'); a.src = ''; a.load(); }catch(e){}
+}
+function stopRggSources(){
+  if(rggSound.source){
+    try{ rggSound.source.stop(); }catch(e){}
+    try{ rggSound.source.disconnect(); }catch(e){}
+    rggSound.source = null;
+  }
+  clearFallbackAudio();
+}
 function stopRggSounds(){
   if(rggSound.themeTimer){ clearTimeout(rggSound.themeTimer); rggSound.themeTimer = null; }
-  ['roll','theme'].forEach(function(k){
-    const a = rggSound[k];
-    if(!a) return;
-    try{ a.pause(); a.currentTime = 0; }catch(e){}
-  });
+  stopRggSources();
+}
+function playViaBuffer(url){
+  const ctx = getRggAudioCtx();
+  const buf = rggSound.buffers[url];
+  if(!ctx || !buf || !rggSound.gain) return false;
+  stopRggSources();
+  try{
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(rggSound.gain);
+    applySoundVolume();
+    src.start(0);
+    rggSound.source = src;
+    src.onended = function(){ if(rggSound.source === src) rggSound.source = null; };
+    return true;
+  }catch(err){
+    console.warn('RGGV audio: BufferSource.start failed', url, err);
+    return false;
+  }
+}
+function playViaElement(url){
+  // Used only when the decoded buffer is not ready yet, and only from a click handler if possible.
+  stopRggSources();
+  let a = rggSound.fallback;
+  if(!a){
+    a = new Audio();
+    a.preload = 'auto';
+    a.controls = false;
+    a.autoplay = false;
+    a.muted = false;
+    try{ a.disableRemotePlayback = true; }catch(e){}
+    rggSound.fallback = a;
+  }
+  a.muted = false;
+  a.volume = rggSound.enabled ? rggSound.volume : 0;
+  a.src = url;
+  try{ a.currentTime = 0; }catch(e){}
+  const p = a.play();
+  if(p && p.then){
+    p.catch(function(err){ console.warn('RGGV audio: element.play() failed', url, err); });
+  }
+}
+function playRggUrl(url, fromGesture){
+  if(!url) return;
+  if(playViaBuffer(url)) return;
+  if(fromGesture) playViaElement(url);
+  else {
+    const pending = preloadRggBuffer(url);
+    if(pending && pending.then){
+      pending.then(function(buf){ if(buf) playViaBuffer(url); });
+    }
+  }
 }
 function playRollStartSound(){
   initRggSound();
-  if(!rggSound.enabled) return;
+  resumeRggAudioFromGesture(); // must stay synchronous in the «Крутить» click stack
+  if(!rggSound.enabled || rggSound.volume <= 0) return;
   if(rggSound.themeTimer){ clearTimeout(rggSound.themeTimer); rggSound.themeTimer = null; }
-  if(rggSound.theme){ try{ rggSound.theme.pause(); rggSound.theme.currentTime = 0; }catch(e){} }
-  const a = rggSound.roll;
-  a.src = startSoundForContext();
-  a.volume = rggSound.volume;
-  try{ a.currentTime = 0; }catch(e){}
-  a.play().catch(function(){});
+  const url = startSoundForContext();
+  playRggUrl(url, true);
+  preloadRggBuffer(url);
 }
 function playThemeForGame(name){
   initRggSound();
-  if(!rggSound.enabled){
-    if(rggSound.roll){ try{ rggSound.roll.pause(); }catch(e){} }
+  if(!rggSound.enabled || rggSound.volume <= 0){
+    stopRggSources();
     return;
   }
   const file = findThemeSound(name);
-  const src = rggSoundSrc(file || RGG_SOUND.FALLBACK_THEME);
+  const url = rggSoundSrc(file || RGG_SOUND.FALLBACK_THEME);
+  preloadRggBuffer(url);
   if(rggSound.themeTimer) clearTimeout(rggSound.themeTimer);
   rggSound.themeTimer = setTimeout(function(){
     rggSound.themeTimer = null;
     if(!rggSound.enabled) return;
-    if(rggSound.roll){ try{ rggSound.roll.pause(); }catch(e){} }
-    const a = rggSound.theme;
-    a.src = src;
-    a.volume = rggSound.volume;
-    try{ a.currentTime = 0; }catch(e){}
-    a.play().catch(function(){});
+    stopRggSources();
+    if(!playViaBuffer(url)){
+      playViaElement(url);
+    }
   }, RGG_SOUND.THEME_DELAY_MS);
 }
 function previewSoundVolume(){
@@ -1587,7 +1691,7 @@ function startGameRoll(){
   gameRoll.currentIndex = randInt(0, gameRoll.list.length);
   gameRoll.target = gameRoll.currentIndex;            // result = whatever is in the centre when the tape stops
   gameRoll.phase = 'fast';
-  gameRoll.interval = RGG_ROLL.BASE_INTERVAL_MS;
+  gameRoll.interval = rggDurationMs(RGG_ROLL.BASE_INTERVAL_MS);
   gameRoll.speed = gameRoll.interval;
   gameRoll.ticks = RGG_ROLL.TICK_START;               // mas_j
   gameRoll.stopwheel = rggStopWheel();                // 429..499
@@ -1623,22 +1727,22 @@ function runGameRoll(){
         }
       }
       gameRoll.speed = gameRoll.interval;
-      if(gameRoll.interval > RGG_ROLL.FAST_PHASE_MAX_INTERVAL_MS){
+      if(gameRoll.interval > rggDurationMs(RGG_ROLL.FAST_PHASE_MAX_INTERVAL_MS)){
         gameRoll.phase = 'hold';
-        schedule(RGG_ROLL.HOLD_MS); // timer2
+        schedule(rggDurationMs(RGG_ROLL.HOLD_MS)); // timer2
         return;
       }
       schedule(gameRoll.interval);
     } else if(gameRoll.phase === 'hold'){
       gameRoll.phase = 'final';
       gameRoll.finalSteps = randInt(RGG_ROLL.FINAL_STEPS_MIN, RGG_ROLL.FINAL_STEPS_MAX_EXCL); // 1..4
-      gameRoll.speed = RGG_ROLL.FINAL_TICK_MS;
+      gameRoll.speed = rggDurationMs(RGG_ROLL.FINAL_TICK_MS);
       step();
     } else if(gameRoll.phase === 'final'){
       if(gameRoll.finalSteps > 0){
         advance();
         gameRoll.finalSteps--;
-        schedule(RGG_ROLL.FINAL_TICK_MS); // timer3
+        schedule(rggDurationMs(RGG_ROLL.FINAL_TICK_MS)); // timer3
       } else {
         finishGameRoll();
       }
