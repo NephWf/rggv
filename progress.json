@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "2.23",
-  "exportedAt": "2026-12-04T13:58:56.679Z",
+  "exportedAt": "2026-12-04T14:04:43.330Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -791,18 +791,30 @@
         "timeMinutes": 1,
         "wheelSpins": 0,
         "piggyDeposit": 1
+      },
+      {
+        "id": "mx9224mon5gw1",
+        "hod": 24,
+        "date": "2026-12-04",
+        "dice": 1,
+        "move": "28 → 29",
+        "cellNum": 29,
+        "cellType": "SMD",
+        "game": "Second Samurai (SMD)",
+        "status": "Играется",
+        "time": null,
+        "rating": null,
+        "comment": ""
       }
     ],
-    "phase": "waiting_game",
-    "currentGame": null,
-    "pendingMove": {
-      "from": 28,
-      "to": 29,
-      "dice": 1,
-      "moveStr": "28 → 29",
+    "phase": "playing",
+    "currentGame": {
+      "name": "Second Samurai (SMD)",
       "cellType": "SMD",
-      "direction": "forward"
+      "cellNum": 29,
+      "logId": "mx9224mon5gw1"
     },
+    "pendingMove": null,
     "lastDice": 1,
     "rules": "",
     "setupDone": true,
