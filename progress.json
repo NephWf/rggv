@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "2.16",
-  "exportedAt": "2026-12-04T12:32:53.251Z",
+  "exportedAt": "2026-12-04T12:33:09.435Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -768,11 +768,11 @@
         "cellType": "Castlevania",
         "game": "Castlevania II: Belmont's Revenge (GBC)",
         "status": "Играется",
-        "time": "5 ч 5 мин",
+        "time": "3 ч 50 мин",
         "rating": null,
         "comment": "",
-        "timeMinutes": 305,
-        "wheelSpins": 8
+        "timeMinutes": 230,
+        "wheelSpins": 6
       }
     ],
     "phase": "playing",
@@ -795,9 +795,17 @@
       "green": "#3dd68c",
       "red": "#ff6b6b"
     },
-    "points": 0,
-    "currentGameSpins": 0,
-    "currentGameWheelMinutes": 305,
+    "points": 3,
+    "currentGameSpins": 1,
+    "currentGameWheelMinutes": 230,
+    "currentGameSpinCosts": [
+      30,
+      35,
+      40,
+      45,
+      50,
+      30
+    ],
     "spinHistory": [
       {
         "id": "mt0hx8qcufow8",
@@ -1370,28 +1378,6 @@
         "delta": 3,
         "pointsAfter": 3,
         "cost": 30
-      },
-      {
-        "id": "mx8qi5kpw6fjo",
-        "date": "2026-12-04",
-        "game": "Castlevania II: Belmont's Revenge (GBC)",
-        "gameId": "mtudaw2wutcod",
-        "title": "Два по цене одного",
-        "detail": "Двойной риск (-1) + Антиреролл (-1)",
-        "delta": -2,
-        "pointsAfter": 1,
-        "cost": 35
-      },
-      {
-        "id": "mx8vamlkw46ev",
-        "date": "2026-12-04",
-        "game": "Castlevania II: Belmont's Revenge (GBC)",
-        "gameId": "mtudaw2wutcod",
-        "title": "Обнуление",
-        "detail": "Обнуление",
-        "delta": 0,
-        "pointsAfter": 0,
-        "cost": 40
       }
     ],
     "wheelItems": [
@@ -1586,23 +1572,13 @@
     "consecutiveDone": 0,
     "piggyMinutes": 50,
     "piggyThreshold": 100,
-    "currentGameSpinCosts": [
-      30,
-      35,
-      40,
-      45,
-      50,
-      30,
-      35,
-      40
-    ],
     "nextDiceDir": "back",
-    "availableSpins": 1,
-    "wheelTimerEndsAt": 1796389369085,
-    "wheelTimerActive": true,
+    "availableSpins": 0,
+    "wheelTimerEndsAt": 0,
+    "wheelTimerActive": false,
     "timerBaseMin": 30,
     "timerStepMin": 5,
-    "wheelTimerPausedMs": 0,
+    "wheelTimerPausedMs": 1796917,
     "soundEnabled": true,
     "soundVolume": 0.8
   }
