@@ -207,23 +207,183 @@ footer{text-align:center;padding:1.5rem .5rem;color:var(--text-muted);font-size:
 .btn-primary:focus-visible{outline-color:#fff}
 .main-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+.pixicon{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;flex-shrink:0;overflow:hidden}
+.pixicon-lg,.empty .pixicon{width:2.2rem;height:2.2rem;display:block;margin:0 auto .5rem;vertical-align:unset}
+h2 .pixicon,h3 .pixicon{margin-right:.4rem}
+.player-token .pixicon,.preview-token .pixicon{width:1.25rem;height:1.25rem;color:#fff;vertical-align:0}
+.emoji-opt .pixicon{width:1.4rem;height:1.4rem;vertical-align:0;color:var(--text)}
+.token .pixicon{width:1em;height:1em;color:#fff;vertical-align:0}
+.dice-big .pixicon{width:2.6rem;height:2.6rem;display:block;margin:0 auto .15rem}
+
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" id="rgg-pixicons" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+<symbol id="i-map" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M1 1h1v1h-1z M2 1h1v1h-1z M3 1h1v1h-1z M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M12 1h1v1h-1z M13 1h1v1h-1z M14 1h1v1h-1z M1 2h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M12 2h1v1h-1z M13 2h1v1h-1z M15 2h1v1h-1z M1 3h1v1h-1z M14 3h1v1h-1z M1 4h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M12 4h1v1h-1z M13 4h1v1h-1z M15 4h1v1h-1z M1 5h1v1h-1z M14 5h1v1h-1z M1 6h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M12 6h1v1h-1z M13 6h1v1h-1z M15 6h1v1h-1z M1 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M12 8h1v1h-1z M13 8h1v1h-1z M15 8h1v1h-1z M1 9h1v1h-1z M14 9h1v1h-1z M1 10h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M12 10h1v1h-1z M13 10h1v1h-1z M15 10h1v1h-1z M1 11h1v1h-1z M14 11h1v1h-1z M1 12h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z M12 12h1v1h-1z M13 12h1v1h-1z M15 12h1v1h-1z M1 13h1v1h-1z M2 13h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z M13 13h1v1h-1z M14 13h1v1h-1z"/>
+</symbol>
+<symbol id="i-wheel" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M2 5h1v1h-1z M3 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M12 5h1v1h-1z M13 5h1v1h-1z M1 6h1v1h-1z M2 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M13 6h1v1h-1z M14 6h1v1h-1z M0 7h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M15 7h1v1h-1z M0 8h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z M15 8h1v1h-1z M1 9h1v1h-1z M2 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M13 9h1v1h-1z M14 9h1v1h-1z M2 10h1v1h-1z M3 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M12 10h1v1h-1z M13 10h1v1h-1z M3 11h1v1h-1z M4 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M11 11h1v1h-1z M12 11h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M7 15h1v1h-1z M8 15h1v1h-1z"/>
+</symbol>
+<symbol id="i-scroll" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M3 1h1v1h-1z M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M12 1h1v1h-1z M2 2h1v1h-1z M13 2h1v1h-1z M2 3h1v1h-1z M13 3h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M3 5h1v1h-1z M12 5h1v1h-1z M3 6h1v1h-1z M5 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M12 6h1v1h-1z M3 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M12 8h1v1h-1z M3 9h1v1h-1z M12 9h1v1h-1z M3 10h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M12 10h1v1h-1z M3 11h1v1h-1z M12 11h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z"/>
+</symbol>
+<symbol id="i-gear" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M2 4h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M3 5h1v1h-1z M12 5h1v1h-1z M13 5h1v1h-1z M1 6h1v1h-1z M2 6h1v1h-1z M3 6h1v1h-1z M12 6h1v1h-1z M13 6h1v1h-1z M14 6h1v1h-1z M0 7h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M15 7h1v1h-1z M0 8h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M3 8h1v1h-1z M12 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z M15 8h1v1h-1z M1 9h1v1h-1z M2 9h1v1h-1z M3 9h1v1h-1z M12 9h1v1h-1z M13 9h1v1h-1z M14 9h1v1h-1z M2 10h1v1h-1z M3 10h1v1h-1z M12 10h1v1h-1z M13 10h1v1h-1z M2 11h1v1h-1z M3 11h1v1h-1z M4 11h1v1h-1z M11 11h1v1h-1z M12 11h1v1h-1z M13 11h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M7 15h1v1h-1z M8 15h1v1h-1z"/>
+</symbol>
+<symbol id="i-trophy" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M1 1h1v1h-1z M2 1h1v1h-1z M3 1h1v1h-1z M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M12 1h1v1h-1z M13 1h1v1h-1z M14 1h1v1h-1z M1 2h1v1h-1z M14 2h1v1h-1z M1 3h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M14 3h1v1h-1z M1 4h1v1h-1z M3 4h1v1h-1z M6 4h1v1h-1z M9 4h1v1h-1z M12 4h1v1h-1z M14 4h1v1h-1z M2 5h1v1h-1z M4 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M11 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M5 6h1v1h-1z M10 6h1v1h-1z M13 6h1v1h-1z M3 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M12 8h1v1h-1z M4 9h1v1h-1z M11 9h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M5 11h1v1h-1z M10 11h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M4 13h1v1h-1z M11 13h1v1h-1z M3 14h1v1h-1z M4 14h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z M11 14h1v1h-1z M12 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-rocket" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M6 2h1v1h-1z M9 2h1v1h-1z M5 3h1v1h-1z M10 3h1v1h-1z M5 4h1v1h-1z M10 4h1v1h-1z M5 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M10 5h1v1h-1z M5 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M10 6h1v1h-1z M5 7h1v1h-1z M10 7h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M10 9h1v1h-1z M11 9h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M6 10h1v1h-1z M9 10h1v1h-1z M11 10h1v1h-1z M12 10h1v1h-1z M3 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M12 11h1v1h-1z M2 12h1v1h-1z M3 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M12 12h1v1h-1z M13 12h1v1h-1z M2 13h1v1h-1z M13 13h1v1h-1z M1 14h1v1h-1z M3 14h1v1h-1z M4 14h1v1h-1z M11 14h1v1h-1z M12 14h1v1h-1z M14 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-dice" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M1 1h1v1h-1z M2 1h1v1h-1z M3 1h1v1h-1z M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M12 1h1v1h-1z M13 1h1v1h-1z M14 1h1v1h-1z M1 2h1v1h-1z M14 2h1v1h-1z M1 3h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M14 3h1v1h-1z M1 4h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M14 4h1v1h-1z M1 5h1v1h-1z M14 5h1v1h-1z M1 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M14 8h1v1h-1z M1 9h1v1h-1z M14 9h1v1h-1z M1 10h1v1h-1z M14 10h1v1h-1z M1 11h1v1h-1z M3 11h1v1h-1z M4 11h1v1h-1z M11 11h1v1h-1z M12 11h1v1h-1z M14 11h1v1h-1z M1 12h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M14 12h1v1h-1z M1 13h1v1h-1z M14 13h1v1h-1z M1 14h1v1h-1z M2 14h1v1h-1z M3 14h1v1h-1z M4 14h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z M11 14h1v1h-1z M12 14h1v1h-1z M13 14h1v1h-1z M14 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-pad" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M3 2h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M2 3h1v1h-1z M13 3h1v1h-1z M2 4h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M13 6h1v1h-1z M2 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M13 7h1v1h-1z M2 8h1v1h-1z M13 8h1v1h-1z M1 9h1v1h-1z M2 9h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M10 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M13 9h1v1h-1z M14 9h1v1h-1z M1 10h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M11 10h1v1h-1z M12 10h1v1h-1z M14 10h1v1h-1z M1 11h1v1h-1z M3 11h1v1h-1z M5 11h1v1h-1z M10 11h1v1h-1z M12 11h1v1h-1z M14 11h1v1h-1z M1 12h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M14 12h1v1h-1z M1 13h1v1h-1z M14 13h1v1h-1z M1 14h1v1h-1z M2 14h1v1h-1z M3 14h1v1h-1z M4 14h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z M11 14h1v1h-1z M12 14h1v1h-1z M13 14h1v1h-1z M14 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-check" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M14 2h1v1h-1z M13 3h1v1h-1z M14 3h1v1h-1z M12 4h1v1h-1z M13 4h1v1h-1z M11 5h1v1h-1z M12 5h1v1h-1z M0 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M0 7h1v1h-1z M1 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M2 9h1v1h-1z M3 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M4 11h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z"/>
+</symbol>
+<symbol id="i-skull" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M2 3h1v1h-1z M3 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M12 3h1v1h-1z M13 3h1v1h-1z M2 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M3 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M12 6h1v1h-1z M13 6h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M9 9h1v1h-1z M10 9h1v1h-1z M12 9h1v1h-1z M3 10h1v1h-1z M5 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M10 10h1v1h-1z M12 10h1v1h-1z M3 11h1v1h-1z M4 11h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M10 11h1v1h-1z M11 11h1v1h-1z M12 11h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M4 13h1v1h-1z M6 13h1v1h-1z M9 13h1v1h-1z M11 13h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-refresh" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M12 3h1v1h-1z M4 4h1v1h-1z M5 4h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M13 6h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M2 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M2 9h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M11 10h1v1h-1z M12 10h1v1h-1z M10 11h1v1h-1z M11 11h1v1h-1z M3 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M4 14h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-crate" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M2 3h1v1h-1z M3 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M12 3h1v1h-1z M13 3h1v1h-1z M1 4h1v1h-1z M2 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M13 4h1v1h-1z M14 4h1v1h-1z M0 5h1v1h-1z M1 5h1v1h-1z M2 5h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M11 5h1v1h-1z M12 5h1v1h-1z M13 5h1v1h-1z M15 5h1v1h-1z M0 6h1v1h-1z M2 6h1v1h-1z M3 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M14 6h1v1h-1z M15 6h1v1h-1z M0 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M14 7h1v1h-1z M15 7h1v1h-1z M0 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M14 8h1v1h-1z M15 8h1v1h-1z M0 9h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M14 9h1v1h-1z M15 9h1v1h-1z M0 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M12 10h1v1h-1z M13 10h1v1h-1z M14 10h1v1h-1z M15 10h1v1h-1z M0 11h1v1h-1z M1 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M12 11h1v1h-1z M13 11h1v1h-1z M15 11h1v1h-1z M1 12h1v1h-1z M2 12h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M15 12h1v1h-1z M2 13h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M11 13h1v1h-1z M15 13h1v1h-1z"/>
+</symbol>
+<symbol id="i-clipboard" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M5 0h1v1h-1z M6 0h1v1h-1z M7 0h1v1h-1z M8 0h1v1h-1z M9 0h1v1h-1z M10 0h1v1h-1z M5 1h1v1h-1z M10 1h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M3 3h1v1h-1z M12 3h1v1h-1z M3 4h1v1h-1z M12 4h1v1h-1z M3 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M12 5h1v1h-1z M3 6h1v1h-1z M12 6h1v1h-1z M3 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M12 8h1v1h-1z M3 9h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M10 9h1v1h-1z M12 9h1v1h-1z M3 10h1v1h-1z M12 10h1v1h-1z M3 11h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M10 11h1v1h-1z M12 11h1v1h-1z M3 12h1v1h-1z M12 12h1v1h-1z M3 13h1v1h-1z M12 13h1v1h-1z M3 14h1v1h-1z M4 14h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z M11 14h1v1h-1z M12 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-books" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M2 1h1v1h-1z M3 1h1v1h-1z M4 1h1v1h-1z M5 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M12 1h1v1h-1z M13 1h1v1h-1z M2 2h1v1h-1z M5 2h1v1h-1z M8 2h1v1h-1z M13 2h1v1h-1z M2 3h1v1h-1z M5 3h1v1h-1z M8 3h1v1h-1z M13 3h1v1h-1z M2 4h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M13 6h1v1h-1z M2 7h1v1h-1z M13 7h1v1h-1z M2 8h1v1h-1z M13 8h1v1h-1z M2 9h1v1h-1z M13 9h1v1h-1z M2 10h1v1h-1z M13 10h1v1h-1z M2 11h1v1h-1z M13 11h1v1h-1z M2 12h1v1h-1z M13 12h1v1h-1z M2 13h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z M13 13h1v1h-1z"/>
+</symbol>
+<symbol id="i-down" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M7 1h1v1h-1z M8 1h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M10 9h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z"/>
+</symbol>
+<symbol id="i-up" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M7 1h1v1h-1z M8 1h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M10 3h1v1h-1z M4 4h1v1h-1z M5 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M10 4h1v1h-1z M11 4h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M11 5h1v1h-1z M12 5h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z"/>
+</symbol>
+<symbol id="i-antenna" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M3 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M12 4h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M10 11h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z M2 14h1v1h-1z M3 14h1v1h-1z M4 14h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z M11 14h1v1h-1z M12 14h1v1h-1z M13 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-trash" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M1 3h1v1h-1z M2 3h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M13 3h1v1h-1z M14 3h1v1h-1z M1 4h1v1h-1z M14 4h1v1h-1z M2 5h1v1h-1z M4 5h1v1h-1z M6 5h1v1h-1z M9 5h1v1h-1z M11 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M4 6h1v1h-1z M6 6h1v1h-1z M9 6h1v1h-1z M11 6h1v1h-1z M13 6h1v1h-1z M2 7h1v1h-1z M4 7h1v1h-1z M6 7h1v1h-1z M9 7h1v1h-1z M11 7h1v1h-1z M13 7h1v1h-1z M2 8h1v1h-1z M4 8h1v1h-1z M6 8h1v1h-1z M9 8h1v1h-1z M11 8h1v1h-1z M13 8h1v1h-1z M2 9h1v1h-1z M4 9h1v1h-1z M6 9h1v1h-1z M9 9h1v1h-1z M11 9h1v1h-1z M13 9h1v1h-1z M2 10h1v1h-1z M4 10h1v1h-1z M6 10h1v1h-1z M9 10h1v1h-1z M11 10h1v1h-1z M13 10h1v1h-1z M2 11h1v1h-1z M4 11h1v1h-1z M6 11h1v1h-1z M9 11h1v1h-1z M11 11h1v1h-1z M13 11h1v1h-1z M2 12h1v1h-1z M13 12h1v1h-1z M2 13h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z M13 13h1v1h-1z"/>
+</symbol>
+<symbol id="i-inbox" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M3 1h1v1h-1z M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M12 1h1v1h-1z M2 2h1v1h-1z M13 2h1v1h-1z M2 3h1v1h-1z M13 3h1v1h-1z M2 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M5 6h1v1h-1z M10 6h1v1h-1z M13 6h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M5 7h1v1h-1z M10 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M0 8h1v1h-1z M4 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M11 8h1v1h-1z M15 8h1v1h-1z M0 9h1v1h-1z M4 9h1v1h-1z M11 9h1v1h-1z M15 9h1v1h-1z M0 10h1v1h-1z M15 10h1v1h-1z M0 11h1v1h-1z M15 11h1v1h-1z M0 12h1v1h-1z M15 12h1v1h-1z M1 13h1v1h-1z M2 13h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z M13 13h1v1h-1z M14 13h1v1h-1z"/>
+</symbol>
+<symbol id="i-star" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M0 4h1v1h-1z M1 4h1v1h-1z M2 4h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M13 4h1v1h-1z M14 4h1v1h-1z M1 5h1v1h-1z M2 5h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M11 5h1v1h-1z M12 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M5 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M10 9h1v1h-1z M11 9h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M2 11h1v1h-1z M3 11h1v1h-1z M11 11h1v1h-1z M12 11h1v1h-1z M2 12h1v1h-1z M12 12h1v1h-1z"/>
+</symbol>
+<symbol id="i-palette" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M2 3h1v1h-1z M3 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M12 3h1v1h-1z M13 3h1v1h-1z M2 4h1v1h-1z M12 4h1v1h-1z M2 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M13 6h1v1h-1z M2 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M13 7h1v1h-1z M2 8h1v1h-1z M13 8h1v1h-1z M2 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M13 9h1v1h-1z M2 10h1v1h-1z M3 10h1v1h-1z M12 10h1v1h-1z M13 10h1v1h-1z M3 11h1v1h-1z M4 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M11 11h1v1h-1z M12 11h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-moon" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M12 3h1v1h-1z M13 3h1v1h-1z M4 4h1v1h-1z M5 4h1v1h-1z M13 4h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M4 11h1v1h-1z M5 11h1v1h-1z M13 11h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M12 12h1v1h-1z M13 12h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z M11 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-sun" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M1 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M14 1h1v1h-1z M2 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M13 2h1v1h-1z M3 3h1v1h-1z M12 3h1v1h-1z M4 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M9 4h1v1h-1z M11 4h1v1h-1z M5 5h1v1h-1z M10 5h1v1h-1z M1 6h1v1h-1z M2 6h1v1h-1z M4 6h1v1h-1z M11 6h1v1h-1z M13 6h1v1h-1z M14 6h1v1h-1z M0 7h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M0 8h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z M1 9h1v1h-1z M2 9h1v1h-1z M4 9h1v1h-1z M11 9h1v1h-1z M13 9h1v1h-1z M14 9h1v1h-1z M5 10h1v1h-1z M10 10h1v1h-1z M4 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M11 11h1v1h-1z M3 12h1v1h-1z M12 12h1v1h-1z M2 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M13 13h1v1h-1z M1 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M14 14h1v1h-1z M7 15h1v1h-1z M8 15h1v1h-1z"/>
+</symbol>
+<symbol id="i-speaker" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M8 1h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M6 3h1v1h-1z M8 3h1v1h-1z M5 4h1v1h-1z M8 4h1v1h-1z M12 4h1v1h-1z M1 5h1v1h-1z M2 5h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M5 5h1v1h-1z M8 5h1v1h-1z M1 6h1v1h-1z M8 6h1v1h-1z M11 6h1v1h-1z M13 6h1v1h-1z M1 7h1v1h-1z M8 7h1v1h-1z M1 8h1v1h-1z M8 8h1v1h-1z M11 8h1v1h-1z M13 8h1v1h-1z M1 9h1v1h-1z M2 9h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M8 9h1v1h-1z M5 10h1v1h-1z M8 10h1v1h-1z M12 10h1v1h-1z M6 11h1v1h-1z M8 11h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M8 13h1v1h-1z"/>
+</symbol>
+<symbol id="i-person" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M5 3h1v1h-1z M10 3h1v1h-1z M5 4h1v1h-1z M10 4h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M10 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M12 10h1v1h-1z M3 11h1v1h-1z M4 11h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M10 11h1v1h-1z M11 11h1v1h-1z M12 11h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z M3 14h1v1h-1z M4 14h1v1h-1z M11 14h1v1h-1z M12 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-rainbow" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="#ff6b6b" d="M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M2 3h1v1h-1z M3 3h1v1h-1z M12 3h1v1h-1z M13 3h1v1h-1z M1 4h1v1h-1z M2 4h1v1h-1z M13 4h1v1h-1z M14 4h1v1h-1z M1 5h1v1h-1z M14 5h1v1h-1z M1 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M14 8h1v1h-1z M1 9h1v1h-1z M14 9h1v1h-1z"/>
+<path fill="#e2a017" d="M5 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M2 5h1v1h-1z M3 5h1v1h-1z M12 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M13 6h1v1h-1z M2 7h1v1h-1z M13 7h1v1h-1z M2 8h1v1h-1z M13 8h1v1h-1z M2 9h1v1h-1z M3 9h1v1h-1z M12 9h1v1h-1z M13 9h1v1h-1z"/>
+<path fill="#f5c542" d="M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M4 5h1v1h-1z M5 5h1v1h-1z M10 5h1v1h-1z M11 5h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M10 9h1v1h-1z M11 9h1v1h-1z"/>
+<path fill="#3dd68c" d="M7 4h1v1h-1z M8 4h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M5 6h1v1h-1z M6 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M5 7h1v1h-1z M10 7h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z"/>
+<path fill="#4dabf7" d="M7 6h1v1h-1z M8 6h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z"/>
+</symbol>
+<symbol id="i-save" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M1 1h1v1h-1z M2 1h1v1h-1z M3 1h1v1h-1z M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M12 1h1v1h-1z M13 1h1v1h-1z M14 1h1v1h-1z M1 2h1v1h-1z M14 2h1v1h-1z M1 3h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M14 3h1v1h-1z M1 4h1v1h-1z M3 4h1v1h-1z M12 4h1v1h-1z M14 4h1v1h-1z M1 5h1v1h-1z M3 5h1v1h-1z M12 5h1v1h-1z M14 5h1v1h-1z M1 6h1v1h-1z M3 6h1v1h-1z M12 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M3 7h1v1h-1z M12 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M14 8h1v1h-1z M1 9h1v1h-1z M14 9h1v1h-1z M1 10h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M14 10h1v1h-1z M1 11h1v1h-1z M5 11h1v1h-1z M10 11h1v1h-1z M14 11h1v1h-1z M1 12h1v1h-1z M5 12h1v1h-1z M10 12h1v1h-1z M14 12h1v1h-1z M1 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M14 13h1v1h-1z M1 14h1v1h-1z M2 14h1v1h-1z M3 14h1v1h-1z M4 14h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z M11 14h1v1h-1z M12 14h1v1h-1z M13 14h1v1h-1z M14 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-undo" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M11 3h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M3 5h1v1h-1z M1 6h1v1h-1z M2 6h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M5 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M13 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M3 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M11 10h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M10 11h1v1h-1z M11 11h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z"/>
+</symbol>
+<symbol id="i-play" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M5 2h1v1h-1z M6 2h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M5 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M10 9h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z"/>
+</symbol>
+<symbol id="i-pause" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M3 2h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M5 4h1v1h-1z M10 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M5 5h1v1h-1z M10 5h1v1h-1z M11 5h1v1h-1z M12 5h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M5 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M10 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M12 10h1v1h-1z M3 11h1v1h-1z M4 11h1v1h-1z M5 11h1v1h-1z M10 11h1v1h-1z M11 11h1v1h-1z M12 11h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M3 13h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M12 13h1v1h-1z"/>
+</symbol>
+<symbol id="i-left" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M7 1h1v1h-1z M8 1h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M4 4h1v1h-1z M5 4h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M2 6h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M5 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M13 6h1v1h-1z M14 6h1v1h-1z M15 6h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M15 7h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z"/>
+</symbol>
+<symbol id="i-wolf" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M4 1h1v1h-1z M5 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M3 3h1v1h-1z M6 3h1v1h-1z M9 3h1v1h-1z M12 3h1v1h-1z M3 4h1v1h-1z M12 4h1v1h-1z M3 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M12 5h1v1h-1z M3 6h1v1h-1z M12 6h1v1h-1z M3 7h1v1h-1z M5 7h1v1h-1z M10 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M12 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M4 11h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M10 11h1v1h-1z M11 11h1v1h-1z M5 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M10 12h1v1h-1z M5 13h1v1h-1z M10 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-cool" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M4 1h1v1h-1z M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M2 3h1v1h-1z M3 3h1v1h-1z M12 3h1v1h-1z M13 3h1v1h-1z M2 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M5 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M14 6h1v1h-1z M2 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M14 7h1v1h-1z M2 8h1v1h-1z M13 8h1v1h-1z M2 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M13 9h1v1h-1z M2 10h1v1h-1z M13 10h1v1h-1z M2 11h1v1h-1z M3 11h1v1h-1z M12 11h1v1h-1z M13 11h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-invader" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M3 1h1v1h-1z M12 1h1v1h-1z M4 2h1v1h-1z M11 2h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M2 4h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M9 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M13 4h1v1h-1z M1 5h1v1h-1z M2 5h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M11 5h1v1h-1z M12 5h1v1h-1z M13 5h1v1h-1z M14 5h1v1h-1z M1 6h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M5 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M3 7h1v1h-1z M12 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M3 8h1v1h-1z M12 8h1v1h-1z M14 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M2 10h1v1h-1z M5 10h1v1h-1z M10 10h1v1h-1z M13 10h1v1h-1z M1 11h1v1h-1z M14 11h1v1h-1z"/>
+</symbol>
+<symbol id="i-stick" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M3 5h1v1h-1z M12 5h1v1h-1z M3 6h1v1h-1z M5 6h1v1h-1z M10 6h1v1h-1z M12 6h1v1h-1z M3 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M12 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-target" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M2 4h1v1h-1z M3 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M12 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M13 5h1v1h-1z M1 6h1v1h-1z M2 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M13 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z M1 9h1v1h-1z M2 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M13 9h1v1h-1z M14 9h1v1h-1z M2 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M13 10h1v1h-1z M2 11h1v1h-1z M3 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M12 11h1v1h-1z M13 11h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-fire" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M9 2h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M9 3h1v1h-1z M4 4h1v1h-1z M5 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M4 5h1v1h-1z M7 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M6 6h1v1h-1z M9 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M3 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M8 7h1v1h-1z M11 7h1v1h-1z M3 8h1v1h-1z M5 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M11 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M10 9h1v1h-1z M11 9h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M6 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M7 13h1v1h-1z"/>
+</symbol>
+<symbol id="i-bolt" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M9 0h1v1h-1z M10 0h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M11 4h1v1h-1z M12 4h1v1h-1z M4 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M10 9h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-sparkle" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M7 0h1v1h-1z M8 0h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M3 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M12 3h1v1h-1z M4 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M11 4h1v1h-1z M5 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M10 5h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M9 6h1v1h-1z M0 7h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M15 7h1v1h-1z M0 8h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z M15 8h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M5 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M10 10h1v1h-1z M4 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M11 11h1v1h-1z M3 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M12 12h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M7 15h1v1h-1z M8 15h1v1h-1z"/>
+</symbol>
+<symbol id="i-fox" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M1 1h1v1h-1z M2 1h1v1h-1z M13 1h1v1h-1z M14 1h1v1h-1z M1 2h1v1h-1z M2 2h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M13 2h1v1h-1z M14 2h1v1h-1z M1 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M14 3h1v1h-1z M1 4h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M14 4h1v1h-1z M1 5h1v1h-1z M14 5h1v1h-1z M1 6h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M5 8h1v1h-1z M10 8h1v1h-1z M14 8h1v1h-1z M1 9h1v1h-1z M6 9h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M9 9h1v1h-1z M14 9h1v1h-1z M2 10h1v1h-1z M13 10h1v1h-1z M2 11h1v1h-1z M3 11h1v1h-1z M12 11h1v1h-1z M13 11h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-cat" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M1 1h1v1h-1z M2 1h1v1h-1z M13 1h1v1h-1z M14 1h1v1h-1z M1 2h1v1h-1z M2 2h1v1h-1z M3 2h1v1h-1z M4 2h1v1h-1z M11 2h1v1h-1z M12 2h1v1h-1z M13 2h1v1h-1z M14 2h1v1h-1z M1 3h1v1h-1z M2 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M13 3h1v1h-1z M14 3h1v1h-1z M1 4h1v1h-1z M14 4h1v1h-1z M1 5h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M11 5h1v1h-1z M12 5h1v1h-1z M14 5h1v1h-1z M1 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M5 7h1v1h-1z M10 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M14 8h1v1h-1z M1 9h1v1h-1z M14 9h1v1h-1z M1 10h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M14 10h1v1h-1z M2 11h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M10 11h1v1h-1z M13 11h1v1h-1z M3 12h1v1h-1z M12 12h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z"/>
+</symbol>
+<symbol id="i-uni" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M10 0h1v1h-1z M11 0h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M11 1h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M10 3h1v1h-1z M3 4h1v1h-1z M4 4h1v1h-1z M10 4h1v1h-1z M11 4h1v1h-1z M3 5h1v1h-1z M5 5h1v1h-1z M6 5h1v1h-1z M12 5h1v1h-1z M3 6h1v1h-1z M12 6h1v1h-1z M3 7h1v1h-1z M5 7h1v1h-1z M12 7h1v1h-1z M3 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M12 8h1v1h-1z M3 9h1v1h-1z M4 9h1v1h-1z M11 9h1v1h-1z M12 9h1v1h-1z M4 10h1v1h-1z M11 10h1v1h-1z M4 11h1v1h-1z M5 11h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M10 11h1v1h-1z M11 11h1v1h-1z M5 12h1v1h-1z M10 12h1v1h-1z M5 13h1v1h-1z M10 13h1v1h-1z M5 14h1v1h-1z M6 14h1v1h-1z M9 14h1v1h-1z M10 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-frog" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M2 2h1v1h-1z M3 2h1v1h-1z M12 2h1v1h-1z M13 2h1v1h-1z M1 3h1v1h-1z M2 3h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M13 3h1v1h-1z M14 3h1v1h-1z M1 4h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M14 4h1v1h-1z M1 5h1v1h-1z M3 5h1v1h-1z M4 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M9 5h1v1h-1z M10 5h1v1h-1z M12 5h1v1h-1z M14 5h1v1h-1z M1 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M14 8h1v1h-1z M2 9h1v1h-1z M13 9h1v1h-1z M3 10h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M11 10h1v1h-1z M12 10h1v1h-1z M4 11h1v1h-1z M11 11h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M5 13h1v1h-1z M10 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-ghost" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M5 1h1v1h-1z M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M10 1h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M5 3h1v1h-1z M6 3h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M9 3h1v1h-1z M10 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M2 4h1v1h-1z M3 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M9 4h1v1h-1z M12 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M13 5h1v1h-1z M2 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M13 6h1v1h-1z M2 7h1v1h-1z M13 7h1v1h-1z M2 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M13 8h1v1h-1z M2 9h1v1h-1z M13 9h1v1h-1z M2 10h1v1h-1z M13 10h1v1h-1z M2 11h1v1h-1z M5 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M10 11h1v1h-1z M13 11h1v1h-1z M2 12h1v1h-1z M4 12h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M11 12h1v1h-1z M13 12h1v1h-1z M2 13h1v1h-1z M3 13h1v1h-1z M12 13h1v1h-1z M13 13h1v1h-1z"/>
+</symbol>
+<symbol id="i-eagle" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M7 1h1v1h-1z M8 1h1v1h-1z M6 2h1v1h-1z M7 2h1v1h-1z M8 2h1v1h-1z M9 2h1v1h-1z M6 3h1v1h-1z M9 3h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M4 5h1v1h-1z M5 5h1v1h-1z M10 5h1v1h-1z M11 5h1v1h-1z M1 6h1v1h-1z M2 6h1v1h-1z M3 6h1v1h-1z M4 6h1v1h-1z M5 6h1v1h-1z M10 6h1v1h-1z M11 6h1v1h-1z M12 6h1v1h-1z M13 6h1v1h-1z M14 6h1v1h-1z M0 7h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M15 7h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z M4 9h1v1h-1z M5 9h1v1h-1z M10 9h1v1h-1z M11 9h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M6 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M9 11h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-coin" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M6 1h1v1h-1z M7 1h1v1h-1z M8 1h1v1h-1z M9 1h1v1h-1z M4 2h1v1h-1z M5 2h1v1h-1z M6 2h1v1h-1z M9 2h1v1h-1z M10 2h1v1h-1z M11 2h1v1h-1z M3 3h1v1h-1z M4 3h1v1h-1z M11 3h1v1h-1z M12 3h1v1h-1z M2 4h1v1h-1z M3 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M12 4h1v1h-1z M13 4h1v1h-1z M2 5h1v1h-1z M6 5h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M9 5h1v1h-1z M13 5h1v1h-1z M1 6h1v1h-1z M2 6h1v1h-1z M6 6h1v1h-1z M9 6h1v1h-1z M13 6h1v1h-1z M14 6h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M6 7h1v1h-1z M9 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M6 8h1v1h-1z M9 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z M1 9h1v1h-1z M2 9h1v1h-1z M6 9h1v1h-1z M9 9h1v1h-1z M13 9h1v1h-1z M14 9h1v1h-1z M2 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M13 10h1v1h-1z M2 11h1v1h-1z M3 11h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M12 11h1v1h-1z M13 11h1v1h-1z M3 12h1v1h-1z M4 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M4 13h1v1h-1z M5 13h1v1h-1z M6 13h1v1h-1z M9 13h1v1h-1z M10 13h1v1h-1z M11 13h1v1h-1z M6 14h1v1h-1z M7 14h1v1h-1z M8 14h1v1h-1z M9 14h1v1h-1z"/>
+</symbol>
+<symbol id="i-plus" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M7 2h1v1h-1z M8 2h1v1h-1z M7 3h1v1h-1z M8 3h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M7 5h1v1h-1z M8 5h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z M7 9h1v1h-1z M8 9h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M7 11h1v1h-1z M8 11h1v1h-1z M7 12h1v1h-1z M8 12h1v1h-1z M7 13h1v1h-1z M8 13h1v1h-1z"/>
+</symbol>
+<symbol id="i-minus" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<path fill="currentColor" d="M1 7h1v1h-1z M2 7h1v1h-1z M3 7h1v1h-1z M4 7h1v1h-1z M5 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M9 7h1v1h-1z M10 7h1v1h-1z M11 7h1v1h-1z M12 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M1 8h1v1h-1z M2 8h1v1h-1z M3 8h1v1h-1z M4 8h1v1h-1z M5 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M9 8h1v1h-1z M10 8h1v1h-1z M11 8h1v1h-1z M12 8h1v1h-1z M13 8h1v1h-1z M14 8h1v1h-1z"/>
+</symbol>
+</svg>
+
 <div class="container">
 <header>
   <div class="logo">RGGV by NW</div>
   <p class="subtitle">Random Game Gauntlet Vsolyanka by NephWolf</p>
 </header>
 <div class="main-tabs">
-  <button class="main-tab active" data-tab="map" onclick="switchMainTab('map')">🗺️ Карта и Лог</button>
-  <button class="main-tab" data-tab="wheel" onclick="switchMainTab('wheel')">🎡 Колесо добра</button>
-  <button class="main-tab" data-tab="rules" onclick="switchMainTab('rules')">📜 Правила</button>
-  <button class="main-tab" data-tab="settings" onclick="switchMainTab('settings')">⚙️ Настройки</button>
+  <button class="main-tab active" data-tab="map" onclick="switchMainTab('map')"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-map"></use></svg> Карта и Лог</button>
+  <button class="main-tab" data-tab="wheel" onclick="switchMainTab('wheel')"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-wheel"></use></svg> Колесо добра</button>
+  <button class="main-tab" data-tab="rules" onclick="switchMainTab('rules')"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-scroll"></use></svg> Правила</button>
+  <button class="main-tab" data-tab="settings" onclick="switchMainTab('settings')"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-gear"></use></svg> Настройки</button>
 </div>
     <div id="panel-map" class="tab-panel active">
       <div class="win-banner" id="win-banner">
-        <h2>🏆 Финиш достигнут!</h2>
+        <h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-trophy"></use></svg> Финиш достигнут!</h2>
         <p>Поздравляем! Ты прошёл Random Game Gauntlet Vsolyanka!</p>
       </div>
       <div class="stats-row">
@@ -239,21 +399,21 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
       <div class="card">
         <div class="map-header">
           <div class="player-badge" id="player-badge" style="display:none;">
-            <div class="player-token" id="player-token-display">🐺</div>
+            <div class="player-token" id="player-token-display"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-wolf"></use></svg></div>
             <span class="player-name" id="player-name-display">Игрок</span>
           </div>
           <div class="progress-wrap">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
             <div class="progress-text"><span>Старт</span><span id="progress-label">0 / 100</span><span>Финиш</span></div>
           </div>
-          <button class="btn btn-secondary btn-sm" id="btn-start-event" onclick="openSetup()">🚀 Начать ивент</button>
+          <button class="btn btn-secondary btn-sm" id="btn-start-event" onclick="openSetup()"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-rocket"></use></svg> Начать ивент</button>
         </div>
         <div class="map-grid-wrap"><div class="map-grid" id="map-grid"></div></div>
         <div class="idle-panel" id="idle-panel">
           <p id="idle-text">Нажми «Начать ивент», чтобы стартовать</p>
           <div class="game-actions" style="justify-content:center;margin-top:0.75rem;">
-            <button class="btn btn-primary" id="btn-roll-idle" style="display:none;" onclick="openDiceModalFromIdle()">🎲 Бросить кубик</button>
-            <button class="btn btn-primary" id="btn-pick-game" style="display:none;" onclick="openGamePickModal()">🎮 Выбрать игру</button>
+            <button class="btn btn-primary" id="btn-roll-idle" style="display:none;" onclick="openDiceModalFromIdle()"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-dice"></use></svg> Бросить кубик</button>
+            <button class="btn btn-primary" id="btn-pick-game" style="display:none;" onclick="openGamePickModal()"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-pad"></use></svg> Выбрать игру</button>
           </div>
         </div>
         <div class="game-panel" id="game-panel">
@@ -262,22 +422,22 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
             <span class="game-cell-type" id="current-cell-type">—</span>
           </div>
           <div class="game-actions">
-            <button class="btn btn-success" onclick="openCompleteModal('done')">✅ Пройдено</button>
-            <button class="btn btn-danger" onclick="openCompleteModal('drop')">💀 Дроп</button>
-            <button class="btn btn-warning" onclick="openRerollModal(false)">🔄 Реролл</button>
-            <button class="btn btn-secondary" id="btn-use-reroll" onclick="openRerollModal(true)">📦 Реролл из инвентаря (0)</button>
+            <button class="btn btn-success" onclick="openCompleteModal('done')"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Пройдено</button>
+            <button class="btn btn-danger" onclick="openCompleteModal('drop')"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-skull"></use></svg> Дроп</button>
+            <button class="btn btn-warning" onclick="openRerollModal(false)"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-refresh"></use></svg> Реролл</button>
+            <button class="btn btn-secondary" id="btn-use-reroll" onclick="openRerollModal(true)"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-crate"></use></svg> Реролл из инвентаря (0)</button>
           </div>
         </div>
       </div>
       <div class="card">
-        <h2>📋 Лог прохождения</h2>
+        <h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-clipboard"></use></svg> Лог прохождения</h2>
         <div class="toolbar">
-          <button class="btn btn-secondary btn-sm" onclick="openCatalogModal()">📚 Архив игр</button>
-          <button class="btn btn-secondary btn-sm" onclick="exportCSV()">⬇ CSV</button>
-          <button class="btn btn-secondary btn-sm" onclick="exportJSON()">⬇ JSON</button>
-          <button class="btn btn-primary btn-sm" onclick="publishForViewers()">📡 Для зрителей (progress.json)</button>
+          <button class="btn btn-secondary btn-sm" onclick="openCatalogModal()"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-books"></use></svg> Архив игр</button>
+          <button class="btn btn-secondary btn-sm" onclick="exportCSV()"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-down"></use></svg> CSV</button>
+          <button class="btn btn-secondary btn-sm" onclick="exportJSON()"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-down"></use></svg> JSON</button>
+          <button class="btn btn-primary btn-sm" onclick="publishForViewers()"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-antenna"></use></svg> Для зрителей (progress.json)</button>
           <div class="spacer"></div>
-          <button class="btn btn-danger btn-sm" onclick="resetAll()">🗑 Сбросить всё</button>
+          <button class="btn btn-danger btn-sm" onclick="resetAll()"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-trash"></use></svg> Сбросить всё</button>
         </div>
         <div class="table-wrap full-log" id="log-table-wrap">
           <table>
@@ -290,13 +450,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
             <tbody id="log-body"></tbody>
           </table>
         </div>
-        <div class="empty" id="empty-log"><div class="emoji">📭</div><div>Лог пуст</div></div>
+        <div class="empty" id="empty-log"><div class="emoji"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-inbox"></use></svg></div><div>Лог пуст</div></div>
       </div>
     </div>
     <div id="panel-rules" class="tab-panel">
-      <div class="card"><h2>📜 Правила ивента</h2><div id="rules-content" class="rules-content"></div></div>
+      <div class="card"><h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-scroll"></use></svg> Правила ивента</h2><div id="rules-content" class="rules-content"></div></div>
       <div class="card">
-        <h2>📚 Архив игр</h2>
+        <h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-books"></use></svg> Архив игр</h2>
         <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:.65rem;">Пройденные и дропнутые игры прошлых ивентов (SPRGGB, SPRGG, Solo RGG, SPRGG2) и текущего RGGV. Рероллы тоже в полном списке.</p>
         <div class="form-group"><label>Поиск</label><input type="text" id="rules-catalog-search" placeholder="Название / платформа / ивент" oninput="renderCatalogList('rules-catalog-body','rules-catalog-search','rules-catalog-filter')"></div>
         <div class="catalog-filters">
@@ -313,18 +473,18 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
         </div>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem;">
-        <div class="card"><h2>🎮 Платформы</h2><div class="tags" id="platforms-list"></div></div>
-        <div class="card"><h2>⭐ Спецроллы</h2><div class="tags" id="specials-list"></div></div>
+        <div class="card"><h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-pad"></use></svg> Платформы</h2><div class="tags" id="platforms-list"></div></div>
+        <div class="card"><h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Спецроллы</h2><div class="tags" id="specials-list"></div></div>
       </div>
     </div>
     <div id="panel-settings" class="tab-panel">
-      <div class="card"><h2>🎨 Тема</h2>
+      <div class="card"><h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-palette"></use></svg> Тема</h2>
         <div class="theme-toggle">
-          <button class="theme-btn active" id="theme-dark" onclick="setTheme('dark')">🌙 Тёмная</button>
-          <button class="theme-btn" id="theme-light" onclick="setTheme('light')">☀️ Светлая</button>
+          <button class="theme-btn active" id="theme-dark" onclick="setTheme('dark')"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg> Тёмная</button>
+          <button class="theme-btn" id="theme-light" onclick="setTheme('light')"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg> Светлая</button>
         </div>
       </div>
-      <div class="card"><h2>🔊 Звук</h2>
+      <div class="card"><h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-speaker"></use></svg> Звук</h2>
         <label style="display:flex;align-items:center;gap:.5rem;font-size:.88rem;margin:.2rem 0 .85rem;cursor:pointer;">
           <input type="checkbox" id="settings-sound-enabled" checked onchange="saveSoundSettings()"> Включить звук
         </label>
@@ -333,17 +493,17 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
         </div>
         <p style="color:var(--text-muted);font-size:.82rem;line-height:1.45;margin:0;">Звук прокрутки и темы выпавшей игры. Браузер включает звук после первого клика по странице.</p>
       </div>
-      <div class="card"><h2>👤 Игрок</h2>
+      <div class="card"><h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-person"></use></svg> Игрок</h2>
         <div class="form-group"><label>Имя</label><input type="text" id="settings-name" maxlength="24" placeholder="Имя игрока"></div>
         <div class="form-group"><label>Смайлик фишки</label><div class="picker-row" id="settings-emoji-picker"></div></div>
         <div class="form-group"><label>Цвет фишки</label><div class="picker-row" id="settings-color-picker"></div></div>
         <div class="settings-preview">
-          <div class="preview-token" id="settings-preview-token">🐺</div>
+          <div class="preview-token" id="settings-preview-token"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-wolf"></use></svg></div>
           <span id="settings-preview-name" style="font-weight:600;">Игрок</span>
         </div>
-        <div style="margin-top:1rem;"><button class="btn btn-primary btn-sm" onclick="savePlayerSettings()">💾 Сохранить игрока</button></div>
+        <div style="margin-top:1rem;"><button class="btn btn-primary btn-sm" onclick="savePlayerSettings()"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-save"></use></svg> Сохранить игрока</button></div>
       </div>
-      <div class="card"><h2>🌈 Цвета приложения</h2>
+      <div class="card"><h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-rainbow"></use></svg> Цвета приложения</h2>
         <div class="color-row">
           <div class="color-field"><label>Акцент</label><input type="color" id="color-accent" value="#7c5cff" oninput="previewAppColors()"></div>
           <div class="color-field"><label>Акцент (hover)</label><input type="color" id="color-accent-hover" value="#9b82ff" oninput="previewAppColors()"></div>
@@ -353,11 +513,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
           <div class="color-field"><label>Опасность (красный)</label><input type="color" id="color-red" value="#ff6b6b" oninput="previewAppColors()"></div>
         </div>
         <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" onclick="saveAppColors()">💾 Сохранить цвета</button>
-          <button class="btn btn-secondary btn-sm" onclick="resetAppColors()">↩ Сбросить цвета</button>
+          <button class="btn btn-primary btn-sm" onclick="saveAppColors()"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-save"></use></svg> Сохранить цвета</button>
+          <button class="btn btn-secondary btn-sm" onclick="resetAppColors()"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-undo"></use></svg> Сбросить цвета</button>
         </div>
       </div>
-      <div class="card"><h2>📡 Витрина для зрителей</h2>
+      <div class="card"><h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-antenna"></use></svg> Витрина для зрителей</h2>
         <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:0.85rem; line-height:1.5;">Токен хранится только в этом браузере, в экспорт прогресса не попадает. Нужен доступ Contents: Read and write к репозиторию <strong>NephWf/rggv</strong>.</p>
         <div class="form-group"><label>GitHub token</label><input type="password" id="gh-token" placeholder="ghp_… или github_pat_…" autocomplete="off"></div>
         <div class="form-group"><label>Репозиторий</label><input type="text" id="gh-repo" placeholder="NephWf/rggv"></div>
@@ -365,20 +525,20 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
           <input type="checkbox" id="gh-auto"> Публиковать автоматически после изменений
         </label>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" onclick="saveGithubSettings(); publishToGitHub(true)">📡 Опубликовать сейчас</button>
-          <button class="btn btn-secondary btn-sm" onclick="saveGithubSettings()">💾 Сохранить настройки</button>
+          <button class="btn btn-primary btn-sm" onclick="saveGithubSettings(); publishToGitHub(true)"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-antenna"></use></svg> Опубликовать сейчас</button>
+          <button class="btn btn-secondary btn-sm" onclick="saveGithubSettings()"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-save"></use></svg> Сохранить настройки</button>
         </div>
         <p id="gh-status" style="color:var(--text-muted);font-size:.82rem;margin-top:.65rem;">Токен: Settings → Developer settings → Personal access tokens</p>
       </div>
-      <div class="card"><h2>💾 Прогресс ивента</h2>
+      <div class="card"><h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-save"></use></svg> Прогресс ивента</h2>
         <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:1rem; line-height:1.5;">Экспорт сохраняет весь прогресс: карту, лог, очки, колесо, инвентарь, настройки. Импорт полностью заменяет текущие данные.</p>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" onclick="exportFullProgress()">⬇ Экспорт прогресса</button>
-          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('import-file-input').click()">⬆ Импорт прогресса</button>
+          <button class="btn btn-primary btn-sm" onclick="exportFullProgress()"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-down"></use></svg> Экспорт прогресса</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('import-file-input').click()"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-up"></use></svg> Импорт прогресса</button>
           <input type="file" id="import-file-input" accept=".json,application/json" style="display:none;" onchange="importFullProgress(event)">
         </div>
       </div>
-      <div class="card"><h2>📦 Версия и история</h2>
+      <div class="card"><h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-crate"></use></svg> Версия и история</h2>
         <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">Текущая версия: <strong style="color:var(--accent);" id="settings-version">2.17</strong></p>
         <div id="changelog-list" class="changelog-list"></div>
       </div>
@@ -386,7 +546,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
     <div id="panel-wheel" class="tab-panel">
       <div class="card">
         <div class="map-header" style="margin-bottom:1rem;">
-          <h2 style="margin:0;">🎡 Колесо добра</h2>
+          <h2 style="margin:0;"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-wheel"></use></svg> Колесо добра</h2>
           <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
             <div class="stat-box" style="padding:0.45rem 0.8rem; margin:0;">
               <div class="val" id="wheel-points-display" style="font-size:1.2rem;">0</div>
@@ -400,15 +560,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
               <div class="val points-neg" id="wheel-minus-total" style="font-size:1.2rem;">0</div>
               <div class="lbl">Минус за всё</div>
             </div>
-            <button class="btn btn-primary" id="btn-spin-wheel" onclick="spinWheel()">🎲 Крутить</button>
+            <button class="btn btn-primary" id="btn-spin-wheel" onclick="spinWheel()"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-dice"></use></svg> Крутить</button>
           </div>
         </div>
         <div id="wheel-timer-box" style="display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; margin:.6rem 0 1rem; padding:.65rem .9rem; background:var(--bg-elevated); border:1px solid var(--border); border-radius:10px;">
           <div style="font-size:.92rem; font-weight:600;" id="wheel-timer-display">Таймер: —</div>
           <div style="font-size:.85rem; color:var(--text-muted);" id="wheel-available-spins">Доступно: 0</div>
-          <button class="btn btn-secondary btn-sm" type="button" id="btn-start-wheel-timer" onclick="startWheelTimer()">▶ Запустить</button>
-          <button class="btn btn-secondary btn-sm" type="button" id="btn-pause-wheel-timer" onclick="pauseWheelTimer()" style="display:none;">⏸ Пауза</button>
-          <button class="btn btn-secondary btn-sm" type="button" onclick="copyWidgetLink()" title="Ссылка на виджет">📋</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="btn-start-wheel-timer" onclick="startWheelTimer()"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg> Запустить</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="btn-pause-wheel-timer" onclick="pauseWheelTimer()" style="display:none;"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-pause"></use></svg> Пауза</button>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="copyWidgetLink()" title="Ссылка на виджет"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-clipboard"></use></svg></button>
         </div>
         <div id="wheel-game-info" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem;"></div>
         <div id="wheel-result" class="wheel-result" style="display:none;">
@@ -419,7 +579,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
         <div class="idle-panel visible" id="wheel-idle" style="margin-top:0;"><p id="wheel-idle-text">Начни игру, чтобы крутить колесо</p></div>
       </div>
       <div class="card">
-        <h2>📋 История прокрутов</h2>
+        <h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-clipboard"></use></svg> История прокрутов</h2>
         <div class="table-wrap full-log" id="spin-table-wrap">
           <table>
             <thead><tr><th>#</th><th>Дата</th><th>Результат</th><th>Δ очков</th><th>Итого</th><th>Стоимость</th></tr></thead>
@@ -427,18 +587,18 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
           </table>
         </div>
         
-        <div class="empty" id="spin-history-empty"><div class="emoji">🎡</div><div>История пуста</div></div>
+        <div class="empty" id="spin-history-empty"><div class="emoji"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-wheel"></use></svg></div><div>История пуста</div></div>
       </div>
       <div class="card">
-        <h2>📜 Пункты колеса</h2>
+        <h2><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-scroll"></use></svg> Пункты колеса</h2>
         <div class="toolbar" style="margin-bottom:0.75rem;">
-          <button class="btn btn-secondary btn-sm" onclick="restoreDefaultWheelItems()">↩ Восстановить стандартные</button>
+          <button class="btn btn-secondary btn-sm" onclick="restoreDefaultWheelItems()"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-undo"></use></svg> Восстановить стандартные</button>
         </div>
         <div id="wheel-items-list" class="wheel-items-list"></div>
       </div>
     </div>
   <div class="modal-overlay" id="modal-setup"><div class="modal">
-    <h3>🚀 Начать ивент</h3>
+    <h3><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-rocket"></use></svg> Начать ивент</h3>
     <div class="form-group"><label>Имя игрока</label><input type="text" id="setup-name" placeholder="NephWolf" maxlength="24"></div>
     <div class="form-group"><label>Смайлик фишки</label><div class="picker-row" id="emoji-picker"></div></div>
     <div class="form-group"><label>Цвет фишки</label><div class="picker-row" id="color-picker"></div></div>
@@ -448,7 +608,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
     </div>
   </div></div>
   <div class="modal-overlay" id="modal-dice"><div class="modal">
-    <h3 id="dice-title">🎲 Бросок кубика</h3>
+    <h3 id="dice-title"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-dice"></use></svg> Бросок кубика</h3>
     <div class="dice-direction" id="dice-direction">Вперёд</div>
     <div class="dice-big" id="dice-face">?</div>
     <div class="modal-actions">
@@ -457,7 +617,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
     </div>
   </div></div>
   <div class="modal-overlay" id="modal-game"><div class="modal">
-    <h3>🎮 Новая клетка!</h3>
+    <h3><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-pad"></use></svg> Новая клетка!</h3>
     <p style="text-align:center; margin-bottom:1rem; color:var(--text-muted);" id="game-reveal-info"></p>
     <div class="form-group">
         <label>Название игры</label>
@@ -467,7 +627,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
           </div>
           <div style="height:1px; background:var(--border); margin:.35rem 0 .55rem; opacity:.7;"></div>
           <div id="game-roll-controls" style="display:flex; gap:.4rem; justify-content:center; flex-wrap:wrap; margin-bottom:.5rem;">
-            <button class="btn btn-primary" type="button" id="btn-start-roll" onclick="startGameRoll()" style="padding:.45rem .8rem; font-size:.9rem;">🎲 Крутить</button>
+            <button class="btn btn-primary" type="button" id="btn-start-roll" onclick="startGameRoll()" style="padding:.45rem .8rem; font-size:.9rem;"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-dice"></use></svg> Крутить</button>
             <button class="btn btn-secondary" type="button" id="btn-stop-roll" onclick="stopGameRoll()" style="display:none; padding:.45rem .8rem; font-size:.9rem;">Стоп</button>
             <button class="btn btn-secondary" type="button" id="btn-instant-roll" onclick="instantGameRoll()" style="display:none; padding:.45rem .7rem; font-size:.85rem;">На ультратоненького</button>
           </div>
@@ -475,7 +635,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
             <a id="link-youtube" class="btn" target="_blank" rel="noopener noreferrer" style="text-decoration:none; border:2px solid #555; color:#666; background:transparent; padding:.3rem .6rem; border-radius:7px; font-weight:700; font-size:.85rem; pointer-events:none; opacity:.45;">YT</a>
             <a id="link-gamefaqs" class="btn" target="_blank" rel="noopener noreferrer" style="text-decoration:none; border:2px solid #555; color:#666; background:transparent; padding:.3rem .6rem; border-radius:7px; font-weight:700; font-size:.85rem; pointer-events:none; opacity:.45;">GFAQs</a>
             <a id="link-romspure" class="btn" target="_blank" rel="noopener noreferrer" style="text-decoration:none; border:2px solid #555; color:#666; background:transparent; padding:.3rem .6rem; border-radius:7px; font-weight:700; font-size:.85rem; pointer-events:none; opacity:.45;">ROM</a>
-            <button class="btn" type="button" id="btn-copy-roll" onclick="copyRolledGame()" title="Копировать" disabled style="border:2px solid #555; color:#666; background:transparent; padding:.3rem .5rem; border-radius:7px; font-size:1rem; opacity:.45; cursor:not-allowed;">📋</button>
+            <button class="btn" type="button" id="btn-copy-roll" onclick="copyRolledGame()" title="Копировать" disabled style="border:2px solid #555; color:#666; background:transparent; padding:.3rem .5rem; border-radius:7px; font-size:1rem; opacity:.45; cursor:not-allowed;"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-clipboard"></use></svg></button>
           </div>
         </div>
         <input type="text" id="game-name-input" placeholder="Или введи вручную" autocomplete="off" style="margin-top:.75rem; width:100%;">
@@ -484,7 +644,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
     <div class="modal-actions"><button class="btn btn-primary" onclick="startPlaying()">Начать играть</button></div>
   </div></div>
   <div class="modal-overlay" id="modal-complete"><div class="modal">
-    <h3 id="complete-title">✅ Пройдено</h3>
+    <h3 id="complete-title"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Пройдено</h3>
     <div id="complete-time-breakdown" style="background:var(--bg-elevated); border:1px solid var(--border); border-radius:10px; padding:0.75rem 1rem; margin-bottom:1rem; font-size:0.88rem; color:var(--text-muted); line-height:1.5;"></div>
     <div class="form-group"><label>Доп. минуты после последнего колеса</label><input type="number" id="complete-extra-min" min="0" step="1" placeholder="0" value="0"></div>
     <div class="form-group"><label>Итоговое время</label><input type="text" id="complete-time" readonly style="opacity:0.9;"></div>
@@ -506,7 +666,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
     </div>
   </div></div>
   <div class="modal-overlay" id="modal-wheel-resolve"><div class="modal">
-    <h3 id="resolve-title" style="text-align:center;">🎲 Разрешение</h3>
+    <h3 id="resolve-title" style="text-align:center;"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-dice"></use></svg> Разрешение</h3>
     <p id="resolve-desc" style="text-align:center; color:var(--text-muted); margin:0.35rem 0 0.75rem; font-size:0.88rem; line-height:1.45;"></p>
     <p id="resolve-hint" style="text-align:center; color:var(--accent); margin-bottom:1rem; font-size:0.85rem; font-weight:600;"></p>
     <div id="resolve-display" class="dice-big" style="margin-bottom:1rem;">?</div>
@@ -517,7 +677,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
     </div>
   </div></div>
   <div class="modal-overlay" id="modal-reroll"><div class="modal">
-    <h3 id="reroll-modal-title">🔄 Реролл</h3>
+    <h3 id="reroll-modal-title"><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-refresh"></use></svg> Реролл</h3>
     <p id="reroll-modal-hint" style="text-align:center; color:var(--text-muted); font-size:0.85rem; margin-bottom:0.75rem;"></p>
     <div class="form-group"><label>Комментарий / причина</label><textarea id="reroll-comment" placeholder="Укажи причину реролла..."></textarea></div>
     <div class="modal-actions">
@@ -529,7 +689,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 </div>
 <footer>RGGV by NW · v<span id="app-version">2.17</span> · Данные хранятся локально в браузере</footer>
 <div class="modal-overlay" id="modal-catalog"><div class="modal wide">
-    <h3>📚 Архив игр</h3>
+    <h3><svg class="pixicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-books"></use></svg> Архив игр</h3>
     <div class="form-group"><label>Поиск</label><input type="text" id="catalog-search" placeholder="Название / платформа / ивент" oninput="renderCatalogList('catalog-body','catalog-search','catalog-filter')"></div>
     <div class="catalog-filters">
       <button class="btn btn-secondary btn-sm" data-catfilter="all" onclick="setCatalogFilter('all','catalog-filter',this)">Все</button>
@@ -547,6 +707,105 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
   </div></div>
 <div class="toast" id="toast"></div>
 <script>
+
+const RGG_EMOJI_ICONS = {
+  '🗺️': 'map',
+  '🗺': 'map',
+  '🎡': 'wheel',
+  '📜': 'scroll',
+  '⚙️': 'gear',
+  '⚙': 'gear',
+  '🏆': 'trophy',
+  '🚀': 'rocket',
+  '🎲': 'dice',
+  '🎮': 'pad',
+  '✅': 'check',
+  '✓': 'check',
+  '💀': 'skull',
+  '🔄': 'refresh',
+  '📦': 'crate',
+  '📋': 'clipboard',
+  '📚': 'books',
+  '⬇': 'down',
+  '⬇️': 'down',
+  '⬆': 'up',
+  '⬆️': 'up',
+  '📡': 'antenna',
+  '🗑': 'trash',
+  '🗑️': 'trash',
+  '📭': 'inbox',
+  '⭐': 'star',
+  '🎨': 'palette',
+  '🌙': 'moon',
+  '☀️': 'sun',
+  '☀': 'sun',
+  '🔊': 'speaker',
+  '👤': 'person',
+  '🌈': 'rainbow',
+  '💾': 'save',
+  '↩': 'undo',
+  '↩️': 'undo',
+  '▶': 'play',
+  '▶️': 'play',
+  '⏸': 'pause',
+  '⏸️': 'pause',
+  '⬅': 'left',
+  '⬅️': 'left',
+  '🐺': 'wolf',
+  '😎': 'cool',
+  '👾': 'invader',
+  '🕹️': 'stick',
+  '🕹': 'stick',
+  '🎯': 'target',
+  '🔥': 'fire',
+  '⚡': 'bolt',
+  '⚡️': 'bolt',
+  '🌟': 'sparkle',
+  '🦊': 'fox',
+  '🐱': 'cat',
+  '🦄': 'uni',
+  '🐸': 'frog',
+  '👻': 'ghost',
+  '🦅': 'eagle',
+  '🪙': 'coin',
+  '➕': 'plus',
+  '➖': 'minus',
+  '↻': 'refresh',
+  '↑': 'up',
+  '↓': 'down'
+};
+function iconIdFor(ch){
+  if(!ch) return '';
+  const s=String(ch);
+  return RGG_EMOJI_ICONS[s] || RGG_EMOJI_ICONS[s.replace(/\uFE0F/g,'')] || '';
+}
+function iconSvg(name, extraClass){
+  const id=String(name||'').replace(/^i-/,'');
+  if(!id) return '';
+  const cls='pixicon'+(extraClass?' '+extraClass:'');
+  return '<svg class="'+cls+'" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#i-'+id+'"></use></svg>';
+}
+function withIcons(text){
+  let s=esc(String(text==null?'':text));
+  const keys=Object.keys(RGG_EMOJI_ICONS).sort(function(a,b){return b.length-a.length;});
+  for(let i=0;i<keys.length;i++){
+    const e=keys[i], id=RGG_EMOJI_ICONS[e];
+    if(!e||s.indexOf(e)<0) continue;
+    s=s.split(e).join(iconSvg(id));
+  }
+  return s.replace(/(<\/svg>)(?:\s|&nbsp;)+/g,'$1\u00a0');
+}
+function setTextWithIcons(el, text){
+  if(!el) return;
+  el.innerHTML=withIcons(text);
+}
+function setEmojiIcon(el, emoji, extraClass){
+  if(!el) return;
+  const id=iconIdFor(emoji);
+  if(id) el.innerHTML=iconSvg(id, extraClass);
+  else el.textContent=emoji||'';
+}
+
 const APP_VERSION = '2.17';
 const ARCHIVE_GAMES = [{"event": "SPRGGB NW", "date": "2024-01-06", "platform": "GBA", "game": "Mary-Kate and Ashley: Sweet 16 - Licensed to Drive", "status": "Пройдено", "comment": "Приятная, но душноватая симулятор таксиста. 5/10", "time": "4 ч 10 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-07", "platform": "SNES", "game": "Resident Evil Gaiden (GBC)", "status": "Пройдено", "comment": "Прикольный портативный резик, но блять послений босс идёт нахуй 6/10", "time": "7 ч", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-09", "platform": "GB", "game": "Undercover Cops Gaiden: Hakaishin Garumaa (GB)", "status": "Реролл", "comment": "Джапан онли", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-09", "platform": "GB", "game": "Krusty's Fun House / Asterix & Obelix", "status": "Пройдено", "comment": "Хороший платформер. 6/10", "time": "5 ч 6 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-10", "platform": "PSP", "game": "Asterix and Obelix Take on Caesar (GBC)", "status": "Пройдено", "comment": "Чисто мини игры для убивания времени. 5/10", "time": "3 ч 48 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-13", "platform": "SMD", "game": "Asterix & Obelix: Bash Them All (GBA)", "status": "Пройдено", "comment": "Прошёл ремейк уже пройденой игры на GB. Под конец игры просто бежал +D. 7/10", "time": "3 ч 17 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-13", "platform": "NES", "game": "F-15 Strike Eagle / Double Dribble", "status": "Пройдено", "comment": "Самый душный кликер. Автопилот просто забирает возможность нормально летать и остаётся только стрелять ракетами самонавидения. И выполнил ноудес челленж. 2/10", "time": "3 ч 55 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-15", "platform": "PS1", "game": "Metal Gear Solid", "status": "Пройдено", "comment": "2024-10-11 00:00:00", "time": "18 ч 5 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-21", "platform": "SNES", "game": "Ghoul Patrol", "status": "Реролл", "comment": "Ркролл по причине хуйня.", "time": "4 ч 6 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-12", "platform": "SNES", "game": "Donkey Kong Country", "status": "Пройдено", "comment": "В детстве была на GBA, далеко не проходил. Игра очень хорошая. 8/10", "time": "8 ч 39 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-16", "platform": "GB", "game": "Atlantis: The Lost Empire (GBA)", "status": "Пройдено", "comment": "Игра детства. 6/10", "time": "4 ч 8 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-18", "platform": "PSP", "game": "God of War: Chains of Olympus", "status": "Пройдено", "comment": "2024-10-07 00:00:00", "time": "7 ч 17 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-18", "platform": "SMD", "game": "God of War: Ghost of Sparta (PSP)", "status": "Пройдено", "comment": "2024-10-08 00:00:00", "time": "5 ч 58 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-19", "platform": "NES", "game": "Chip ’n Dale Rescue Rangers", "status": "Пройдено", "comment": "2024-10-07 00:00:00", "time": "29 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-19", "platform": "SNES", "game": "Chip ’n Dale Rescue Rangers 2 (NES)", "status": "Пройдено", "comment": "2024-10-07 00:00:00", "time": "32 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-19", "platform": "GB", "game": "Spider-Man (GBC)", "status": "Реролл", "comment": "Ркролл по причине хуйня.", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-23", "platform": "GB", "game": "Mega Man III (GB)", "status": "Пройдено", "comment": "", "time": "7 ч 6 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "SMD", "game": "Mega Man II (NES)", "status": "Пройдено", "comment": "", "time": "1 ч 45 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "NES", "game": "Ginga Denshou: Galaxy Odyssey", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "NES", "game": "Battle City", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "NES", "game": "Rambo", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "NES", "game": "Ikari Warriors II: Victory Road", "status": "Пройдено", "comment": "", "time": "3 ч 50 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-03-18", "platform": "NES", "game": "BioShock (STEAM)", "status": "Пройдено", "comment": "", "time": "10 ч", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-26", "platform": "SNES", "game": "Williams Arcade's Greatest Hits", "status": "Реролл", "comment": "Сборник Аркадных игра без хайскора", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-26", "platform": "SNES", "game": "Fuzzy Shooting", "status": "Реролл", "comment": "Демо", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-26", "platform": "SNES", "game": "Tri-Star", "status": "Реролл", "comment": "Игра для преблуды", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-26", "platform": "SNES", "game": "Super Castlevania IV", "status": "Пройдено", "comment": "", "time": "8 ч 40 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-28", "platform": "GBA", "game": "Garfield: The Search for Pooky", "status": "Пройдено", "comment": "", "time": "5 ч 40 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-30", "platform": "PS1", "game": "Skullmonkeys", "status": "Пройдено", "comment": "", "time": "6 ч 17 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-08-15", "platform": "GB", "game": "Lion King: Simba's Mighty Adventure", "status": "Пройдено", "comment": "", "time": "56 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-08-16", "platform": "NES", "game": "Castlevania III: Dracula’s Curse", "status": "Реролл", "comment": "", "time": "7 ч", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-08-23", "platform": "NES", "game": "Akumajou Densetsu", "status": "Пройдено", "comment": "", "time": "9 ч 40 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-09-17", "platform": "SMD", "game": "Sonic the Hedgehog 3", "status": "Пройдено", "comment": "", "time": "6 ч 40 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-05", "platform": "PSP", "game": "Captain Commando", "status": "Реролл", "comment": "", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-05", "platform": "PSP", "game": "Sengoku Basara Chronicle Heroes", "status": "Реролл", "comment": "Джапан онли", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-05", "platform": "PSP", "game": "Mobile Suit Gundam SEED: Federation vs ZAFT", "status": "Реролл", "comment": "Джапан онли", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-05", "platform": "PSP", "game": "Ultimate Ghosts 'n Goblins", "status": "Реролл", "comment": "Предметом", "time": "2 ч 5 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-06", "platform": "PSP", "game": "Mega Man Powered Up", "status": "Пройдено", "comment": "", "time": "1 ч 53 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-06", "platform": "GBA", "game": "X-Men: The Official Game", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-06", "platform": "GBA", "game": "Spider-Man: Battle for New York", "status": "Пройдено", "comment": "", "time": "3 ч", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-07", "platform": "PS1", "game": "Tigger's Honey Hunt", "status": "Пройдено", "comment": "", "time": "1 ч 33 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-09", "platform": "NES", "game": "Mega Man 4", "status": "Реролл", "comment": "Поддельный автограф", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-09", "platform": "NES", "game": "Mega Man 6", "status": "Пройдено", "comment": "", "time": "3 ч 13 мин", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "Big Mutha Truckers", "status": "Реролл", "comment": "Игра является симулятором.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "Pokemon - Sapphire Version", "status": "Реролл", "comment": "Игра является RPG.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "ESPN Great Outdoor Games - Bass Tournament", "status": "Реролл", "comment": "Игра является симулятором.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "Backyard Football 2006", "status": "Реролл", "comment": "Игра является спортивной.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "Rockman & Forte", "status": "Пройдено", "comment": "", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Triple Play 96", "status": "Реролл", "comment": "Игра является спортивной.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Wukong Waizhuan", "status": "Реролл", "comment": "Игра является RPG и UNL.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "King of Fighters '99, The", "status": "Реролл", "comment": "Игра является UNL, на китайском, не запускается.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Nightmare Circus", "status": "Реролл", "comment": "По gречине хуйня | +1 GB", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Mars Sample Program - Gnu Sierra (32X)", "status": "Реролл", "comment": "", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Wayne's World (SMD)", "status": "Реролл", "comment": "По gречине хуйня | +1 STEAM", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Da Hanghai Shidai II (SMD)", "status": "Реролл", "comment": "", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Comix Zone (SMD)", "status": "Реролл", "comment": "По gречине хуйня | +1 PS2", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-07-20", "platform": "SMD", "game": "Dashin' Desperadoes (SMD)", "status": "Играется", "comment": "", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-03", "platform": "GBA", "game": "Ultimate Puzzle Games", "status": "Пройдено", "comment": "", "time": "2 ч 48 мин", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-03", "platform": "NES", "game": "Darkwing Duck", "status": "Пройдено", "comment": "", "time": "5 ч", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-06", "platform": "PS2", "game": "Score International Baja 1000 - World Championship Off Road Racing", "status": "Реролл", "comment": "Игра является симулятором", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "PS2", "game": "Freekstyle", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "PS2", "game": "Bujingai", "status": "Пройдено", "comment": "Китайстий DMC", "time": "5 ч 23 мин", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "SNES", "game": "Ultima - The False Prophet", "status": "Реролл", "comment": "Игра является RPG", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "SNES", "game": "Super Air Diver 2", "status": "Реролл", "comment": "Игра является симулятором", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "SNES", "game": "Parlor! Mini 5 - Pachinko Jikki Simulation Game", "status": "Реролл", "comment": "Игра является симулятором(казино)", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "SNES", "game": "The Pirates of Dark Water", "status": "Реролл", "comment": "Предметом", "time": "3 ч 45 мин", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-08", "platform": "SNES", "game": "Yoshi’s Island", "status": "Пройдено", "comment": "", "time": "11 ч 15 мин", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "Brazooka's - Herois Nacionais", "status": "Реролл", "comment": "Игра явлчется Хоумбрю", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "Syd of Valis", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "Xin Qigai Wangzi", "status": "Реролл", "comment": "Игра является RPG", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "Fatman", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "RoboCop Versus The Terminator", "status": "Играется", "comment": "", "time": "", "source": "archive"}];
 const PIGGY_THRESHOLD = 100;
@@ -554,7 +813,8 @@ const PREVIEW_ROWS = 15;
 const CHANGELOG = [
   {version:'2.17', date:'2026-12-04', changes:[
     'Прежняя скорость ленты при сокращённой прокрутке (около 29 с)',
-    'Кнопка ROM — поиск выпавшей игры на romspure.cc'
+    'Кнопка ROM — поиск выпавшей игры на romspure.cc',
+    '8-битные пиксельные иконки вместо эмодзи в интерфейсе'
   ]},
   {version:'2.16', date:'2026-12-04', changes:[
     'Ролл игр как в оригинальном RGG Roll: перемешивание, замедление ленты, стоп и ультрастоп',
@@ -865,7 +1125,7 @@ function renderChangelog(){
 }
 function buildEmojiPicker(id,onSelect){
   const ep=document.getElementById(id); if(!ep) return; ep.innerHTML='';
-  EMOJIS.forEach(e=>{const d=document.createElement('div'); d.className='emoji-opt'; d.textContent=e;
+  EMOJIS.forEach(e=>{const d=document.createElement('div'); d.className='emoji-opt'; d.setAttribute('data-emoji',e); setEmojiIcon(d,e);
     d.onclick=()=>{ep.querySelectorAll('.emoji-opt').forEach(x=>x.classList.remove('selected')); d.classList.add('selected'); onSelect(e);}; ep.appendChild(d);});
 }
 function buildColorPicker(id,onSelect){
@@ -876,7 +1136,7 @@ function buildColorPicker(id,onSelect){
 function selectInPicker(id,value,isEmoji){
   const box=document.getElementById(id); if(!box) return;
   box.querySelectorAll(isEmoji?'.emoji-opt':'.color-opt').forEach(el=>{
-    const match=isEmoji?(el.textContent===value):(el.style.background===value||rgbToHex(el.style.background)===value.toLowerCase());
+    const match=isEmoji?(el.getAttribute('data-emoji')===value):(el.style.background===value||rgbToHex(el.style.background)===value.toLowerCase());
     el.classList.toggle('selected',match);
   });
 }
@@ -909,7 +1169,7 @@ function renderMap(){
     if(state.position===num){
       div.classList.add('current');
       const token=document.createElement('div'); token.className='token';
-      token.textContent=state.player.emoji||'🐺';
+      setEmojiIcon(token, state.player.emoji||'🐺');
       token.style.filter=`drop-shadow(0 0 4px ${state.player.color})`;
       div.appendChild(token);
     }
@@ -933,14 +1193,14 @@ function updateStats(){
   const rrEl=document.getElementById('stat-rerolls'); if(rrEl) rrEl.textContent=state.inventoryRerolls||0;
   const piggyEl=document.getElementById('stat-piggy'); if(piggyEl) piggyEl.textContent=(state.piggyMinutes||0)+'/'+PIGGY_THRESHOLD;
   const rrBtn=document.getElementById('btn-use-reroll');
-  if(rrBtn){const n=state.inventoryRerolls||0; rrBtn.textContent='📦 Реролл из инвентаря ('+n+')'; rrBtn.disabled=n<=0;}
+  if(rrBtn){const n=state.inventoryRerolls||0; setTextWithIcons(rrBtn,'📦 Реролл из инвентаря ('+n+')'); rrBtn.disabled=n<=0;}
   const pct=Math.min(100,(state.position/100)*100);
   document.getElementById('progress-fill').style.width=pct+'%';
   document.getElementById('progress-label').textContent=state.position+' / 100';
   const badge=document.getElementById('player-badge');
   if(state.setupDone){
     badge.style.display='flex';
-    document.getElementById('player-token-display').textContent=state.player.emoji;
+    setEmojiIcon(document.getElementById('player-token-display'), state.player.emoji);
     document.getElementById('player-token-display').style.background=state.player.color;
     document.getElementById('player-name-display').textContent=state.player.name;
   } else badge.style.display='none';
@@ -955,10 +1215,10 @@ function updateUIPhase(){
   if(btnPick) btnPick.style.display='none';
   if(!state.setupDone){
     idle.classList.add('visible'); idleText.textContent='Нажми «Начать ивент», чтобы стартовать';
-    btnStart.style.display='inline-flex'; btnStart.textContent='🚀 Начать ивент'; return;
+    btnStart.style.display='inline-flex'; setTextWithIcons(btnStart,'🚀 Начать ивент'); return;
   }
   btnStart.style.display='none';
-  if(state.phase==='finished'){idle.classList.add('visible'); idleText.textContent='🏆 Ивент завершён! Можешь сбросить и начать заново.'; return;}
+  if(state.phase==='finished'){idle.classList.add('visible'); setTextWithIcons(idleText,'🏆 Ивент завершён! Можешь сбросить и начать заново.'); return;}
   if(state.phase==='playing'&&state.currentGame){
     game.classList.add('visible');
     document.getElementById('current-game-title').textContent=state.currentGame.name;
@@ -989,7 +1249,7 @@ function updateUIPhase(){
     :(state.position===0?'Готов к первому ходу! Бросай кубик.':'Ты на клетке '+state.position+'. Бросай кубик для следующего хода.');
   if(btnRollIdle){
     btnRollIdle.style.display='inline-flex';
-    btnRollIdle.textContent=back?'🎲 Бросить кубик назад':'🎲 Бросить кубик';
+    setTextWithIcons(btnRollIdle, back?'🎲 Бросить кубик назад':'🎲 Бросить кубик');
   }
 }
 function appendLogRow(tbody,e){
@@ -1008,14 +1268,14 @@ function updateExpandBtn(btnId, count){
   const wrapId=btn.getAttribute('onclick').match(/'([^']+)'/)[1];
   const wrap=document.getElementById(wrapId);
   const open=wrap&&wrap.classList.contains('expanded');
-  btn.textContent=open?'↑ Свернуть список':'↓ Показать весь список';
+  setTextWithIcons(btn, open?'↑ Свернуть список':'↓ Показать весь список');
 }
 function toggleListExpand(wrapId, btnId){
   const wrap=document.getElementById(wrapId), btn=document.getElementById(btnId);
   if(!wrap) return;
   wrap.classList.toggle('expanded');
   const open=wrap.classList.contains('expanded');
-  if(btn) btn.textContent=open?'↑ Свернуть список':'↓ Показать весь список';
+  if(btn) setTextWithIcons(btn, open?'↑ Свернуть список':'↓ Показать весь список');
   if(!open) wrap.scrollTop=0;
 }
 function renderLog(){
@@ -1055,13 +1315,13 @@ function openDiceModal(dir){
   document.getElementById('btn-confirm-roll').style.display='none';
   const dirEl=document.getElementById('dice-direction');
   if(dir==='back'){
-    dirEl.textContent='⬅ Движение НАЗАД (очки не влияют)'; dirEl.className='dice-direction back';
-    document.getElementById('dice-title').textContent='🎲 Дроп — бросок назад';
+    setTextWithIcons(dirEl,'⬅ Движение НАЗАД (очки не влияют)'); dirEl.className='dice-direction back';
+    setTextWithIcons(document.getElementById('dice-title'),'🎲 Дроп — бросок назад');
   } else {
     const bonus=state.points>0?state.points:0;
     dirEl.textContent=bonus>0?'Движение ВПЕРЁД → (+'+bonus+' очк. к кубику)':'Движение ВПЕРЁД →';
     dirEl.className='dice-direction forward';
-    document.getElementById('dice-title').textContent='🎲 Бросок кубика';
+    setTextWithIcons(document.getElementById('dice-title'),'🎲 Бросок кубика');
   }
   openModal('modal-dice');
 }
@@ -1840,7 +2100,7 @@ function updateRatingDisplay(){
 function openCompleteModal(mode){
   if(!state.currentGame){showToast('Нет текущей игры','error'); return;}
   completeMode=mode;
-  document.getElementById('complete-title').textContent=mode==='done'?'✅ Пройдено':'💀 Дроп';
+  setTextWithIcons(document.getElementById('complete-title'), mode==='done'?'✅ Пройдено':'💀 Дроп');
   document.getElementById('complete-comment').value='';
   document.getElementById('complete-extra-min').value='0';
   ratingTouched=false;
@@ -1975,7 +2235,7 @@ function openRerollModal(fromInventory){
   rerollFromInventory=!!fromInventory;
   if(rerollFromInventory&&(state.inventoryRerolls||0)<=0){showToast('Нет рероллов в инвентаре. Пройди 2 игры подряд, чтобы получить.','error'); return;}
   document.getElementById('reroll-comment').value='';
-  document.getElementById('reroll-modal-title').textContent=rerollFromInventory?'📦 Реролл из инвентаря':'🔄 Реролл';
+  setTextWithIcons(document.getElementById('reroll-modal-title'), rerollFromInventory?'📦 Реролл из инвентаря':'🔄 Реролл');
   document.getElementById('reroll-modal-hint').textContent=rerollFromInventory?'Будет списан 1 реролл (останется: '+((state.inventoryRerolls||0)-1)+')':'Свободный реролл по уважительной причине (укажи в комментарии)';
   openModal('modal-reroll');
 }
@@ -2101,7 +2361,7 @@ function syncSettingsUI(){
 }
 function updateSettingsPreview(){
   const token=document.getElementById('settings-preview-token'), nameEl=document.getElementById('settings-preview-name');
-  if(token){token.textContent=settingsEmoji; token.style.background=settingsColor;}
+  if(token){setEmojiIcon(token,settingsEmoji); token.style.background=settingsColor;}
   if(nameEl) nameEl.textContent=document.getElementById('settings-name').value.trim()||state.player.name||'Игрок';
 }
 function savePlayerSettings(){
@@ -2328,11 +2588,11 @@ function renderWheelTimer(){
     const m = Math.floor(left / 60000);
     const s = Math.floor((left % 60000) / 1000);
     if(disp) disp.textContent = 'Пауза: ' + m + ':' + String(s).padStart(2,'0');
-    if(startBtn){ startBtn.style.display = 'inline-flex'; startBtn.textContent = '▶ Продолжить'; }
+    if(startBtn){ startBtn.style.display = 'inline-flex'; setTextWithIcons(startBtn, '▶ Продолжить'); }
     if(pauseBtn) pauseBtn.style.display = 'none';
   } else {
     if(disp) disp.textContent = 'Таймер: —';
-    if(startBtn){ startBtn.style.display = 'inline-flex'; startBtn.textContent = '▶ Запустить'; }
+    if(startBtn){ startBtn.style.display = 'inline-flex'; setTextWithIcons(startBtn, '▶ Запустить'); }
     if(pauseBtn) pauseBtn.style.display = 'none';
   }
   if(spinBtn){
@@ -2704,9 +2964,9 @@ function doResolveAction(){
   if(pendingResolve.type==='coin'){
     face.classList.add('rolling'); let t=0;
     const iv=setInterval(function(){
-      face.textContent=Math.random()<0.5?'🦅':'🪙'; t++;
+      setEmojiIcon(face, Math.random()<0.5?'🦅':'🪙', 'pixicon-lg'); t++;
       if(t>12){clearInterval(iv); const heads=Math.random()<0.5;
-        face.innerHTML='<span class="coin-emoji">'+(heads?'🦅':'🪙')+'</span><span class="coin-label">'+(heads?'Орёл':'Решка')+'</span>';
+        face.innerHTML='<span class="coin-emoji">'+iconSvg(heads?'eagle':'coin','pixicon-lg')+'</span><span class="coin-label">'+(heads?'Орёл':'Решка')+'</span>';
         face.classList.remove('rolling'); pendingResolve.value=heads?pendingResolve.amount:-pendingResolve.amount;
         btn.style.display='none'; btn.disabled=false; conf.style.display='inline-flex';}
     },60);
@@ -2720,8 +2980,8 @@ function doResolveAction(){
     if(pendingResolve.stage==='coin'){
       face.classList.add('rolling'); let t=0;
       const iv=setInterval(function(){
-        face.textContent=Math.random()<0.5?'➕':'➖'; t++;
-        if(t>12){clearInterval(iv); const plus=Math.random()<0.5; face.textContent=plus?'➕ Плюс':'➖ Минус'; face.classList.remove('rolling'); pendingResolve.sign=plus?1:-1; pendingResolve.stage='dice'; const sd=pendingResolve.sides||6; document.getElementById('resolve-hint').textContent='Теперь d'+sd; btn.textContent='Бросить d'+sd+'!'; btn.disabled=false;}
+        setEmojiIcon(face, Math.random()<0.5?'➕':'➖', 'pixicon-lg'); t++;
+        if(t>12){clearInterval(iv); const plus=Math.random()<0.5; setTextWithIcons(face, plus?'➕ Плюс':'➖ Минус'); face.classList.remove('rolling'); pendingResolve.sign=plus?1:-1; pendingResolve.stage='dice'; const sd=pendingResolve.sides||6; document.getElementById('resolve-hint').textContent='Теперь d'+sd; btn.textContent='Бросить d'+sd+'!'; btn.disabled=false;}
       },60);
     } else {
       face.classList.add('rolling'); let t=0; const sides=pendingResolve.sides||6;
@@ -2760,7 +3020,7 @@ function confirmResolve(){
   if(pr.type==='coin') pr.onDone({delta:pr.value,detail:(pr.value>0?'орёл':'решка')+' → '+(pr.value>0?'+':'')+pr.value});
   else if(pr.type==='dice') pr.onDone(pr.value);
   else if(pr.type==='randomizer') pr.onDone({delta:pr.value,detail:(pr.sign>0?'+':'−')+'d'+(pr.sides||6)+'='+Math.abs(pr.value)});
-  else if(pr.type==='controller'){const match=pr.value===pr.guess; pr.onDone({delta:match?3:-1,detail:'загадал '+pr.guess+', d6='+pr.value+(match?' ✓':'')});}
+  else if(pr.type==='controller'){const match=pr.value===pr.guess; pr.onDone({delta:match?3:-1,detail:'загадал '+pr.guess+', d6='+pr.value+(match?' совпало':'')});}
   else if(pr.type==='twodice') pr.onDone(resolveLucky7(pr.a,pr.b));
 }
 // ===== GAME CATALOG =====
@@ -2865,7 +3125,7 @@ function today(){return new Date().toISOString().slice(0,10);}
 function formatDate(d){if(!d) return '—'; const p=String(d).slice(0,10).split('-'); return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:d;}
 function esc(s){if(!s) return ''; const d=document.createElement('div'); d.textContent=s; return d.innerHTML;}
 function escAttr(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function showToast(msg,type){const t=document.getElementById('toast'); t.textContent=msg; t.className='toast show '+(type||''); setTimeout(()=>t.classList.remove('show'),2800);}
+function showToast(msg,type){const t=document.getElementById('toast'); t.innerHTML=withIcons(msg); t.className='toast show '+(type||''); setTimeout(()=>t.classList.remove('show'),2800);}
 document.querySelectorAll('.modal-overlay').forEach(ov=>{
   ov.addEventListener('click',e=>{
     if(e.target!==ov) return;
