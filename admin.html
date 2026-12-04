@@ -1184,7 +1184,8 @@ const RGG_ROLL = {
   FINAL_STEPS_MIN: 1,           // final steps: randInt(1, 5) = 1..4
   FINAL_STEPS_MAX_EXCL: 5,
   FINAL_TICK_MS: 60,            // tick of the final steps (timer3)
-  ROLL_BUTTON_REENABLE_MS: 5000,// "Roll" becomes active again this long after the start
+  // In the original the Roll button was re-enabled 5000 ms after the start, which let you
+  // restart mid-animation. Here it stays hidden/disabled until the result is shown.
   ULTRA_STOP_MIN_MS: 60,        // "ultra stop": stop after randInt(60, 200) ms
   ULTRA_STOP_MAX_EXCL: 200
 };
@@ -1236,7 +1237,7 @@ function rggGachaRoll(g){
 }
 // ===== /RGG ROLL: PARAMETERS =====
 
-let gameRoll = { timer:null, unlockTimer:null, ultraTimer:null, startedAt:0, phase:'idle', list:[], target:null, currentIndex:0, speed:RGG_ROLL.BASE_INTERVAL_MS };
+let gameRoll = { timer:null, ultraTimer:null, startedAt:0, phase:'idle', list:[], target:null, currentIndex:0, speed:RGG_ROLL.BASE_INTERVAL_MS };
 
 // ===== RGG ROLL: AUDIO (original rgg_roll.exe 0.9.8.29 + web pack) =====
 // Sound files are the .ogg pack from the web version of RGG Roll (WAVs were too large).
@@ -1528,7 +1529,6 @@ function setRollLinksActive(active, name){
 
 function clearGameRollTimers(){
   if(gameRoll.timer){ clearTimeout(gameRoll.timer); gameRoll.timer = null; }
-  if(gameRoll.unlockTimer){ clearTimeout(gameRoll.unlockTimer); gameRoll.unlockTimer = null; }
   if(gameRoll.ultraTimer){ clearTimeout(gameRoll.ultraTimer); gameRoll.ultraTimer = null; }
 }
 
@@ -1537,8 +1537,7 @@ function cancelGameRoll(){
   clearGameRollTimers();
   if(typeof stopRggSounds==='function') stopRggSounds();
   gameRoll.phase = 'idle';
-  const sb = document.getElementById('btn-start-roll');
-  if(sb){ sb.style.display = 'inline-flex'; sb.disabled = false; }
+  setStartRollEnabled(true);
   const st = document.getElementById('btn-stop-roll');
   if(st) st.style.display = 'none';
 }
@@ -1558,10 +1557,24 @@ function pickRollSourceList(){
   return list;
 }
 
+function isGameRollActive(){
+  return gameRoll.phase !== 'idle' && gameRoll.phase !== 'done';
+}
+function setStartRollEnabled(on){
+  const sb = document.getElementById('btn-start-roll');
+  if(!sb) return;
+  sb.style.display = 'inline-flex';
+  sb.disabled = !on;
+}
 function startGameRoll(){
-  if(gameRoll.phase !== 'idle' && gameRoll.phase !== 'done') clearGameRollTimers(); // restart (Roll re-enabled after 5 s)
+  // Ignore a click while a roll is already running (do not restart mid-animation).
+  if(isGameRollActive()) return;
   const list = pickRollSourceList();
-  if(!list || !list.length){ showToast('Нет списка для этой клетки','error'); return; }
+  if(!list || !list.length){
+    showToast('Нет списка для этой клетки','error');
+    setStartRollEnabled(true);
+    return;
+  }
   clearGameRollTimers();
   gameRoll.list = shuffleArray(list);                 // reshuffle before every roll, no repeat exclusion
   gameRoll.currentIndex = randInt(0, gameRoll.list.length);
@@ -1574,17 +1587,10 @@ function startGameRoll(){
   gameRoll.finalSteps = 0;
   gameRoll.startedAt = Date.now();
   const sb = document.getElementById('btn-start-roll');
-  sb.style.display = 'none'; sb.disabled = false;
+  if(sb){ sb.style.display = 'none'; sb.disabled = true; }
   document.getElementById('btn-stop-roll').style.display = 'inline-flex';
   document.getElementById('btn-instant-roll').style.display = 'inline-flex';
   setRollLinksActive(false);
-  // Roll is active again ROLL_BUTTON_REENABLE_MS after the start (click = restart the roll)
-  gameRoll.unlockTimer = setTimeout(()=>{
-    gameRoll.unlockTimer = null;
-    if(gameRoll.phase !== 'idle' && gameRoll.phase !== 'done'){
-      sb.style.display = 'inline-flex'; sb.disabled = false;
-    }
-  }, RGG_ROLL.ROLL_BUTTON_REENABLE_MS);
   playRollStartSound();
   runGameRoll();
 }
@@ -1663,14 +1669,7 @@ function finishGameRoll(){
   const name = gameRoll.list[gameRoll.target];
   const inp = document.getElementById('game-name-input');
   if(inp) inp.value = name;
-  const sb = document.getElementById('btn-start-roll');
-  sb.style.display = 'inline-flex';
-  // Roll stays inactive until ROLL_BUTTON_REENABLE_MS after the start
-  const left = RGG_ROLL.ROLL_BUTTON_REENABLE_MS - (Date.now() - gameRoll.startedAt);
-  if(left > 0){
-    sb.disabled = true;
-    gameRoll.unlockTimer = setTimeout(()=>{ gameRoll.unlockTimer = null; sb.disabled = false; }, left);
-  } else sb.disabled = false;
+  setStartRollEnabled(true);
   document.getElementById('btn-stop-roll').style.display = 'none';
   document.getElementById('btn-instant-roll').style.display = 'inline-flex';
   setRollLinksActive(true, name);
