@@ -1,14 +1,14 @@
 {
   "app": "RGGV by NW",
   "version": "3.1",
-  "exportedAt": "2026-12-05T10:11:21.118Z",
+  "exportedAt": "2026-12-05T10:11:33.831Z",
   "state": {
     "player": {
       "name": "NephWolf",
       "emoji": "🐺",
       "color": "#20c997"
     },
-    "position": 23,
+    "position": 20,
     "cells": [
       null,
       {
@@ -89,7 +89,7 @@
       },
       {
         "type": "PSP",
-        "revealed": false
+        "revealed": true
       },
       {
         "type": "Steam",
@@ -776,10 +776,17 @@
         "piggyDeposit": 5
       }
     ],
-    "phase": "waiting_dice",
+    "phase": "waiting_game",
     "currentGame": null,
-    "pendingMove": null,
-    "lastDice": 5,
+    "pendingMove": {
+      "from": 23,
+      "to": 20,
+      "dice": 3,
+      "moveStr": "23 → 20",
+      "cellType": "PSP",
+      "direction": "back"
+    },
+    "lastDice": 3,
     "rules": "",
     "setupDone": true,
     "theme": "dark",
