@@ -303,13 +303,16 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
         <div class="stat-box" style="padding:.45rem .8rem;margin:0;"><div class="val points-neg" id="wheel-minus">0</div><div class="lbl">Минус за всё</div></div>
       </div>
     </div>
-    <div class="table-wrap full-log">
+  </div>
+  <div class="card">
+    <h2>📋 История прокрутов</h2>
+    <div class="table-wrap full-log" id="spin-table-wrap">
       <table>
-        <thead><tr><th>#</th><th>Дата</th><th>Игра</th><th>Результат</th><th>Δ</th><th>Итого</th><th>Мин</th></tr></thead>
-        <tbody id="spin-body"></tbody>
+        <thead><tr><th>#</th><th>Дата</th><th>Результат</th><th>Δ очков</th><th>Итого</th><th>Стоимость</th></tr></thead>
+        <tbody id="spin-history-body"></tbody>
       </table>
     </div>
-    <div class="empty" id="empty-spins"><div class="emoji">🎡</div><div>История пуста</div></div>
+    <div class="empty" id="spin-history-empty"><div class="emoji">🎡</div><div>История пуста</div></div>
   </div>
   <div class="card">
     <h2>📜 Пункты колеса</h2>
@@ -322,7 +325,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
     <div id="rules-content" class="rules-content"></div>
   </div>
 </div>
-<footer>RGGV by NW · зрительская витрина · данные из progress.json</footer>
+<footer>RGGV by NW · v3.3 · зрительская витрина · данные из progress.json</footer>
 </div>
 <script>
 const PLATFORMS=['NES','SNES','GC','SMD','Dreamcast','PS1','PS2','PSP','GB','GBA','DS','3DS','Steam'];
@@ -553,19 +556,36 @@ function renderAll(){
   wn.textContent=pts; wn.className='val '+(pts>0?'points-pos':pts<0?'points-neg':'');
   document.getElementById('wheel-plus').textContent=(plus>0?'+':'')+plus;
   document.getElementById('wheel-minus').textContent=String(minus);
-  const sb=document.getElementById('spin-body'); sb.innerHTML='';
-  const se=document.getElementById('empty-spins');
-  if(!hist.length) se.style.display='block';
-  else {
-    se.style.display='none';
-    hist.slice().reverse().forEach((h,i)=>{
-      const tr=document.createElement('tr');
-      const d=h.delta||0;
-      tr.innerHTML='<td>'+(hist.length-i)+'</td><td>'+formatDate(h.date)+'</td><td>'+esc(h.game||'—')+'</td><td>'+esc(h.title||'')+(h.detail?' ('+esc(h.detail)+')':'')+'</td><td class="'+(d>0?'points-pos':d<0?'points-neg':'')+'">'+(d>0?'+':'')+d+'</td><td>'+(h.pointsAfter==null?'—':h.pointsAfter)+'</td><td>'+(h.cost||0)+'</td>';
-      sb.appendChild(tr);
-    });
+  const spinBody=document.getElementById('spin-history-body');
+  const spinEmpty=document.getElementById('spin-history-empty');
+  const spinWrap=document.getElementById('spin-table-wrap');
+  if(spinBody) spinBody.innerHTML='';
+  if(!hist.length){
+    if(spinEmpty) spinEmpty.style.display='block';
+    if(spinWrap) spinWrap.style.display='none';
+  } else {
+    if(spinEmpty) spinEmpty.style.display='none';
+    if(spinWrap) spinWrap.style.display='';
+    fillSpinHistory(spinBody, hist);
   }
   renderWheelItems();
+}
+function fillSpinHistory(tbody, hist){
+  if(!tbody) return;
+  tbody.innerHTML='';
+  const groups=[];
+  hist.forEach(h=>{const gName=h.game||'—'; if(!groups.length||groups[groups.length-1].game!==gName) groups.push({game:gName,items:[]}); groups[groups.length-1].items.push(h);});
+  [...groups].reverse().forEach(group=>{
+    const header=document.createElement('tr'); header.className='spin-game-header';
+    header.innerHTML='<td colspan="6">Игра: «'+esc(group.game)+'»</td>'; tbody.appendChild(header);
+    const items=group.items;
+    for(let i=items.length-1;i>=0;i--){
+      const h=items[i], deltaCls=h.delta>0?'points-pos':h.delta<0?'points-neg':'';
+      const tr=document.createElement('tr');
+      tr.innerHTML='<td>'+(i+1)+'</td><td>'+formatDate(h.date)+'</td><td>'+esc(h.title)+(h.detail?' ('+esc(h.detail)+')':'')+'</td><td class="'+deltaCls+'" style="font-weight:600">'+(h.delta>0?'+':'')+h.delta+'</td><td class="'+(h.pointsAfter>0?'points-pos':h.pointsAfter<0?'points-neg':'')+'">'+h.pointsAfter+'</td><td>'+(h.cost||0)+' мин</td>';
+      tbody.appendChild(tr);
+    }
+  });
 }
 function renderWheelItems(){
   const list=document.getElementById('wheel-items-list'); if(!list) return;
