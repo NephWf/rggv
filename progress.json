@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.2",
-  "exportedAt": "2026-12-05T12:03:15.607Z",
+  "exportedAt": "2026-12-05T12:03:24.361Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -812,9 +812,9 @@
       "green": "#3dd68c",
       "red": "#ff6b6b"
     },
-    "points": 1,
-    "currentGameSpins": 2,
-    "currentGameWheelMinutes": 65,
+    "points": 4,
+    "currentGameSpins": 3,
+    "currentGameWheelMinutes": 105,
     "spinHistory": [
       {
         "id": "mt0hx8qcufow8",
@@ -1409,6 +1409,17 @@
         "delta": -1,
         "pointsAfter": 1,
         "cost": 35
+      },
+      {
+        "id": "mxad5yt4afvu8",
+        "date": "2026-12-05",
+        "game": "Lego Harry Potter: Years 5–7",
+        "gameId": "mxa9aerqywbsa",
+        "title": "Попутный ветер",
+        "detail": "клетка 20 → +3",
+        "delta": 3,
+        "pointsAfter": 4,
+        "cost": 40
       }
     ],
     "wheelItems": [
@@ -1605,10 +1616,11 @@
     "piggyThreshold": 100,
     "currentGameSpinCosts": [
       30,
-      35
+      35,
+      40
     ],
     "nextDiceDir": "back",
-    "availableSpins": 1,
+    "availableSpins": 0,
     "wheelTimerEndsAt": 1796474593593,
     "wheelTimerActive": true,
     "timerBaseMin": 30,
