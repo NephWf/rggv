@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.1",
-  "exportedAt": "2026-12-05T10:09:51.943Z",
+  "exportedAt": "2026-12-05T10:11:21.118Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -767,21 +767,17 @@
         "cellNum": 23,
         "cellType": "Castlevania",
         "game": "Castlevania II: Belmont's Revenge (GBC)",
-        "status": "Играется",
-        "time": "3 ч 50 мин",
-        "rating": null,
-        "comment": "",
-        "timeMinutes": 230,
-        "wheelSpins": 6
+        "status": "Дроп",
+        "time": "3 ч 55 мин",
+        "rating": 5,
+        "comment": "кал",
+        "timeMinutes": 235,
+        "wheelSpins": 6,
+        "piggyDeposit": 5
       }
     ],
-    "phase": "playing",
-    "currentGame": {
-      "name": "Castlevania II: Belmont's Revenge (GBC)",
-      "cellType": "Castlevania",
-      "cellNum": 23,
-      "logId": "mtudaw2wutcod"
-    },
+    "phase": "waiting_dice",
+    "currentGame": null,
     "pendingMove": null,
     "lastDice": 5,
     "rules": "",
@@ -796,16 +792,9 @@
       "red": "#ff6b6b"
     },
     "points": 3,
-    "currentGameSpins": 1,
-    "currentGameWheelMinutes": 230,
-    "currentGameSpinCosts": [
-      30,
-      35,
-      40,
-      45,
-      50,
-      30
-    ],
+    "currentGameSpins": 0,
+    "currentGameWheelMinutes": 0,
+    "currentGameSpinCosts": [],
     "spinHistory": [
       {
         "id": "mt0hx8qcufow8",
@@ -1570,7 +1559,7 @@
     ],
     "inventoryRerolls": 0,
     "consecutiveDone": 0,
-    "piggyMinutes": 50,
+    "piggyMinutes": 55,
     "piggyThreshold": 100,
     "nextDiceDir": "back",
     "availableSpins": 0,
@@ -1578,7 +1567,7 @@
     "wheelTimerActive": false,
     "timerBaseMin": 30,
     "timerStepMin": 5,
-    "wheelTimerPausedMs": 1796917,
+    "wheelTimerPausedMs": 0,
     "soundEnabled": true,
     "soundVolume": 0.8,
     "wheelTimerSegmentMs": 0
