@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.1",
-  "exportedAt": "2026-12-05T10:14:56.972Z",
+  "exportedAt": "2026-12-05T10:25:59.469Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -813,7 +813,6 @@
     "points": 3,
     "currentGameSpins": 0,
     "currentGameWheelMinutes": 0,
-    "currentGameSpinCosts": [],
     "spinHistory": [
       {
         "id": "mt0hx8qcufow8",
@@ -1580,6 +1579,7 @@
     "consecutiveDone": 0,
     "piggyMinutes": 55,
     "piggyThreshold": 100,
+    "currentGameSpinCosts": [],
     "nextDiceDir": "back",
     "availableSpins": 0,
     "wheelTimerEndsAt": 1796467494971,
