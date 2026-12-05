@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.1",
-  "exportedAt": "2026-12-05T10:11:33.831Z",
+  "exportedAt": "2026-12-05T10:14:53.207Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -774,18 +774,30 @@
         "timeMinutes": 235,
         "wheelSpins": 6,
         "piggyDeposit": 5
+      },
+      {
+        "id": "mxa9aerqywbsa",
+        "hod": 23,
+        "date": "2026-12-05",
+        "dice": 3,
+        "move": "23 → 20",
+        "cellNum": 20,
+        "cellType": "PSP",
+        "game": "Lego Harry Potter: Years 5–7",
+        "status": "Играется",
+        "time": null,
+        "rating": null,
+        "comment": ""
       }
     ],
-    "phase": "waiting_game",
-    "currentGame": null,
-    "pendingMove": {
-      "from": 23,
-      "to": 20,
-      "dice": 3,
-      "moveStr": "23 → 20",
+    "phase": "playing",
+    "currentGame": {
+      "name": "Lego Harry Potter: Years 5–7",
       "cellType": "PSP",
-      "direction": "back"
+      "cellNum": 20,
+      "logId": "mxa9aerqywbsa"
     },
+    "pendingMove": null,
     "lastDice": 3,
     "rules": "",
     "setupDone": true,
