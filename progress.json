@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.5",
-  "exportedAt": "2026-12-06T17:06:59.103Z",
+  "exportedAt": "2026-12-06T17:07:19.020Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -784,21 +784,17 @@
         "cellNum": 20,
         "cellType": "PSP",
         "game": "Lego Harry Potter: Years 5–7",
-        "status": "Играется",
-        "time": "5 ч 15 мин",
-        "rating": null,
+        "status": "Пройдено",
+        "time": "6 ч 30 мин",
+        "rating": 3,
         "comment": "",
-        "timeMinutes": 315,
-        "wheelSpins": 7
+        "timeMinutes": 390,
+        "wheelSpins": 8,
+        "piggyDeposit": 10
       }
     ],
-    "phase": "playing",
-    "currentGame": {
-      "name": "Lego Harry Potter: Years 5–7",
-      "cellType": "PSP",
-      "cellNum": 20,
-      "logId": "mxa9aerqywbsa"
-    },
+    "phase": "waiting_dice",
+    "currentGame": null,
     "pendingMove": null,
     "lastDice": 3,
     "rules": "",
@@ -813,8 +809,8 @@
       "red": "#ff6b6b"
     },
     "points": 4,
-    "currentGameSpins": 8,
-    "currentGameWheelMinutes": 380,
+    "currentGameSpins": 0,
+    "currentGameWheelMinutes": 0,
     "spinHistory": [
       {
         "id": "mt0hx8qcufow8",
@@ -1666,28 +1662,19 @@
       }
     ],
     "inventoryRerolls": 0,
-    "consecutiveDone": 0,
-    "piggyMinutes": 55,
+    "consecutiveDone": 1,
+    "piggyMinutes": 65,
     "piggyThreshold": 100,
-    "currentGameSpinCosts": [
-      30,
-      35,
-      40,
-      45,
-      50,
-      55,
-      60,
-      65
-    ],
-    "nextDiceDir": "back",
+    "currentGameSpinCosts": [],
+    "nextDiceDir": "forward",
     "availableSpins": 0,
     "wheelTimerEndsAt": 0,
     "wheelTimerActive": false,
     "timerBaseMin": 30,
     "timerStepMin": 5,
-    "wheelTimerPausedMs": 3288306,
+    "wheelTimerPausedMs": 0,
     "soundEnabled": true,
     "soundVolume": 0.8,
-    "wheelTimerSegmentMs": 3900000
+    "wheelTimerSegmentMs": 0
   }
 }
