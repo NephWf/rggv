@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.3",
-  "exportedAt": "2026-12-06T13:00:20.795Z",
+  "exportedAt": "2026-12-06T13:00:31.068Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -812,9 +812,9 @@
       "green": "#3dd68c",
       "red": "#ff6b6b"
     },
-    "points": 4,
-    "currentGameSpins": 3,
-    "currentGameWheelMinutes": 105,
+    "points": 3,
+    "currentGameSpins": 4,
+    "currentGameWheelMinutes": 150,
     "spinHistory": [
       {
         "id": "mt0hx8qcufow8",
@@ -1420,6 +1420,17 @@
         "delta": 3,
         "pointsAfter": 4,
         "cost": 40
+      },
+      {
+        "id": "mxbun9jd4i4qg",
+        "date": "2026-12-06",
+        "game": "Lego Harry Potter: Years 5–7",
+        "gameId": "mxa9aerqywbsa",
+        "title": "Минус очко",
+        "detail": "−1",
+        "delta": -1,
+        "pointsAfter": 3,
+        "cost": 45
       }
     ],
     "wheelItems": [
@@ -1617,10 +1628,11 @@
     "currentGameSpinCosts": [
       30,
       35,
-      40
+      40,
+      45
     ],
     "nextDiceDir": "back",
-    "availableSpins": 1,
+    "availableSpins": 0,
     "wheelTimerEndsAt": 1796564718783,
     "wheelTimerActive": true,
     "timerBaseMin": 30,
