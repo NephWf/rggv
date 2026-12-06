@@ -418,6 +418,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
           <button class="btn btn-secondary btn-sm" type="button" id="btn-start-wheel-timer" onclick="startWheelTimer()">▶ Запустить</button>
           <button class="btn btn-secondary btn-sm" type="button" id="btn-pause-wheel-timer" onclick="pauseWheelTimer()" style="display:none;">⏸ Пауза</button>
           <button class="btn btn-secondary btn-sm" type="button" onclick="copyWidgetLink()" title="Ссылка на виджет">📋</button>
+          <div id="wheel-sound-hint" style="display:none; flex-basis:100%; font-size:.78rem; color:var(--text-muted);">🔇 Кликни по странице, чтобы включить звук таймера</div>
         </div>
         <div id="wheel-game-info" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem;"></div>
         <div id="wheel-result" class="wheel-result" style="display:none;">
@@ -536,7 +537,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
   </div></div>
 
 </div>
-<footer>RGGV by NW · v<span id="app-version">3.4</span> · Данные хранятся локально в браузере</footer>
+<footer>RGGV by NW · v<span id="app-version">3.5</span> · Данные хранятся локально в браузере</footer>
 <div class="modal-overlay" id="modal-catalog"><div class="modal wide">
     <h3>📚 Архив игр</h3>
     <div class="form-group"><label>Поиск</label><input type="text" id="catalog-search" placeholder="Название / платформа / ивент" oninput="renderCatalogList('catalog-body','catalog-search','catalog-filter')"></div>
@@ -561,11 +562,16 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const APP_VERSION = '3.4';
+const APP_VERSION = '3.5';
 const ARCHIVE_GAMES = [{"event": "SPRGGB NW", "date": "2024-01-06", "platform": "GBA", "game": "Mary-Kate and Ashley: Sweet 16 - Licensed to Drive", "status": "Пройдено", "comment": "Приятная, но душноватая симулятор таксиста. 5/10", "time": "4 ч 10 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-07", "platform": "SNES", "game": "Resident Evil Gaiden (GBC)", "status": "Пройдено", "comment": "Прикольный портативный резик, но блять послений босс идёт нахуй 6/10", "time": "7 ч", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-09", "platform": "GB", "game": "Undercover Cops Gaiden: Hakaishin Garumaa (GB)", "status": "Реролл", "comment": "Джапан онли", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-09", "platform": "GB", "game": "Krusty's Fun House / Asterix & Obelix", "status": "Пройдено", "comment": "Хороший платформер. 6/10", "time": "5 ч 6 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-10", "platform": "PSP", "game": "Asterix and Obelix Take on Caesar (GBC)", "status": "Пройдено", "comment": "Чисто мини игры для убивания времени. 5/10", "time": "3 ч 48 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-13", "platform": "SMD", "game": "Asterix & Obelix: Bash Them All (GBA)", "status": "Пройдено", "comment": "Прошёл ремейк уже пройденой игры на GB. Под конец игры просто бежал +D. 7/10", "time": "3 ч 17 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-13", "platform": "NES", "game": "F-15 Strike Eagle / Double Dribble", "status": "Пройдено", "comment": "Самый душный кликер. Автопилот просто забирает возможность нормально летать и остаётся только стрелять ракетами самонавидения. И выполнил ноудес челленж. 2/10", "time": "3 ч 55 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-15", "platform": "PS1", "game": "Metal Gear Solid", "status": "Пройдено", "comment": "2024-10-11 00:00:00", "time": "18 ч 5 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-01-21", "platform": "SNES", "game": "Ghoul Patrol", "status": "Реролл", "comment": "Ркролл по причине хуйня.", "time": "4 ч 6 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-12", "platform": "SNES", "game": "Donkey Kong Country", "status": "Пройдено", "comment": "В детстве была на GBA, далеко не проходил. Игра очень хорошая. 8/10", "time": "8 ч 39 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-16", "platform": "GB", "game": "Atlantis: The Lost Empire (GBA)", "status": "Пройдено", "comment": "Игра детства. 6/10", "time": "4 ч 8 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-18", "platform": "PSP", "game": "God of War: Chains of Olympus", "status": "Пройдено", "comment": "2024-10-07 00:00:00", "time": "7 ч 17 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-18", "platform": "SMD", "game": "God of War: Ghost of Sparta (PSP)", "status": "Пройдено", "comment": "2024-10-08 00:00:00", "time": "5 ч 58 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-19", "platform": "NES", "game": "Chip ’n Dale Rescue Rangers", "status": "Пройдено", "comment": "2024-10-07 00:00:00", "time": "29 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-19", "platform": "SNES", "game": "Chip ’n Dale Rescue Rangers 2 (NES)", "status": "Пройдено", "comment": "2024-10-07 00:00:00", "time": "32 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-19", "platform": "GB", "game": "Spider-Man (GBC)", "status": "Реролл", "comment": "Ркролл по причине хуйня.", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-23", "platform": "GB", "game": "Mega Man III (GB)", "status": "Пройдено", "comment": "", "time": "7 ч 6 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "SMD", "game": "Mega Man II (NES)", "status": "Пройдено", "comment": "", "time": "1 ч 45 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "NES", "game": "Ginga Denshou: Galaxy Odyssey", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "NES", "game": "Battle City", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "NES", "game": "Rambo", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-02-24", "platform": "NES", "game": "Ikari Warriors II: Victory Road", "status": "Пройдено", "comment": "", "time": "3 ч 50 мин", "source": "archive"}, {"event": "SPRGGB NW", "date": "2024-03-18", "platform": "NES", "game": "BioShock (STEAM)", "status": "Пройдено", "comment": "", "time": "10 ч", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-26", "platform": "SNES", "game": "Williams Arcade's Greatest Hits", "status": "Реролл", "comment": "Сборник Аркадных игра без хайскора", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-26", "platform": "SNES", "game": "Fuzzy Shooting", "status": "Реролл", "comment": "Демо", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-26", "platform": "SNES", "game": "Tri-Star", "status": "Реролл", "comment": "Игра для преблуды", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-26", "platform": "SNES", "game": "Super Castlevania IV", "status": "Пройдено", "comment": "", "time": "8 ч 40 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-28", "platform": "GBA", "game": "Garfield: The Search for Pooky", "status": "Пройдено", "comment": "", "time": "5 ч 40 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-07-30", "platform": "PS1", "game": "Skullmonkeys", "status": "Пройдено", "comment": "", "time": "6 ч 17 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-08-15", "platform": "GB", "game": "Lion King: Simba's Mighty Adventure", "status": "Пройдено", "comment": "", "time": "56 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-08-16", "platform": "NES", "game": "Castlevania III: Dracula’s Curse", "status": "Реролл", "comment": "", "time": "7 ч", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-08-23", "platform": "NES", "game": "Akumajou Densetsu", "status": "Пройдено", "comment": "", "time": "9 ч 40 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-09-17", "platform": "SMD", "game": "Sonic the Hedgehog 3", "status": "Пройдено", "comment": "", "time": "6 ч 40 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-05", "platform": "PSP", "game": "Captain Commando", "status": "Реролл", "comment": "", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-05", "platform": "PSP", "game": "Sengoku Basara Chronicle Heroes", "status": "Реролл", "comment": "Джапан онли", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-05", "platform": "PSP", "game": "Mobile Suit Gundam SEED: Federation vs ZAFT", "status": "Реролл", "comment": "Джапан онли", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-05", "platform": "PSP", "game": "Ultimate Ghosts 'n Goblins", "status": "Реролл", "comment": "Предметом", "time": "2 ч 5 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-06", "platform": "PSP", "game": "Mega Man Powered Up", "status": "Пройдено", "comment": "", "time": "1 ч 53 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-06", "platform": "GBA", "game": "X-Men: The Official Game", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-06", "platform": "GBA", "game": "Spider-Man: Battle for New York", "status": "Пройдено", "comment": "", "time": "3 ч", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-07", "platform": "PS1", "game": "Tigger's Honey Hunt", "status": "Пройдено", "comment": "", "time": "1 ч 33 мин", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-09", "platform": "NES", "game": "Mega Man 4", "status": "Реролл", "comment": "Поддельный автограф", "time": "", "source": "archive"}, {"event": "SPRGG NW", "date": "2024-10-09", "platform": "NES", "game": "Mega Man 6", "status": "Пройдено", "comment": "", "time": "3 ч 13 мин", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "Big Mutha Truckers", "status": "Реролл", "comment": "Игра является симулятором.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "Pokemon - Sapphire Version", "status": "Реролл", "comment": "Игра является RPG.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "ESPN Great Outdoor Games - Bass Tournament", "status": "Реролл", "comment": "Игра является симулятором.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "Backyard Football 2006", "status": "Реролл", "comment": "Игра является спортивной.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-10", "platform": "GBA", "game": "Rockman & Forte", "status": "Пройдено", "comment": "", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Triple Play 96", "status": "Реролл", "comment": "Игра является спортивной.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Wukong Waizhuan", "status": "Реролл", "comment": "Игра является RPG и UNL.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "King of Fighters '99, The", "status": "Реролл", "comment": "Игра является UNL, на китайском, не запускается.", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Nightmare Circus", "status": "Реролл", "comment": "По gречине хуйня | +1 GB", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Mars Sample Program - Gnu Sierra (32X)", "status": "Реролл", "comment": "", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Wayne's World (SMD)", "status": "Реролл", "comment": "По gречине хуйня | +1 STEAM", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Da Hanghai Shidai II (SMD)", "status": "Реролл", "comment": "", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-04-23", "platform": "SMD", "game": "Comix Zone (SMD)", "status": "Реролл", "comment": "По gречине хуйня | +1 PS2", "time": "", "source": "archive"}, {"event": "Solo RGG NW", "date": "2025-07-20", "platform": "SMD", "game": "Dashin' Desperadoes (SMD)", "status": "Играется", "comment": "", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-03", "platform": "GBA", "game": "Ultimate Puzzle Games", "status": "Пройдено", "comment": "", "time": "2 ч 48 мин", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-03", "platform": "NES", "game": "Darkwing Duck", "status": "Пройдено", "comment": "", "time": "5 ч", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-06", "platform": "PS2", "game": "Score International Baja 1000 - World Championship Off Road Racing", "status": "Реролл", "comment": "Игра является симулятором", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "PS2", "game": "Freekstyle", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "PS2", "game": "Bujingai", "status": "Пройдено", "comment": "Китайстий DMC", "time": "5 ч 23 мин", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "SNES", "game": "Ultima - The False Prophet", "status": "Реролл", "comment": "Игра является RPG", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "SNES", "game": "Super Air Diver 2", "status": "Реролл", "comment": "Игра является симулятором", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "SNES", "game": "Parlor! Mini 5 - Pachinko Jikki Simulation Game", "status": "Реролл", "comment": "Игра является симулятором(казино)", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-07", "platform": "SNES", "game": "The Pirates of Dark Water", "status": "Реролл", "comment": "Предметом", "time": "3 ч 45 мин", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-08", "platform": "SNES", "game": "Yoshi’s Island", "status": "Пройдено", "comment": "", "time": "11 ч 15 мин", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "Brazooka's - Herois Nacionais", "status": "Реролл", "comment": "Игра явлчется Хоумбрю", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "Syd of Valis", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "Xin Qigai Wangzi", "status": "Реролл", "comment": "Игра является RPG", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "Fatman", "status": "Реролл", "comment": "Предметом", "time": "", "source": "archive"}, {"event": "SPRGG2 NW", "date": "2025-10-12", "platform": "SMD", "game": "RoboCop Versus The Terminator", "status": "Играется", "comment": "", "time": "", "source": "archive"}];
 const PIGGY_THRESHOLD = 100;
 const PREVIEW_ROWS = 15;
 const CHANGELOG = [
+  {version:'3.5', date:'2026-12-06', changes:[
+    'Таймер отрезка тикает в Web Worker: следующий отрезок начинается вовремя и в свёрнутой вкладке, без дрейфа',
+    'Звуки окончания ставятся на аудио-часы цепочкой на несколько отрезков вперёд; звук включается по любому клику на странице (подсказка, если он заблокирован)',
+    'Тихий фоновый тон слышим для браузера, чтобы Edge/Chrome не усыпляли вкладку'
+  ]},
   {version:'3.4', date:'2026-12-06', changes:[
     'Звук окончания таймера отрезка играет вовремя даже в свёрнутой вкладке (планируется через Web Audio)'
   ]},
@@ -2656,7 +2662,7 @@ function pauseWheelTimer(){
   wheelTimerExpiryArmed = false;
   cancelScheduledWheelTimerSound();
   stopWheelTimerAudioKeepAlive();
-  if(wheelTimerInterval){ clearInterval(wheelTimerInterval); wheelTimerInterval = null; }
+  stopTimerTick();
   saveState();
   if(typeof publishToGitHub === 'function') publishToGitHub(false);
   renderWheelTimer();
@@ -2688,9 +2694,34 @@ function startWheelTimer(){
   renderWheelTimer();
   showToast('Таймер запущен на ' + costMin + ' мин','success');
 }
+// Ticks come from a dedicated Web Worker: Chrome/Edge intensively throttle main-thread timers in a hidden tab
+// (about one wake-up per minute), worker timers keep running. A main-thread interval stays as a fallback
+// (tickWheelTimer is idempotent: it only acts once Date.now() >= wheelTimerEndsAt).
+let wheelTimerWorker = null;
+function getWheelTimerWorker(){
+  if(wheelTimerWorker) return wheelTimerWorker;
+  if(typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return null;
+  try{
+    const src = 'var id=null;onmessage=function(e){if(e.data==="start"){if(id)clearInterval(id);id=setInterval(function(){postMessage(1)},1000);}else if(e.data==="stop"){if(id){clearInterval(id);id=null;}}};';
+    const w = new Worker(URL.createObjectURL(new Blob([src], {type:'text/javascript'})));
+    w.onmessage = function(){ tickWheelTimer(); };
+    w.onerror = function(err){ console.warn('RGGV: timer worker failed, using main-thread timer only', err); try{ w.terminate(); }catch(e){} if(wheelTimerWorker === w) wheelTimerWorker = null; };
+    wheelTimerWorker = w;
+  }catch(err){
+    console.warn('RGGV: cannot start timer worker', err);
+    wheelTimerWorker = null;
+  }
+  return wheelTimerWorker;
+}
 function startTimerTick(){
-  if(wheelTimerInterval) clearInterval(wheelTimerInterval);
+  stopTimerTick();
+  const w = getWheelTimerWorker();
+  if(w){ try{ w.postMessage('start'); }catch(e){} }
   wheelTimerInterval = setInterval(tickWheelTimer, 1000);
+}
+function stopTimerTick(){
+  if(wheelTimerInterval){ clearInterval(wheelTimerInterval); wheelTimerInterval = null; }
+  if(wheelTimerWorker){ try{ wheelTimerWorker.postMessage('stop'); }catch(e){} }
 }
 function tickWheelTimer(){
   ensureWheelTimerState();
@@ -2698,20 +2729,25 @@ function tickWheelTimer(){
   if(Date.now() >= state.wheelTimerEndsAt){
     const expiredAt = state.wheelTimerEndsAt;
     const playSound = wheelTimerExpiryArmed;
-    const alreadyScheduled = playSound && wheelTimerSoundScheduledFor === expiredAt;
+    // Skip the HTMLAudio fallback only if this expiry was already put on the audio clock.
+    const viaWebAudio = playSound && wheelTimerSoundWasScheduledFor(expiredAt);
     state.availableSpins = (state.availableSpins || 0) + 1;
     const nextCost = getNextSpinCost();
-    state.wheelTimerSegmentMs = nextCost * 60 * 1000;
-    state.wheelTimerEndsAt = Date.now() + state.wheelTimerSegmentMs;
+    const nextMs = nextCost * 60 * 1000;
+    state.wheelTimerSegmentMs = nextMs;
+    // The next segment starts exactly when the previous one ended (no drift from a late tick);
+    // only if the tick is a whole segment or more late (sleep/freeze) restart from now, as before.
+    const now = Date.now();
+    state.wheelTimerEndsAt = (now - expiredAt < nextMs) ? expiredAt + nextMs : now + nextMs;
     // A new segment starts while the page is open, so the next expiry may play.
     wheelTimerExpiryArmed = true;
     saveState();
     showToast('Можно крутить! Доступно: ' + state.availableSpins, 'success');
-    // Fallback HTMLAudio only if this expiry was not already scheduled on the audio clock.
-    if(playSound && !alreadyScheduled) playWheelTimerExpiredSound();
-    scheduleWheelTimerExpiredSound();
-    startWheelTimerAudioKeepAlive();
+    if(playSound && !viaWebAudio) playWheelTimerExpiredSound();
   }
+  // Keep the audio chain in line with the timer: next segments, cost changes after a spin, clock drift.
+  scheduleWheelTimerExpiredSound();
+  startWheelTimerAudioKeepAlive();
   renderWheelTimer();
 }
 function renderWheelTimer(){
@@ -2745,15 +2781,18 @@ function renderWheelTimer(){
     const can = state.phase === 'playing' && state.currentGame && (state.availableSpins || 0) > 0 && !isSpinning;
     spinBtn.disabled = !can;
   }
+  if(typeof updateWheelTimerSoundHint === 'function') updateWheelTimerSoundHint();
 }
 function resumeWheelTimerIfNeeded(){
   ensureWheelTimerState();
   armWheelTimerExpirySound();
   bindWheelTimerAudioUnlock();
-  if(state.wheelTimerActive && state.wheelTimerEndsAt) startTimerTick();
-  if(wheelTimerExpiryArmed){
-    scheduleWheelTimerExpiredSound();
+  if(state.wheelTimerActive && state.wheelTimerEndsAt){
+    startTimerTick();
     startWheelTimerAudioKeepAlive();
+    loadWheelTimerSoundBuffer();
+    scheduleWheelTimerExpiredSound();
+    notifyWheelTimerSoundLocked();
   } else {
     cancelScheduledWheelTimerSound();
     stopWheelTimerAudioKeepAlive();
@@ -2797,7 +2836,7 @@ function applyWheelTimerExtraMinutes(){
 // Back to the first-start state: stopped, no leftover pause, no unused spins. The next «Запустить» starts a fresh base interval.
 function resetWheelTimerToInitial(){
   ensureWheelTimerState();
-  if(wheelTimerInterval){ clearInterval(wheelTimerInterval); wheelTimerInterval = null; }
+  stopTimerTick();
   state.wheelTimerActive = false;
   state.wheelTimerEndsAt = 0;
   state.wheelTimerPausedMs = 0;
@@ -2809,19 +2848,25 @@ function resetWheelTimerToInitial(){
   if(typeof renderWheelTimer === 'function') renderWheelTimer();
 }
 const WHEEL_TIMER_SOUND_SRC = 'aopa.wav';
+const WHEEL_TIMER_SOUND_AHEAD = 3;          // expiries put on the audio clock in advance (current + next ones)
+const WHEEL_TIMER_SOUND_DRIFT_S = 0.35;     // re-schedule if the audio clock drifted from wall clock by more than this
+// Keep-alive tone: it must be really audible to the browser (Chromium treats output below about -72 dBFS as silence,
+// and a tab that is not audible can be throttled/put to sleep). 30 Hz at 0.003 is about -50 dBFS: inaudible to people.
+const WHEEL_TIMER_KEEPALIVE_HZ = 30;
+const WHEEL_TIMER_KEEPALIVE_GAIN = 0.003;
 let wheelTimerExpiryArmed = false;
 let wheelTimerSoundBuf = null;
 let wheelTimerSoundLoading = null;
-let wheelTimerSoundSource = null;
-let wheelTimerSoundScheduledFor = 0;
+let wheelTimerSoundChain = [];              // [{at: wall ms of expiry, when: audio time, src, ended}]
 let wheelTimerSoundGain = null;
 let wheelTimerAudioCtx = null;
 let wheelTimerKeepAlive = null;
+let wheelTimerSoundLockedToastShown = false;
 
 function getWheelTimerAudioCtx(){
   if(typeof getRggAudioCtx === 'function'){
     const ctx = getRggAudioCtx();
-    if(ctx) return ctx;
+    if(ctx){ watchWheelTimerAudioCtx(ctx); return ctx; }
   }
   const root = (typeof window !== 'undefined') ? window : (typeof globalThis !== 'undefined' ? globalThis : null);
   const AC = root && (root.AudioContext || root.webkitAudioContext);
@@ -2829,7 +2874,122 @@ function getWheelTimerAudioCtx(){
   if(!wheelTimerAudioCtx){
     try{ wheelTimerAudioCtx = new AC(); }catch(e){ console.warn('RGGV: timer AudioContext failed', e); return null; }
   }
+  watchWheelTimerAudioCtx(wheelTimerAudioCtx);
   return wheelTimerAudioCtx;
+}
+
+function watchWheelTimerAudioCtx(ctx){
+  if(!ctx || ctx._rggvTimerWatched) return;
+  ctx._rggvTimerWatched = true;
+  if(ctx.addEventListener) ctx.addEventListener('statechange', onWheelTimerAudioStateChange);
+}
+
+function wheelTimerAudioRunning(){
+  const ctx = getWheelTimerAudioCtx();
+  return !!(ctx && ctx.state === 'running');
+}
+
+// Called when the AudioContext state changes (resume after a gesture, browser suspends it, ...).
+function onWheelTimerAudioStateChange(){
+  if(wheelTimerAudioRunning()){
+    unbindWheelTimerAudioUnlock();
+    if(state.wheelTimerActive){
+      startWheelTimerAudioKeepAlive();
+      scheduleWheelTimerExpiredSound();
+    }
+  } else {
+    // audio clock is frozen: scheduled sources would drift, so drop them and wait for the next unlock
+    cancelScheduledWheelTimerSound();
+    if(state.wheelTimerActive) bindWheelTimerAudioUnlock();
+  }
+  if(typeof updateWheelTimerSoundHint === 'function') updateWheelTimerSoundHint();
+}
+
+function unlockWheelTimerAudioFromGesture(){
+  if(typeof resumeRggAudioFromGesture === 'function') resumeRggAudioFromGesture();
+  const ctx = getWheelTimerAudioCtx();
+  if(ctx && ctx.state !== 'running' && ctx.resume){
+    ctx.resume().then(onWheelTimerAudioStateChange).catch(function(err){ console.warn('RGGV: timer AudioContext.resume failed', err); });
+  }
+  loadWheelTimerSoundBuffer();
+  return ctx;
+}
+
+// Any user gesture on the page unlocks the audio (autoplay policy), not only the timer buttons.
+const WHEEL_TIMER_UNLOCK_EVENTS = ['pointerdown','mousedown','touchend','keydown','click'];
+let wheelTimerUnlockBound = false;
+function wheelTimerUnlockHandler(){
+  unlockWheelTimerAudioFromGesture();
+  if(typeof state !== 'undefined' && state.wheelTimerActive){
+    startWheelTimerAudioKeepAlive();
+    scheduleWheelTimerExpiredSound();
+  }
+}
+function bindWheelTimerAudioUnlock(){
+  if(wheelTimerUnlockBound) return;
+  if(typeof document === 'undefined' || !document.addEventListener) return;
+  wheelTimerUnlockBound = true;
+  WHEEL_TIMER_UNLOCK_EVENTS.forEach(function(ev){ document.addEventListener(ev, wheelTimerUnlockHandler, true); });
+}
+function unbindWheelTimerAudioUnlock(){
+  if(!wheelTimerUnlockBound) return;
+  wheelTimerUnlockBound = false;
+  if(typeof document === 'undefined' || !document.removeEventListener) return;
+  WHEEL_TIMER_UNLOCK_EVENTS.forEach(function(ev){ document.removeEventListener(ev, wheelTimerUnlockHandler, true); });
+}
+
+// Small unobtrusive hint while the timer runs but the browser still blocks sound.
+function updateWheelTimerSoundHint(){
+  if(typeof document === 'undefined' || !document.getElementById) return;
+  const el = document.getElementById('wheel-sound-hint');
+  if(!el) return;
+  const ctx = (typeof state !== 'undefined' && state.wheelTimerActive) ? getWheelTimerAudioCtx() : null;
+  el.style.display = (ctx && ctx.state !== 'running') ? '' : 'none';
+}
+function notifyWheelTimerSoundLocked(){
+  if(wheelTimerSoundLockedToastShown) return;
+  const ctx = state.wheelTimerActive ? getWheelTimerAudioCtx() : null;
+  if(ctx && ctx.state !== 'running'){
+    wheelTimerSoundLockedToastShown = true;
+    showToast('Кликни по странице, чтобы включить звук таймера', 'error');
+  }
+}
+
+let wheelTimerSoundLoadFailedAt = 0;
+function loadWheelTimerSoundBuffer(){
+  if(wheelTimerSoundBuf) return Promise.resolve(wheelTimerSoundBuf);
+  if(wheelTimerSoundLoadFailedAt && Date.now() - wheelTimerSoundLoadFailedAt < 30000) return Promise.resolve(null);
+  const url = encodeURI(WHEEL_TIMER_SOUND_SRC);
+  if(typeof preloadRggBuffer === 'function'){
+    const p = preloadRggBuffer(url);
+    if(p && p.then){
+      return p.then(function(buf){
+        if(buf){ wheelTimerSoundBuf = buf; if(state.wheelTimerActive) scheduleWheelTimerExpiredSound(); }
+        else wheelTimerSoundLoadFailedAt = Date.now() || 1;
+        return buf || null;
+      });
+    }
+  }
+  if(wheelTimerSoundLoading) return wheelTimerSoundLoading;
+  const ctx = getWheelTimerAudioCtx();
+  if(!ctx || !ctx.decodeAudioData || typeof fetch !== 'function') return Promise.resolve(null);
+  wheelTimerSoundLoading = fetch(url).then(function(res){
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    return res.arrayBuffer();
+  }).then(function(arr){
+    return ctx.decodeAudioData(arr.slice ? arr.slice(0) : arr);
+  }).then(function(buf){
+    wheelTimerSoundBuf = buf;
+    wheelTimerSoundLoading = null;
+    if(state.wheelTimerActive) scheduleWheelTimerExpiredSound();
+    return buf;
+  }).catch(function(err){
+    console.warn('RGGV: failed to load timer sound', err);
+    wheelTimerSoundLoading = null;
+    wheelTimerSoundLoadFailedAt = Date.now() || 1;
+    return null;
+  });
+  return wheelTimerSoundLoading;
 }
 
 function getWheelTimerSoundGain(){
@@ -2847,110 +3007,76 @@ function getWheelTimerSoundGain(){
   return wheelTimerSoundGain || ctx.destination;
 }
 
-function unlockWheelTimerAudioFromGesture(){
-  if(typeof resumeRggAudioFromGesture === 'function') resumeRggAudioFromGesture();
-  const ctx = getWheelTimerAudioCtx();
-  if(ctx && ctx.state === 'suspended' && ctx.resume){
-    ctx.resume().catch(function(err){ console.warn('RGGV: timer AudioContext.resume failed', err); });
-  }
-  loadWheelTimerSoundBuffer();
-  bindWheelTimerAudioUnlock();
-  return ctx;
+function stopWheelTimerSoundEntry(entry){
+  if(!entry || !entry.src) return;
+  try{ entry.src.stop(); }catch(e){}
+  try{ entry.src.disconnect(); }catch(e){}
 }
-
-function bindWheelTimerAudioUnlock(){
-  if(bindWheelTimerAudioUnlock._bound) return;
-  if(typeof document === 'undefined' || !document.addEventListener) return;
-  bindWheelTimerAudioUnlock._bound = true;
-  const unlock = function(){
-    unlockWheelTimerAudioFromGesture();
-    if(typeof state !== 'undefined' && state.wheelTimerActive && wheelTimerExpiryArmed){
-      scheduleWheelTimerExpiredSound();
-      startWheelTimerAudioKeepAlive();
-    }
-  };
-  document.addEventListener('pointerdown', unlock, true);
-  document.addEventListener('keydown', unlock, true);
-}
-
-function loadWheelTimerSoundBuffer(){
-  if(wheelTimerSoundBuf) return Promise.resolve(wheelTimerSoundBuf);
-  const url = encodeURI(WHEEL_TIMER_SOUND_SRC);
-  if(typeof preloadRggBuffer === 'function'){
-    const p = preloadRggBuffer(url);
-    if(p && p.then){
-      return p.then(function(buf){
-        if(buf) wheelTimerSoundBuf = buf;
-        return buf || null;
-      });
-    }
-  }
-  if(wheelTimerSoundLoading) return wheelTimerSoundLoading;
-  const ctx = getWheelTimerAudioCtx();
-  if(!ctx || !ctx.decodeAudioData || typeof fetch !== 'function') return Promise.resolve(null);
-  wheelTimerSoundLoading = fetch(url).then(function(res){
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    return res.arrayBuffer();
-  }).then(function(arr){
-    return ctx.decodeAudioData(arr.slice ? arr.slice(0) : arr);
-  }).then(function(buf){
-    wheelTimerSoundBuf = buf;
-    wheelTimerSoundLoading = null;
-    return buf;
-  }).catch(function(err){
-    console.warn('RGGV: failed to load timer sound', err);
-    wheelTimerSoundLoading = null;
-    return null;
-  });
-  return wheelTimerSoundLoading;
-}
-
 function cancelScheduledWheelTimerSound(){
-  if(wheelTimerSoundSource){
-    try{ wheelTimerSoundSource.stop(); }catch(e){}
-    try{ wheelTimerSoundSource.disconnect(); }catch(e){}
-    wheelTimerSoundSource = null;
-  }
-  wheelTimerSoundScheduledFor = 0;
+  wheelTimerSoundChain.forEach(stopWheelTimerSoundEntry);
+  wheelTimerSoundChain = [];
 }
 
+// Wall-clock times of the expiries that should sound: the current one and the next ones
+// (segments are fixed-length: next end = previous end + cost of the next spin).
+function planWheelTimerExpiries(){
+  if(!wheelTimerExpiryArmed || !state.wheelTimerActive || !state.wheelTimerEndsAt) return [];
+  const seg = getNextSpinCost() * 60 * 1000;
+  const plan = [];
+  let at = state.wheelTimerEndsAt;
+  for(let i = 0; i < WHEEL_TIMER_SOUND_AHEAD; i++){ plan.push(at); at += seg; }
+  return plan;
+}
+
+function wheelTimerSoundWasScheduledFor(at){
+  return wheelTimerSoundChain.some(function(e){ return Math.abs(e.at - at) <= 500; });
+}
+
+// Reconcile the sources on the audio clock with the plan. Safe to call as often as needed (every tick, after a spin,
+// on unlock/state change). The audio clock is not throttled in a background tab.
 function scheduleWheelTimerExpiredSound(){
-  cancelScheduledWheelTimerSound();
   ensureWheelTimerState();
-  if(!wheelTimerExpiryArmed) return;
-  if(!state.wheelTimerActive || !state.wheelTimerEndsAt) return;
-  const remainingMs = state.wheelTimerEndsAt - Date.now();
-  if(remainingMs <= 0) return;
-  const ctx = getWheelTimerAudioCtx();
-  if(!ctx) return;
-  const startAt = function(buf){
-    if(!buf) return;
-    if(!wheelTimerExpiryArmed || !state.wheelTimerActive || !state.wheelTimerEndsAt) return;
-    const rem = (state.wheelTimerEndsAt - Date.now()) / 1000;
-    if(rem <= 0) return;
-    const dest = getWheelTimerSoundGain() || ctx.destination;
+  const plan = planWheelTimerExpiries();
+  const ctx = plan.length ? getWheelTimerAudioCtx() : null;
+  if(!plan.length || !ctx){ cancelScheduledWheelTimerSound(); return; }
+  if(ctx.state !== 'running'){ cancelScheduledWheelTimerSound(); return; }   // will be scheduled on unlock / statechange
+  if(!wheelTimerSoundBuf){ loadWheelTimerSoundBuffer(); return; }
+  const nowWall = Date.now(), nowCtx = ctx.currentTime;
+  const keep = [];
+  wheelTimerSoundChain.forEach(function(e){
+    const started = e.at <= nowWall + 100;                     // already playing or played: leave it alone
+    const idx = plan.findIndex(function(p){ return Math.abs(p - e.at) <= 500; });
+    const drift = idx >= 0 ? Math.abs((nowCtx + (plan[idx] - nowWall) / 1000) - e.when) : 0;
+    if(started){
+      if(nowWall - e.at < 60000) keep.push(e);                  // remember briefly so the tick does not double-play
+    } else if(idx >= 0 && drift <= WHEEL_TIMER_SOUND_DRIFT_S){
+      keep.push(e);
+    } else {
+      stopWheelTimerSoundEntry(e);
+    }
+  });
+  wheelTimerSoundChain = keep;
+  const dest = getWheelTimerSoundGain() || ctx.destination;
+  plan.forEach(function(at){
+    if(at - nowWall < 20) return;                               // too late to schedule; the tick fallback handles it
+    if(wheelTimerSoundChain.some(function(e){ return Math.abs(e.at - at) <= 500; })) return;
     try{
       const src = ctx.createBufferSource();
-      src.buffer = buf;
+      src.buffer = wheelTimerSoundBuf;
       src.connect(dest);
-      const when = ctx.currentTime + rem;
+      const when = nowCtx + (at - nowWall) / 1000;
       src.start(when);
-      wheelTimerSoundSource = src;
-      wheelTimerSoundScheduledFor = state.wheelTimerEndsAt;
-      src.onended = function(){ if(wheelTimerSoundSource === src) wheelTimerSoundSource = null; };
+      const entry = {at: at, when: when, src: src, ended: false};
+      src.onended = function(){ entry.ended = true; };
+      wheelTimerSoundChain.push(entry);
     }catch(err){
       console.warn('RGGV: cannot schedule timer end sound', err);
     }
-  };
-  if(wheelTimerSoundBuf) startAt(wheelTimerSoundBuf);
-  else {
-    const p = loadWheelTimerSoundBuffer();
-    if(p && p.then) p.then(startAt);
-  }
+  });
 }
 
-// Near-silent loop so Chrome keeps the AudioContext running in a background tab
-// (may show a speaker icon on the tab while the timer is running).
+// Quiet but really audible loop while the timer runs, so the tab counts as audible (no intensive throttling,
+// no tab sleeping in Edge/Chrome). May show a speaker icon on the tab.
 function startWheelTimerAudioKeepAlive(){
   const ctx = getWheelTimerAudioCtx();
   if(!ctx || !ctx.createOscillator || !ctx.createGain) return;
@@ -2958,8 +3084,8 @@ function startWheelTimerAudioKeepAlive(){
   try{
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
-    osc.frequency.value = 20;
-    g.gain.value = 0.00001;
+    osc.frequency.value = WHEEL_TIMER_KEEPALIVE_HZ;
+    g.gain.value = WHEEL_TIMER_KEEPALIVE_GAIN;
     osc.connect(g);
     g.connect(ctx.destination);
     osc.start();
@@ -2992,6 +3118,16 @@ function playWheelTimerExpiredSound(){
   }catch(err){
     console.warn('RGGV: timer end sound failed', err);
   }
+}
+
+// Back in the foreground: process a missed expiry right away and retry unlocking the audio.
+if(typeof document !== 'undefined' && document.addEventListener){
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState !== 'visible') return;
+    if(typeof state === 'undefined' || !state || !state.wheelTimerActive) return;
+    tickWheelTimer();
+    unlockWheelTimerAudioFromGesture();
+  });
 }
 
 function copyWidgetLink(){
