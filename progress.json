@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
-  "version": "3.4",
-  "exportedAt": "2026-12-06T15:56:50.201Z",
+  "version": "3.5",
+  "exportedAt": "2026-12-06T15:56:55.732Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -785,11 +785,11 @@
         "cellType": "PSP",
         "game": "Lego Harry Potter: Years 5–7",
         "status": "Играется",
-        "time": "2 ч 30 мин",
+        "time": "4 ч 15 мин",
         "rating": null,
         "comment": "",
-        "timeMinutes": 150,
-        "wheelSpins": 4
+        "timeMinutes": 255,
+        "wheelSpins": 6
       }
     ],
     "phase": "playing",
@@ -1661,7 +1661,7 @@
     "wheelTimerActive": false,
     "timerBaseMin": 30,
     "timerStepMin": 5,
-    "wheelTimerPausedMs": 3591456,
+    "wheelTimerPausedMs": 3587095,
     "soundEnabled": true,
     "soundVolume": 0.8,
     "wheelTimerSegmentMs": 3600000
