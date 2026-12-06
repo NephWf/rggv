@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.5",
-  "exportedAt": "2026-12-06T16:00:30.311Z",
+  "exportedAt": "2026-12-06T16:00:37.439Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -812,9 +812,9 @@
       "green": "#3dd68c",
       "red": "#ff6b6b"
     },
-    "points": 4,
-    "currentGameSpins": 6,
-    "currentGameWheelMinutes": 255,
+    "points": 5,
+    "currentGameSpins": 7,
+    "currentGameWheelMinutes": 315,
     "spinHistory": [
       {
         "id": "mt0hx8qcufow8",
@@ -1453,6 +1453,17 @@
         "delta": -1,
         "pointsAfter": 4,
         "cost": 55
+      },
+      {
+        "id": "mxc12vse7uluk",
+        "date": "2026-12-06",
+        "game": "Lego Harry Potter: Years 5–7",
+        "gameId": "mxa9aerqywbsa",
+        "title": "Счастливая семёрка",
+        "detail": "2+1=3 → +1",
+        "delta": 1,
+        "pointsAfter": 5,
+        "cost": 60
       }
     ],
     "wheelItems": [
@@ -1653,7 +1664,8 @@
       40,
       45,
       50,
-      55
+      55,
+      60
     ],
     "nextDiceDir": "back",
     "availableSpins": 0,
