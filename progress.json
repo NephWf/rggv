@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.5",
-  "exportedAt": "2026-12-06T17:07:28.318Z",
+  "exportedAt": "2026-12-06T17:18:17.531Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -791,18 +791,30 @@
         "timeMinutes": 390,
         "wheelSpins": 8,
         "piggyDeposit": 10
+      },
+      {
+        "id": "mxc3urjd0id9n",
+        "hod": 24,
+        "date": "2026-12-06",
+        "dice": 3,
+        "move": "20 → 27 (кубик 3 + 4 очк.)",
+        "cellNum": 27,
+        "cellType": "GBA",
+        "game": "Avatar: The Last Airbender – The Burning Earth",
+        "status": "Играется",
+        "time": null,
+        "rating": null,
+        "comment": ""
       }
     ],
-    "phase": "waiting_game",
-    "currentGame": null,
-    "pendingMove": {
-      "from": 20,
-      "to": 27,
-      "dice": 3,
-      "moveStr": "20 → 27 (кубик 3 + 4 очк.)",
+    "phase": "playing",
+    "currentGame": {
+      "name": "Avatar: The Last Airbender – The Burning Earth",
       "cellType": "GBA",
-      "direction": "forward"
+      "cellNum": 27,
+      "logId": "mxc3urjd0id9n"
     },
+    "pendingMove": null,
     "lastDice": 3,
     "rules": "",
     "setupDone": true,
