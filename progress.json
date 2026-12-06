@@ -1,14 +1,14 @@
 {
   "app": "RGGV by NW",
   "version": "3.5",
-  "exportedAt": "2026-12-06T17:07:19.020Z",
+  "exportedAt": "2026-12-06T17:07:28.318Z",
   "state": {
     "player": {
       "name": "NephWolf",
       "emoji": "🐺",
       "color": "#20c997"
     },
-    "position": 20,
+    "position": 27,
     "cells": [
       null,
       {
@@ -793,9 +793,16 @@
         "piggyDeposit": 10
       }
     ],
-    "phase": "waiting_dice",
+    "phase": "waiting_game",
     "currentGame": null,
-    "pendingMove": null,
+    "pendingMove": {
+      "from": 20,
+      "to": 27,
+      "dice": 3,
+      "moveStr": "20 → 27 (кубик 3 + 4 очк.)",
+      "cellType": "GBA",
+      "direction": "forward"
+    },
     "lastDice": 3,
     "rules": "",
     "setupDone": true,
@@ -808,7 +815,7 @@
       "green": "#3dd68c",
       "red": "#ff6b6b"
     },
-    "points": 4,
+    "points": 0,
     "currentGameSpins": 0,
     "currentGameWheelMinutes": 0,
     "spinHistory": [
