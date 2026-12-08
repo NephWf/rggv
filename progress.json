@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.7",
-  "exportedAt": "2026-12-08T17:20:34.000Z",
+  "exportedAt": "2026-12-08T17:25:05.037Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -822,18 +822,30 @@
         "time": null,
         "rating": null,
         "comment": "кал [инвентарь]"
+      },
+      {
+        "id": "mxeyz7b0ndyau",
+        "hod": 26,
+        "date": "2026-12-08",
+        "dice": null,
+        "move": "30 (реролл)",
+        "cellNum": 30,
+        "cellType": "Gold",
+        "game": "Ridge Racer Revolution (PS1)",
+        "status": "Играется",
+        "time": null,
+        "rating": null,
+        "comment": ""
       }
     ],
-    "phase": "waiting_game",
-    "currentGame": null,
-    "pendingMove": {
-      "from": 30,
-      "to": 30,
-      "dice": null,
-      "moveStr": "30 (реролл)",
+    "phase": "playing",
+    "currentGame": {
+      "name": "Ridge Racer Revolution (PS1)",
       "cellType": "Gold",
-      "direction": "reroll"
+      "cellNum": 30,
+      "logId": "mxeyz7b0ndyau"
     },
+    "pendingMove": null,
     "lastDice": 3,
     "rules": "",
     "setupDone": true,
@@ -1750,15 +1762,15 @@
     "currentGameSpinCosts": [],
     "nextDiceDir": "forward",
     "availableSpins": 0,
-    "wheelTimerEndsAt": 1796751141695,
-    "wheelTimerActive": true,
+    "wheelTimerEndsAt": 0,
+    "wheelTimerActive": false,
     "timerBaseMin": 30,
     "timerStepMin": 5,
     "wheelTimerPausedMs": 0,
     "soundEnabled": true,
     "soundVolume": 0.8,
-    "wheelTimerSegmentMs": 1800000,
+    "wheelTimerSegmentMs": 0,
     "wheelTimerSegmentsDone": 0,
-    "wheelTimerNextSegmentMs": 2100000
+    "wheelTimerNextSegmentMs": 0
   }
 }
