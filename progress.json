@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.7",
-  "exportedAt": "2026-12-08T16:59:03.401Z",
+  "exportedAt": "2026-12-08T17:02:20.777Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -808,18 +808,30 @@
         "timeMinutes": 160,
         "wheelSpins": 4,
         "piggyDeposit": 10
+      },
+      {
+        "id": "mxey5ymwwbbpx",
+        "hod": 25,
+        "date": "2026-12-08",
+        "dice": 3,
+        "move": "27 → 30",
+        "cellNum": 30,
+        "cellType": "Gold",
+        "game": "Sonic the Hedgehog (SMD)",
+        "status": "Играется",
+        "time": null,
+        "rating": null,
+        "comment": ""
       }
     ],
-    "phase": "waiting_game",
-    "currentGame": null,
-    "pendingMove": {
-      "from": 27,
-      "to": 30,
-      "dice": 3,
-      "moveStr": "27 → 30",
+    "phase": "playing",
+    "currentGame": {
+      "name": "Sonic the Hedgehog (SMD)",
       "cellType": "Gold",
-      "direction": "forward"
+      "cellNum": 30,
+      "logId": "mxey5ymwwbbpx"
     },
+    "pendingMove": null,
     "lastDice": 3,
     "rules": "",
     "setupDone": true,
