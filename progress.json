@@ -1,14 +1,14 @@
 {
   "app": "RGGV by NW",
   "version": "3.7",
-  "exportedAt": "2026-12-08T16:58:55.098Z",
+  "exportedAt": "2026-12-08T16:59:03.401Z",
   "state": {
     "player": {
       "name": "NephWolf",
       "emoji": "🐺",
       "color": "#20c997"
     },
-    "position": 27,
+    "position": 30,
     "cells": [
       null,
       {
@@ -129,7 +129,7 @@
       },
       {
         "type": "Gold",
-        "revealed": false
+        "revealed": true
       },
       {
         "type": "Mario",
@@ -810,9 +810,16 @@
         "piggyDeposit": 10
       }
     ],
-    "phase": "waiting_dice",
+    "phase": "waiting_game",
     "currentGame": null,
-    "pendingMove": null,
+    "pendingMove": {
+      "from": 27,
+      "to": 30,
+      "dice": 3,
+      "moveStr": "27 → 30",
+      "cellType": "Gold",
+      "direction": "forward"
+    },
     "lastDice": 3,
     "rules": "",
     "setupDone": true,
