@@ -138,7 +138,11 @@ async function render(){
   const done = (typeof s.wheelTimerSegmentsDone === 'number')
     ? s.wheelTimerSegmentsDone
     : (s.currentGameSpins || 0) + (s.availableSpins || 0);   // older published state without the counter
+  // Length the current segment should have by the segment counter. Only used to extend a segment that an older
+  // admin published too short; «Обнуление» does not change the counter while a segment is running/paused.
   const expectedMs = (base + done * step) * 60 * 1000;
+  const publishedNextMs = (typeof s.wheelTimerNextSegmentMs === 'number' && s.wheelTimerNextSegmentMs > 0)
+    ? s.wheelTimerNextSegmentMs : 0;
   const running = !!(s.wheelTimerActive && s.wheelTimerEndsAt);
   const paused = !running && !!s.wheelTimerPausedMs;
   let totalInterval = segMs > 0 ? segMs : expectedMs;
@@ -157,8 +161,10 @@ async function render(){
     // If the published segment has already ended while the timer is running, continue on screen with the next
     // segment(s) (+step each) on the same grid, until the published state catches up.
     let guard = 0;
+    let upcoming = publishedNextMs > 0 ? publishedNextMs : totalInterval + stepMs;   // first segment after the published one
     while(leftMs <= 0 && guard < 1000){
-      totalInterval += stepMs;
+      totalInterval = upcoming;
+      upcoming = totalInterval + stepMs;
       end += totalInterval;
       leftMs = end - now;
       guard++;
