@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.5",
-  "exportedAt": "2026-12-08T14:54:01.326Z",
+  "exportedAt": "2026-12-08T14:54:08.614Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -827,9 +827,9 @@
       "green": "#3dd68c",
       "red": "#ff6b6b"
     },
-    "points": 0,
-    "currentGameSpins": 0,
-    "currentGameWheelMinutes": 0,
+    "points": -1,
+    "currentGameSpins": 1,
+    "currentGameWheelMinutes": 30,
     "spinHistory": [
       {
         "id": "mt0hx8qcufow8",
@@ -1490,6 +1490,17 @@
         "delta": -1,
         "pointsAfter": 4,
         "cost": 65
+      },
+      {
+        "id": "mxetl3bpoemim",
+        "date": "2026-12-08",
+        "game": "Avatar: The Last Airbender – The Burning Earth",
+        "gameId": "mxc3urjd0id9n",
+        "title": "Риск",
+        "detail": "d4=1 → -1",
+        "delta": -1,
+        "pointsAfter": -1,
+        "cost": 30
       }
     ],
     "wheelItems": [
@@ -1684,7 +1695,9 @@
     "consecutiveDone": 1,
     "piggyMinutes": 65,
     "piggyThreshold": 100,
-    "currentGameSpinCosts": [],
+    "currentGameSpinCosts": [
+      30
+    ],
     "nextDiceDir": "forward",
     "availableSpins": 0,
     "wheelTimerEndsAt": 1796743396488,
