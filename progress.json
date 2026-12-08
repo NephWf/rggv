@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.8",
-  "exportedAt": "2026-12-08T18:05:02.023Z",
+  "exportedAt": "2026-12-08T18:05:12.380Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -858,9 +858,9 @@
       "green": "#3dd68c",
       "red": "#ff6b6b"
     },
-    "points": -4,
-    "currentGameSpins": 0,
-    "currentGameWheelMinutes": 0,
+    "points": -7,
+    "currentGameSpins": 1,
+    "currentGameWheelMinutes": 30,
     "spinHistory": [
       {
         "id": "mt0hx8qcufow8",
@@ -1565,6 +1565,17 @@
         "delta": 1,
         "pointsAfter": -4,
         "cost": 45
+      },
+      {
+        "id": "mxf0estbasip8",
+        "date": "2026-12-08",
+        "game": "Ridge Racer Revolution (PS1)",
+        "gameId": "mxeyz7b0ndyau",
+        "title": "Двойной риск",
+        "detail": "−d8=3",
+        "delta": -3,
+        "pointsAfter": -7,
+        "cost": 30
       }
     ],
     "wheelItems": [
@@ -1759,7 +1770,9 @@
     "consecutiveDone": 2,
     "piggyMinutes": 75,
     "piggyThreshold": 100,
-    "currentGameSpinCosts": [],
+    "currentGameSpinCosts": [
+      30
+    ],
     "nextDiceDir": "forward",
     "availableSpins": 0,
     "wheelTimerEndsAt": 1796755175080,
