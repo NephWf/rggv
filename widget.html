@@ -129,18 +129,44 @@ async function render(){
     barEl.style.width = '0%';
     return;
   }
-  let leftMs = 0;
-  let totalInterval = 30 * 60 * 1000;
-  if(s.wheelTimerActive && s.wheelTimerEndsAt){
-    leftMs = Math.max(0, s.wheelTimerEndsAt - Date.now());
-  } else if(s.wheelTimerPausedMs){
-    leftMs = s.wheelTimerPausedMs;
-  }
-  const spins = s.currentGameSpins || 0;
   const base = (s.timerBaseMin != null) ? s.timerBaseMin : 30;
   const step = (s.timerStepMin != null) ? s.timerStepMin : 5;
-  const costMin = base + spins * step;
-  totalInterval = costMin * 60 * 1000;
+  const stepMs = step * 60 * 1000;
+  const segMs = (typeof s.wheelTimerSegmentMs === 'number' && s.wheelTimerSegmentMs > 0) ? s.wheelTimerSegmentMs : 0;
+  // Segment length follows the number of finished segments (published as wheelTimerSegmentsDone), not the number
+  // of wheel spins: every next segment is +step even if the earned spin was not used.
+  const done = (typeof s.wheelTimerSegmentsDone === 'number')
+    ? s.wheelTimerSegmentsDone
+    : (s.currentGameSpins || 0) + (s.availableSpins || 0);   // older published state without the counter
+  const expectedMs = (base + done * step) * 60 * 1000;
+  const running = !!(s.wheelTimerActive && s.wheelTimerEndsAt);
+  const paused = !running && !!s.wheelTimerPausedMs;
+  let totalInterval = segMs > 0 ? segMs : expectedMs;
+  // End of the current segment. progress.json published by an older admin may carry a too short segment:
+  // extend its end by the missing minutes so the countdown starts from the correct target.
+  let end = running ? s.wheelTimerEndsAt : 0;
+  if(segMs > 0 && expectedMs > segMs && (running || paused)){
+    if(running) end += expectedMs - segMs;
+    totalInterval = expectedMs;
+  }
+  const now = Date.now();
+  let leftMs = 0;
+  if(running){
+    leftMs = end - now;
+    // The published progress.json can lag behind (admin publish + Pages build + CDN cache up to 10 min).
+    // If the published segment has already ended while the timer is running, continue on screen with the next
+    // segment(s) (+step each) on the same grid, until the published state catches up.
+    let guard = 0;
+    while(leftMs <= 0 && guard < 1000){
+      totalInterval += stepMs;
+      end += totalInterval;
+      leftMs = end - now;
+      guard++;
+    }
+    leftMs = Math.max(0, leftMs);
+  } else if(paused){
+    leftMs = s.wheelTimerPausedMs + ((segMs > 0 && expectedMs > segMs) ? expectedMs - segMs : 0);
+  }
   const completedMin = s.currentGameWheelMinutes || 0;
   const elapsedMin = Math.max(0, (totalInterval - leftMs) / 60000);
   totalEl.textContent = formatTotal(completedMin + elapsedMin);
