@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.8",
-  "exportedAt": "2026-12-08T18:04:37.107Z",
+  "exportedAt": "2026-12-08T18:05:02.023Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -1761,7 +1761,7 @@
     "piggyThreshold": 100,
     "currentGameSpinCosts": [],
     "nextDiceDir": "forward",
-    "availableSpins": 1,
+    "availableSpins": 0,
     "wheelTimerEndsAt": 1796755175080,
     "wheelTimerActive": true,
     "timerBaseMin": 30,
