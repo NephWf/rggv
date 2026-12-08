@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.8",
-  "exportedAt": "2026-12-08T18:39:57.188Z",
+  "exportedAt": "2026-12-08T20:11:45.935Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -833,9 +833,11 @@
         "cellType": "Gold",
         "game": "Ridge Racer Revolution (PS1)",
         "status": "Играется",
-        "time": null,
+        "time": "1 ч 5 мин",
         "rating": null,
-        "comment": ""
+        "comment": "",
+        "timeMinutes": 65,
+        "wheelSpins": 2
       }
     ],
     "phase": "playing",
