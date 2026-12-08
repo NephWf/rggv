@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.7",
-  "exportedAt": "2026-12-08T16:49:23.335Z",
+  "exportedAt": "2026-12-08T16:58:55.098Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -801,21 +801,17 @@
         "cellNum": 27,
         "cellType": "GBA",
         "game": "Avatar: The Last Airbender – The Burning Earth",
-        "status": "Играется",
-        "time": "1 ч 45 мин",
-        "rating": null,
+        "status": "Пройдено",
+        "time": "2 ч 40 мин",
+        "rating": 7.5,
         "comment": "",
-        "timeMinutes": 105,
-        "wheelSpins": 3
+        "timeMinutes": 160,
+        "wheelSpins": 4,
+        "piggyDeposit": 10
       }
     ],
-    "phase": "playing",
-    "currentGame": {
-      "name": "Avatar: The Last Airbender – The Burning Earth",
-      "cellType": "GBA",
-      "cellNum": 27,
-      "logId": "mxc3urjd0id9n"
-    },
+    "phase": "waiting_dice",
+    "currentGame": null,
     "pendingMove": null,
     "lastDice": 3,
     "rules": "",
@@ -830,8 +826,8 @@
       "red": "#ff6b6b"
     },
     "points": -4,
-    "currentGameSpins": 4,
-    "currentGameWheelMinutes": 150,
+    "currentGameSpins": 0,
+    "currentGameWheelMinutes": 0,
     "spinHistory": [
       {
         "id": "mt0hx8qcufow8",
@@ -1726,27 +1722,22 @@
         "key": "luck_kick"
       }
     ],
-    "inventoryRerolls": 0,
-    "consecutiveDone": 1,
-    "piggyMinutes": 65,
+    "inventoryRerolls": 1,
+    "consecutiveDone": 2,
+    "piggyMinutes": 75,
     "piggyThreshold": 100,
-    "currentGameSpinCosts": [
-      30,
-      35,
-      40,
-      45
-    ],
+    "currentGameSpinCosts": [],
     "nextDiceDir": "forward",
     "availableSpins": 0,
-    "wheelTimerEndsAt": 1796751502723,
-    "wheelTimerActive": true,
+    "wheelTimerEndsAt": 0,
+    "wheelTimerActive": false,
     "timerBaseMin": 30,
     "timerStepMin": 5,
     "wheelTimerPausedMs": 0,
     "soundEnabled": true,
     "soundVolume": 0.8,
-    "wheelTimerSegmentMs": 3000000,
-    "wheelTimerSegmentsDone": 4,
-    "wheelTimerNextSegmentMs": 3300000
+    "wheelTimerSegmentMs": 0,
+    "wheelTimerSegmentsDone": 0,
+    "wheelTimerNextSegmentMs": 0
   }
 }
