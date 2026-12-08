@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
-  "version": "3.5",
-  "exportedAt": "2026-12-08T15:24:19.367Z",
+  "version": "3.7",
+  "exportedAt": "2026-12-08T15:24:40.730Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -802,9 +802,11 @@
         "cellType": "GBA",
         "game": "Avatar: The Last Airbender – The Burning Earth",
         "status": "Играется",
-        "time": null,
+        "time": "1 ч 5 мин",
         "rating": null,
-        "comment": ""
+        "comment": "",
+        "timeMinutes": 65,
+        "wheelSpins": 2
       }
     ],
     "phase": "playing",
@@ -1712,13 +1714,15 @@
     ],
     "nextDiceDir": "forward",
     "availableSpins": 0,
-    "wheelTimerEndsAt": 1796745496488,
-    "wheelTimerActive": true,
+    "wheelTimerEndsAt": 0,
+    "wheelTimerActive": false,
     "timerBaseMin": 30,
     "timerStepMin": 5,
-    "wheelTimerPausedMs": 0,
+    "wheelTimerPausedMs": 2315759,
     "soundEnabled": true,
     "soundVolume": 0.8,
-    "wheelTimerSegmentMs": 2100000
+    "wheelTimerSegmentMs": 2400000,
+    "wheelTimerSegmentsDone": 2,
+    "wheelTimerNextSegmentMs": 0
   }
 }
