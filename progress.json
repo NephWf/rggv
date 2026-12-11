@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.8",
-  "exportedAt": "2026-12-08T21:53:19.079Z",
+  "exportedAt": "2026-12-11T20:03:21.634Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -824,28 +824,26 @@
         "comment": "кал [инвентарь]"
       },
       {
-        "id": "mxeyz7b0ndyau",
+        "id": "mxj9ead5xaudo",
         "hod": 26,
-        "date": "2026-12-08",
+        "date": "2026-12-11",
         "dice": null,
         "move": "30 (реролл)",
         "cellNum": 30,
         "cellType": "Gold",
-        "game": "Ridge Racer Revolution (PS1)",
+        "game": "Gradius III & IV (PS2)",
         "status": "Играется",
-        "time": "1 ч 5 мин",
+        "time": null,
         "rating": null,
-        "comment": "",
-        "timeMinutes": 65,
-        "wheelSpins": 2
+        "comment": ""
       }
     ],
     "phase": "playing",
     "currentGame": {
-      "name": "Ridge Racer Revolution (PS1)",
+      "name": "Gradius III & IV (PS2)",
       "cellType": "Gold",
       "cellNum": 30,
-      "logId": "mxeyz7b0ndyau"
+      "logId": "mxj9ead5xaudo"
     },
     "pendingMove": null,
     "lastDice": 3,
@@ -860,7 +858,7 @@
       "green": "#3dd68c",
       "red": "#ff6b6b"
     },
-    "points": -10,
+    "points": -16,
     "currentGameSpins": 2,
     "currentGameWheelMinutes": 65,
     "spinHistory": [
@@ -1589,6 +1587,28 @@
         "delta": -3,
         "pointsAfter": -10,
         "cost": 35
+      },
+      {
+        "id": "mxj9k3dhoqt7q",
+        "date": "2026-12-11",
+        "game": "Gradius III & IV (PS2)",
+        "gameId": "mxj9ead5xaudo",
+        "title": "Рандомайзер",
+        "detail": "−d6=6",
+        "delta": -6,
+        "pointsAfter": -16,
+        "cost": 30
+      },
+      {
+        "id": "mxjb71cr8irrx",
+        "date": "2026-12-11",
+        "game": "Gradius III & IV (PS2)",
+        "gameId": "mxj9ead5xaudo",
+        "title": "Реролл в карман",
+        "detail": "+1 реролл в инвентарь",
+        "delta": 0,
+        "pointsAfter": -16,
+        "cost": 35
       }
     ],
     "wheelItems": [
@@ -1779,7 +1799,7 @@
         "key": "luck_kick"
       }
     ],
-    "inventoryRerolls": 0,
+    "inventoryRerolls": 1,
     "consecutiveDone": 2,
     "piggyMinutes": 75,
     "piggyThreshold": 100,
@@ -1793,11 +1813,11 @@
     "wheelTimerActive": false,
     "timerBaseMin": 30,
     "timerStepMin": 5,
-    "wheelTimerPausedMs": 2382307,
+    "wheelTimerPausedMs": 2938934,
     "soundEnabled": true,
     "soundVolume": 0.8,
-    "wheelTimerSegmentMs": 2400000,
-    "wheelTimerSegmentsDone": 2,
-    "wheelTimerNextSegmentMs": 2700000
+    "wheelTimerSegmentMs": 3000000,
+    "wheelTimerSegmentsDone": 4,
+    "wheelTimerNextSegmentMs": 3300000
   }
 }
