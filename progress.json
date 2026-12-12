@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.9",
-  "exportedAt": "2026-12-12T13:20:06.141Z",
+  "exportedAt": "2026-12-12T13:20:51.424Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -832,20 +832,24 @@
         "cellNum": 30,
         "cellType": "Gold",
         "game": "Gradius III & IV (PS2)",
-        "status": "Играется",
-        "time": null,
+        "status": "Реролл",
+        "time": "2 ч 40 мин",
         "rating": null,
-        "comment": ""
+        "comment": "не моё [инвентарь]",
+        "timeMinutes": 160,
+        "wheelSpins": 4
       }
     ],
-    "phase": "playing",
-    "currentGame": {
-      "name": "Gradius III & IV (PS2)",
+    "phase": "waiting_game",
+    "currentGame": null,
+    "pendingMove": {
+      "from": 30,
+      "to": 30,
+      "dice": null,
+      "moveStr": "30 (реролл)",
       "cellType": "Gold",
-      "cellNum": 30,
-      "logId": "mxj9ead5xaudo"
+      "direction": "reroll"
     },
-    "pendingMove": null,
     "lastDice": 3,
     "rules": "",
     "setupDone": true,
@@ -860,7 +864,7 @@
     },
     "points": -16,
     "currentGameSpins": 6,
-    "currentGameWheelMinutes": 160,
+    "currentGameWheelMinutes": 0,
     "spinHistory": [
       {
         "id": "mt0hx8qcufow8",
@@ -1821,16 +1825,11 @@
         "key": "luck_kick"
       }
     ],
-    "inventoryRerolls": 1,
+    "inventoryRerolls": 0,
     "consecutiveDone": 2,
     "piggyMinutes": 75,
     "piggyThreshold": 100,
-    "currentGameSpinCosts": [
-      30,
-      35,
-      40,
-      55
-    ],
+    "currentGameSpinCosts": [],
     "nextDiceDir": "forward",
     "availableSpins": 0,
     "wheelTimerEndsAt": 1797085201205,
