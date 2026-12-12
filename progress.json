@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.9",
-  "exportedAt": "2026-12-12T12:39:03.777Z",
+  "exportedAt": "2026-12-12T13:20:06.141Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -858,9 +858,9 @@
       "green": "#3dd68c",
       "red": "#ff6b6b"
     },
-    "points": -18,
-    "currentGameSpins": 5,
-    "currentGameWheelMinutes": 105,
+    "points": -16,
+    "currentGameSpins": 6,
+    "currentGameWheelMinutes": 160,
     "spinHistory": [
       {
         "id": "mt0hx8qcufow8",
@@ -1620,6 +1620,17 @@
         "delta": -2,
         "pointsAfter": -18,
         "cost": 40
+      },
+      {
+        "id": "mxkfzk87df5cy",
+        "date": "2026-12-12",
+        "game": "Gradius III & IV (PS2)",
+        "gameId": "mxj9ead5xaudo",
+        "title": "Двойное очко",
+        "detail": "+2",
+        "delta": 2,
+        "pointsAfter": -16,
+        "cost": 55
       }
     ],
     "wheelItems": [
@@ -1817,20 +1828,21 @@
     "currentGameSpinCosts": [
       30,
       35,
-      40
+      40,
+      55
     ],
     "nextDiceDir": "forward",
     "availableSpins": 0,
-    "wheelTimerEndsAt": 1797081601205,
+    "wheelTimerEndsAt": 1797085201205,
     "wheelTimerActive": true,
     "timerBaseMin": 30,
     "timerStepMin": 5,
     "wheelTimerPausedMs": 0,
     "soundEnabled": true,
     "soundVolume": 0.8,
-    "wheelTimerSegmentMs": 3300000,
-    "wheelTimerSegmentsDone": 5,
-    "wheelTimerNextSegmentMs": 3600000,
+    "wheelTimerSegmentMs": 3600000,
+    "wheelTimerSegmentsDone": 6,
+    "wheelTimerNextSegmentMs": 3900000,
     "spinCostRerollFixDone": true
   }
 }
