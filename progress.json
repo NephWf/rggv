@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.9",
-  "exportedAt": "2026-12-12T13:20:51.424Z",
+  "exportedAt": "2026-12-12T13:23:54.130Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -838,18 +838,30 @@
         "comment": "не моё [инвентарь]",
         "timeMinutes": 160,
         "wheelSpins": 4
+      },
+      {
+        "id": "mxkg4g5adoiq5",
+        "hod": 27,
+        "date": "2026-12-12",
+        "dice": null,
+        "move": "30 (реролл)",
+        "cellNum": 30,
+        "cellType": "Gold",
+        "game": "Forsaken (PS1)",
+        "status": "Играется",
+        "time": null,
+        "rating": null,
+        "comment": ""
       }
     ],
-    "phase": "waiting_game",
-    "currentGame": null,
-    "pendingMove": {
-      "from": 30,
-      "to": 30,
-      "dice": null,
-      "moveStr": "30 (реролл)",
+    "phase": "playing",
+    "currentGame": {
+      "name": "Forsaken (PS1)",
       "cellType": "Gold",
-      "direction": "reroll"
+      "cellNum": 30,
+      "logId": "mxkg4g5adoiq5"
     },
+    "pendingMove": null,
     "lastDice": 3,
     "rules": "",
     "setupDone": true,
