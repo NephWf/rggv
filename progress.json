@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.8",
-  "exportedAt": "2026-12-12T11:36:01.924Z",
+  "exportedAt": "2026-12-12T11:36:06.954Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -1809,11 +1809,11 @@
     ],
     "nextDiceDir": "forward",
     "availableSpins": 0,
-    "wheelTimerEndsAt": 0,
-    "wheelTimerActive": false,
+    "wheelTimerEndsAt": 1797078301205,
+    "wheelTimerActive": true,
     "timerBaseMin": 30,
     "timerStepMin": 5,
-    "wheelTimerPausedMs": 2936669,
+    "wheelTimerPausedMs": 0,
     "soundEnabled": true,
     "soundVolume": 0.8,
     "wheelTimerSegmentMs": 3000000,
