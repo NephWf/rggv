@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.8",
-  "exportedAt": "2026-12-12T12:25:03.544Z",
+  "exportedAt": "2026-12-12T12:39:00.541Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -858,9 +858,9 @@
       "green": "#3dd68c",
       "red": "#ff6b6b"
     },
-    "points": -16,
-    "currentGameSpins": 2,
-    "currentGameWheelMinutes": 65,
+    "points": -18,
+    "currentGameSpins": 3,
+    "currentGameWheelMinutes": 105,
     "spinHistory": [
       {
         "id": "mt0hx8qcufow8",
@@ -1609,6 +1609,17 @@
         "delta": 0,
         "pointsAfter": -16,
         "cost": 35
+      },
+      {
+        "id": "mxkeiprghtjt1",
+        "date": "2026-12-12",
+        "game": "Gradius III & IV (PS2)",
+        "gameId": "mxj9ead5xaudo",
+        "title": "Компетитив перхапс",
+        "detail": "выпало -2",
+        "delta": -2,
+        "pointsAfter": -18,
+        "cost": 40
       }
     ],
     "wheelItems": [
@@ -1805,10 +1816,11 @@
     "piggyThreshold": 100,
     "currentGameSpinCosts": [
       30,
-      35
+      35,
+      40
     ],
     "nextDiceDir": "forward",
-    "availableSpins": 1,
+    "availableSpins": 0,
     "wheelTimerEndsAt": 1797081601205,
     "wheelTimerActive": true,
     "timerBaseMin": 30,
