@@ -1,7 +1,7 @@
 {
   "app": "RGGV by NW",
   "version": "3.9",
-  "exportedAt": "2026-12-13T09:46:17.341Z",
+  "exportedAt": "2026-12-13T09:46:21.157Z",
   "state": {
     "player": {
       "name": "NephWolf",
@@ -874,9 +874,9 @@
       "green": "#3dd68c",
       "red": "#ff6b6b"
     },
-    "points": -16,
-    "currentGameSpins": 6,
-    "currentGameWheelMinutes": 0,
+    "points": -15,
+    "currentGameSpins": 7,
+    "currentGameWheelMinutes": 60,
     "spinHistory": [
       {
         "id": "mt0hx8qcufow8",
@@ -1647,6 +1647,17 @@
         "delta": 2,
         "pointsAfter": -16,
         "cost": 55
+      },
+      {
+        "id": "mxlnsj2ero6gq",
+        "date": "2026-12-13",
+        "game": "Forsaken (PS1)",
+        "gameId": "mxkg4g5adoiq5",
+        "title": "Орел или решка",
+        "detail": "орёл → +1",
+        "delta": 1,
+        "pointsAfter": -15,
+        "cost": 60
       }
     ],
     "wheelItems": [
@@ -1841,7 +1852,9 @@
     "consecutiveDone": 2,
     "piggyMinutes": 75,
     "piggyThreshold": 100,
-    "currentGameSpinCosts": [],
+    "currentGameSpinCosts": [
+      60
+    ],
     "nextDiceDir": "forward",
     "availableSpins": 0,
     "wheelTimerEndsAt": 1797159064941,
